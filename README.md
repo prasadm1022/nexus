@@ -38,6 +38,12 @@ A run is a loop, not a chat: a ticket moves through **brief → plan → build �
 
 It is **not** a chatbot, a hosted SaaS, a broker, or a way to let an agent spend your money. It is a governed runtime with a small, auditable kernel, built for three kinds of people: developers who want a coding agent to route real work through a governed company; operators who want a paper company — finance, hiring, support, marketing, research — with a budget and a sign-off trail; and researchers who want to study agent organisation, permission narrowing, taint and distillation with everything inspectable.
 
+### The approval console
+
+![The Hades console inbox: three pending charter cards, each showing kind, action class, requester, expiry and the presence check it needs](docs/assets/console-inbox.png)
+
+`hades console` on a throwaway vault after three goals. The cards are restated from vault data — kind, action class, requester, expiry and the proof an approval needs — never from model text. Approving needs your passphrase at the terminal or in the browser; denying needs nothing. Nothing was approved for this capture.
+
 ## Prerequisites
 
 - **Node.js 22 LTS or newer** (npm 10 ships with it). Enforced in `package.json`; provides `node:sqlite` and modern crypto.
