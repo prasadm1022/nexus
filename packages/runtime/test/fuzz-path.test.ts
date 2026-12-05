@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { dirname, isAbsolute, join, parse, relative, resolve, sep } from "node:path";
 import { constants as C } from "node:fs";
 import fc from "fast-check";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -262,8 +262,11 @@ describe.skipIf(!CAN_SYMLINK)(
           if (real === undefined || !inside(real)) return; // a real escape
           // Inside by the operating system's account, yet refused: only a link that does not resolve
           // or a step through something that is not a directory may explain it.
-          const parts = (isAbsolute(p) ? p : join(root, p)).split(/[\\/]+/);
-          let cur = "/";
+          // Walk from the path's own root: `/` on POSIX, a drive such as `C:\` on Windows.
+          const full = isAbsolute(p) ? p : join(root, p);
+          const top = parse(full).root;
+          const parts = full.slice(top.length).split(/[\\/]+/);
+          let cur = top;
           let explained = false;
           for (const [i, part] of parts.entries()) {
             cur = join(cur, part);

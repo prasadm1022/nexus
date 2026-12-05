@@ -333,7 +333,14 @@ describe("openChecked: files only, and no following a swapped link", () => {
     const checked = (await g.resolve("f.txt")).real; // the check passes...
     rmSync(checked);
     symlinkOrSkip(join(outside, "secret.txt"), checked); // ...then the attacker swaps in a link
-    await expect(openChecked(g, checked, C.O_RDONLY)).rejects.toMatchObject({ code: "ELOOP" });
+    // POSIX refuses the link at the open (O_NOFOLLOW). Windows has no such flag, so the check after
+    // the open finds the file outside the roots and refuses it there.
+    const err = await openChecked(g, checked, C.O_RDONLY).then(
+      () => undefined,
+      (e: unknown) => e,
+    );
+    if (process.platform === "win32") expect(err).toBeInstanceOf(PathDeniedError);
+    else expect(err).toMatchObject({ code: "ELOOP" });
   });
 
   it("refuses to open a real path that is outside the roots even if the caller skipped resolve", async () => {
