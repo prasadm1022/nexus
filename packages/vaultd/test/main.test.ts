@@ -8,6 +8,7 @@ import { Vault } from "@nexus/vault";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ConsoleClient, VaultClient, type Endpoint } from "../src/index";
 import { grant } from "./helpers";
+import { HAS_UNIX_SOCKETS } from "./harness";
 
 /**
  * HV-026: vaultd really is a separate process. The test plays the CLI: it starts the daemon
@@ -18,6 +19,8 @@ import { grant } from "./helpers";
 
 const ENTRY = resolve(dirname(fileURLToPath(import.meta.url)), "../src/main.ts");
 const PASS = "correct horse battery staple";
+// An absolute folder on this platform ("C:\work" on Windows), as vaultd resolves --workspace.
+const WORK = resolve("/work");
 
 let dir: string;
 let child: ChildProcessWithoutNullStreams | undefined;
@@ -25,7 +28,7 @@ beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "hv-vaultd-proc-"));
 });
 afterEach(async () => {
-  if (child && child.exitCode === null) {
+  if (child && child.exitCode === null && child.signalCode === null) {
     child.kill("SIGKILL");
     await new Promise((r) => child!.once("exit", r));
   }
@@ -66,14 +69,17 @@ describe("vaultd as a process", () => {
     const made = await Vault.create({ dir: vaultDir, passphrase: PASS });
     made.vault.close();
 
-    child = launch(["--dir", vaultDir, "--workspace", "/work"], `${PASS}\n`);
+    child = launch(["--dir", vaultDir, "--workspace", WORK], `${PASS}\n`);
     const ready = await firstLine(child.stdout);
     expect(ready).toMatchObject({ event: "ready", version: "v1" });
     const runtime = ready.runtime as Endpoint;
     const consoleEp = ready.console as Endpoint;
-    expect(runtime.kind).toBe("unix");
-    expect(statSync((runtime as { path: string }).path).mode & 0o777).toBe(0o600);
-    expect(statSync(join(vaultDir, "run")).mode & 0o777).toBe(0o700);
+    // Windows has no Unix sockets: vaultd listens on loopback TCP with bearer secrets there.
+    expect(runtime.kind).toBe(HAS_UNIX_SOCKETS ? "unix" : "tcp");
+    if (HAS_UNIX_SOCKETS) {
+      expect(statSync((runtime as { path: string }).path).mode & 0o777).toBe(0o600);
+      expect(statSync(join(vaultDir, "run")).mode & 0o777).toBe(0o700);
+    }
 
     // The "runtime process" here is this test: it holds an endpoint and a token string only.
     const client = new VaultClient(runtime);
@@ -81,13 +87,13 @@ describe("vaultd as a process", () => {
     const { token } = await client.issue({
       runId: "run_1",
       employeeId: "emp_1",
-      layers: [[grant("fs.read", ["read"], { roots: ["/work"] })]],
+      layers: [[grant("fs.read", ["read"], { roots: [WORK] })]],
       taint: CLEAN_TAINT,
       ttlSeconds: 600,
     });
     expect(
-      await client.authorize({ id: "c", tool: "fs.read", args: { path: "/work/a" } }, token),
-    ).toEqual({ status: "allow", constraints: { roots: ["/work"] } });
+      await client.authorize({ id: "c", tool: "fs.read", args: { path: join(WORK, "a") } }, token),
+    ).toEqual({ status: "allow", constraints: { roots: [WORK.replaceAll("\\", "/")] } });
     expect((await client.append({ actor: "agent", action: "run.step" })).action).toBe(
       "runtime.run.step",
     );
@@ -116,8 +122,12 @@ describe("vaultd as a process", () => {
     ui.close();
     const exited = new Promise<number | null>((r) => child!.once("exit", (code) => r(code)));
     child.kill("SIGTERM");
-    expect(await exited).toBe(0);
-    expect(readdirSync(join(vaultDir, "run"))).toEqual([]); // the sockets are gone
+    const code = await exited;
+    // On Windows a signal ends the process outright, so there is no clean exit code to check.
+    if (HAS_UNIX_SOCKETS) {
+      expect(code).toBe(0);
+      expect(readdirSync(join(vaultDir, "run"))).toEqual([]); // the sockets are gone
+    }
   }, 60_000);
 
   it("refuses a wrong passphrase with a fixed message, and does not leave sockets", async () => {

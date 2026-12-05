@@ -15,7 +15,13 @@ import {
   VaultdServer,
   type Endpoint,
 } from "../src/index";
-import { makeHarness, type Harness, type HarnessKind } from "./harness";
+import {
+  HAS_UNIX_SOCKETS,
+  makeHarness,
+  SOCKET_KINDS,
+  type Harness,
+  type HarnessKind,
+} from "./harness";
 import { OPEN_CEILING, SECRET, stepUp } from "./helpers";
 
 /**
@@ -98,7 +104,7 @@ function raw(
 
 const json = (v: unknown): string => JSON.stringify(v);
 
-describe.each<HarnessKind>(["unix", "tcp"])("server over %s", (kind) => {
+describe.each<HarnessKind>(SOCKET_KINDS)("server over %s", (kind) => {
   let h: Harness;
   let rt: Endpoint;
   let co: Endpoint;
@@ -391,7 +397,10 @@ describe.each<HarnessKind>(["unix", "tcp"])("server over %s", (kind) => {
       });
       const before = h.server!.stats().requests;
       const waiting = h.ports.approvals.wait(card.id);
-      await new Promise((r) => setTimeout(r, 45)); // a few 20 ms polls go by
+      // A few 20 ms polls go by. Wait for them rather than a fixed time: Windows timers are coarse.
+      for (let i = 0; i < 100 && h.server!.stats().requests - before < 2; i++) {
+        await new Promise((r) => setTimeout(r, 10));
+      }
       expect(h.server!.stats().requests - before).toBeGreaterThanOrEqual(2);
       await h.console.decide(card.id, { decision: "deny", by: "alice" });
       expect((await waiting).status).toBe("denied");
@@ -502,7 +511,7 @@ describe("TCP: bearer secret, host and origin", () => {
   });
 });
 
-describe("Unix socket: where it lives and who can reach it", () => {
+describe.skipIf(!HAS_UNIX_SOCKETS)("Unix socket: where it lives and who can reach it", () => {
   let dir: string;
   let api: ReturnType<typeof createRuntimeApi>;
   beforeEach(async () => {
@@ -613,8 +622,11 @@ describe("what the server says when things go wrong inside", () => {
       runtime: api,
       redact: (s) => s.replaceAll("hunter2", "[redacted]"),
     });
-    const ep = (await server.listen({ runtime: { kind: "unix", path: join(dir, "v.sock") } }))
-      .runtime;
+    const ep = (
+      await server.listen({
+        runtime: HAS_UNIX_SOCKETS ? { kind: "unix", path: join(dir, "v.sock") } : { kind: "tcp" },
+      })
+    ).runtime;
     try {
       const boom = await raw(ep, { path: "/v1/tokens/revoke", body: json({ jti: "boom" }) });
       expect(boom.status).toBe(500);
@@ -646,9 +658,16 @@ describe("the client treats the server as untrusted too", () => {
     const dir = mkdtempSync(join(tmpdir(), "hv-vaultd-fake-"));
     const path = join(dir, "f.sock");
     const srv = http.createServer(handler);
-    await new Promise<void>((r) => srv.listen(path, r));
+    // Windows has no Unix sockets: the fake listens on loopback TCP there and ignores the secret.
+    if (HAS_UNIX_SOCKETS) await new Promise<void>((r) => srv.listen(path, r));
+    else await new Promise<void>((r) => srv.listen(0, "127.0.0.1", r));
+    const port = (srv.address() as { port?: number } | null)?.port ?? 0;
     try {
-      await f({ kind: "unix", path });
+      await f(
+        HAS_UNIX_SOCKETS
+          ? { kind: "unix", path }
+          : { kind: "tcp", host: "127.0.0.1", port, secret: "s".repeat(64) },
+      );
     } finally {
       srv.closeAllConnections();
       await new Promise<void>((r) => srv.close(() => r()));
@@ -695,7 +714,11 @@ describe("the client treats the server as untrusted too", () => {
         c.close();
       },
     );
-    const nowhere = new VaultClient({ kind: "unix", path: "/nonexistent/dir/vaultd.sock" });
+    const nowhere = new VaultClient(
+      HAS_UNIX_SOCKETS
+        ? { kind: "unix", path: "/nonexistent/dir/vaultd.sock" }
+        : { kind: "tcp", host: "127.0.0.1", port: 1, secret: "s".repeat(64) },
+    );
     const e = await nowhere.get("card_1").catch((x: unknown) => x);
     expect(e).toMatchObject({ code: "unavailable", message: "vaultd is not reachable" });
     nowhere.close();

@@ -9,7 +9,7 @@ import {
   routePath,
   type Endpoint,
 } from "../src/index";
-import { makeHarness, type Harness } from "./harness";
+import { HAS_UNIX_SOCKETS, makeHarness, type Harness } from "./harness";
 import { evilValue, params, within } from "./fuzz-kit";
 import { stepUp } from "./helpers";
 
@@ -53,7 +53,9 @@ let tcp: Harness;
 const protoBefore = Object.getOwnPropertyNames(Object.prototype).sort().join();
 
 beforeAll(async () => {
-  uds = await makeHarness("unix", { limits: { maxBodyBytes: MAX_BODY } });
+  uds = await makeHarness(HAS_UNIX_SOCKETS ? "unix" : "tcp", {
+    limits: { maxBodyBytes: MAX_BODY },
+  });
   tcp = await makeHarness("tcp", { limits: { maxBodyBytes: MAX_BODY } });
 });
 afterAll(async () => {
@@ -451,13 +453,12 @@ describe("fuzz: every route answers with a result or a typed refusal", () => {
 
   it("raw sockets: random bytes, half requests and smuggling attempts get a refusal or a closed connection", async () => {
     const ep = uds.endpoints!.runtime;
-    if (ep.kind !== "unix") throw new Error("expected a unix endpoint");
     const exchange = (bytes: Buffer): Promise<string> =>
       within(
         HANG_MS,
         "raw socket",
         new Promise<string>((resolve) => {
-          const c = net.connect(ep.path);
+          const c = ep.kind === "unix" ? net.connect(ep.path) : net.connect(ep.port, ep.host);
           let out = "";
           c.on("data", (d: Buffer) => (out += d.toString("latin1")));
           c.on("error", () => resolve(out));

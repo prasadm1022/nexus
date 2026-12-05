@@ -45,7 +45,7 @@ describe("the runtime-side client", () => {
   const g = graph(join(SRC, "api/client.ts"));
 
   it("reaches only the protocol and the error classes", () => {
-    expect([...g.files].map((f) => f.slice(SRC.length + 1)).sort()).toEqual([
+    expect([...g.files].map((f) => f.slice(SRC.length + 1).replaceAll("\\", "/")).sort()).toEqual([
       "api/client.ts",
       "api/protocol.ts",
       "errors.ts",

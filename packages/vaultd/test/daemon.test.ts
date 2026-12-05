@@ -15,6 +15,7 @@ import {
   type RunningVaultd,
 } from "../src/index";
 import { FakeClock, FakeDns, FakeTransport, grant, reply } from "./helpers";
+import { HAS_UNIX_SOCKETS, listenAt } from "./harness";
 
 /**
  * The real assembly (HV-026): a real Vault on disk, the persistent store, its audit log and
@@ -39,8 +40,8 @@ const rooted = () => workspaceCeiling([join(dir, "workspace")]);
 const start = async (v: Vault, ceiling?: Parameters<typeof startVaultd>[0]["ceiling"]) =>
   startVaultd({
     vault: v,
-    runtime: { kind: "unix", path: join(dir, "runtime.sock") },
-    console: { kind: "unix", path: join(dir, "console.sock") },
+    runtime: listenAt(join(dir, "runtime.sock")),
+    console: listenAt(join(dir, "console.sock")),
     ceiling: ceiling ?? rooted(),
     clock: new FakeClock(Date.now()),
     core: { egress: { transport, dns } },
@@ -183,7 +184,7 @@ describe("vaultd on a real vault", () => {
   it("without a console listener nothing can be approved over a socket", async () => {
     daemon = await startVaultd({
       vault,
-      runtime: { kind: "unix", path: join(dir, "only-runtime.sock") },
+      runtime: listenAt(join(dir, "only-runtime.sock")),
       ceiling: rooted(),
       clock: new FakeClock(Date.now()),
       unsafeTestKdf: unsafeTestKdfParams,
@@ -197,8 +198,8 @@ describe("vaultd on a real vault", () => {
     const boot = () =>
       startVaultd({
         vault,
-        runtime: { kind: "unix", path: join(dir, "runtime.sock") },
-        console: { kind: "unix", path: join(dir, "console.sock") },
+        runtime: listenAt(join(dir, "runtime.sock")),
+        console: listenAt(join(dir, "console.sock")),
         ceiling: rooted(),
         clock,
         core: { egress: { transport, dns }, stepUp: { globalMaxFailures: 3, maxFailures: 50 } },
@@ -322,12 +323,15 @@ describe("runVaultd (the start-up sequence behind main.ts and `nexus vault serve
     });
     expect(bad.lines).toEqual([]);
     // A file where the run directory should be: no sockets, a fixed message, nothing leaked.
-    writeFileSync(join(dir, "blocker"), "x");
-    const blocked = runOnce({ runDir: join(dir, "blocker", "run") });
-    await expect(blocked.finished).rejects.toMatchObject({
-      reason: "start",
-      message: "could not start",
-    });
+    // (Windows listens on loopback TCP and has no socket directory to block.)
+    if (HAS_UNIX_SOCKETS) {
+      writeFileSync(join(dir, "blocker"), "x");
+      const blocked = runOnce({ runDir: join(dir, "blocker", "run") });
+      await expect(blocked.finished).rejects.toMatchObject({
+        reason: "start",
+        message: "could not start",
+      });
+    }
     vault = (await Vault.open({ dir: join(dir, "vault"), unlock: { passphrase: PASS }, ...kdf }))!;
   });
 

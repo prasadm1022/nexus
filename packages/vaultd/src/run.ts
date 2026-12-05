@@ -87,7 +87,8 @@ export async function runVaultd(o: RunVaultdOptions): Promise<void> {
     throw new VaultdStartError("could not unlock the vault", "unlock");
   }
   try {
-    const tcp = o.tcp === true;
+    // Windows has no Unix sockets (and no 0700 directories), so loopback TCP is its only transport.
+    const tcp = o.tcp === true || process.platform === "win32";
     const runDir = resolve(o.runDir ?? join(dir, "run"));
     const spec = (name: string): ListenSpec =>
       tcp ? { kind: "tcp" } : { kind: "unix", path: join(runDir, name) };
