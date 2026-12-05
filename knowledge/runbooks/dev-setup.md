@@ -76,6 +76,16 @@ node dist/nexus.mjs vault stop --home ./scratch-home
 
 `init` and `vault start` ask for the passphrase at the terminal; `--passphrase-stdin` reads it from a pipe instead. Never put a passphrase on a command line. Read the [recovery key runbook](recovery-key.md) before you create a vault you care about. `nexus run` builds a real model provider but nothing has called one, and a real call would be denied until model calls get their own grant, so use the demo to see the loop. The command's [README](../../packages/cli/README.md) lists its known gaps.
 
+## Screenshots and loops for the website
+
+`npm run build && npm run capture:media` writes stills (WebP), loops (WebM with posters) and a
+recording of `nexus demo` to `dist/media/`, with a `manifest.json`. It drives the simulated dashboard
+(seed 7) and a throwaway vault through `nexus dashboard` and the approval console, using Chrome or
+Edge already on the machine (`CHROME_PATH` to choose). The scratch folder defaults to `/nexus-demo`
+at the drive root so no picture shows your account name, and it is deleted afterwards. `--only
+floor,approve` recaptures some items. The release workflow runs it and attaches
+`nexus-media-<tag>.tar.gz`, which the website uses.
+
 ## Conventions you will trip over
 
 - **No realistic secrets, ever.** GitHub push protection rejects a push that contains a complete provider token, even in a document. Build one from parts at runtime, for example `["sk", "live", x].join("_")`. `npm run check:secrets` finds offenders. Never rewrite pushed history or use a push-protection bypass link; fix the file.

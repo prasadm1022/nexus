@@ -83,7 +83,7 @@ node nexus.mjs --help
 node nexus.mjs demo
 ```
 
-The archive is self-contained: the single-file bundle, its packs, `LICENSE`, `THIRD_PARTY_NOTICES.md` and `nexus.mjs.LEGAL.txt`. There is no install step and nothing is published to npm.
+The archive is self-contained: the single-file bundle, its packs, the dashboard, `LICENSE`, `THIRD_PARTY_NOTICES.md` and `nexus.mjs.LEGAL.txt`. There is no install step and nothing is published to npm.
 
 ### 2. Or from a source checkout
 

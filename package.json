@@ -36,7 +36,8 @@
     "check:audit": "node scripts/audit.mjs tree",
     "audit": "node scripts/audit.mjs",
     "dashboard:dev": "npm run dev -w @nexus/dashboard",
-    "build:dashboard": "npm run build -w @nexus/dashboard"
+    "build:dashboard": "npm run build -w @nexus/dashboard",
+    "capture:media": "node scripts/capture-media.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -45,6 +46,7 @@
     "esbuild": "0.28.2",
     "eslint": "10.15.0",
     "fast-check": "4.10.3",
+    "playwright-core": "1.65.1",
     "prettier": "3.10.1",
     "tsx": "4.23.15",
     "typescript": "6.0.3",

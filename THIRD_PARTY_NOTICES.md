@@ -221,6 +221,7 @@ Declared under `devDependencies`. They build, lint and test the project and are 
 - `esbuild` 0.28.2: MIT, <https://github.com/evanw/esbuild>
 - `eslint` 10.15.0: MIT, <https://eslint.org>
 - `fast-check` 4.10.3: MIT, <https://fast-check.dev/>
+- `playwright-core` 1.65.1: Apache-2.0, <https://playwright.dev>
 - `prettier` 3.10.1: MIT, <https://prettier.io>
 - `tsx` 4.23.15: MIT, <https://tsx.hirok.io>
 - `typescript` 6.0.3: Apache-2.0, <https://www.typescriptlang.org/>
