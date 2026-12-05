@@ -222,15 +222,15 @@ describe("MCP pool against a fixture server", () => {
 
 describe("timeouts, crashes and start-up failures", () => {
   it("returns an error result when a call outlives its timeout, and stays usable", async () => {
-    const pool = new McpPool([server({ callTimeoutMs: 40 })]);
+    const pool = new McpPool([server({ callTimeoutMs: 250 })]);
     await pool.connectAll();
     try {
-      const r = await call(pool, "mcp.fixture.slow", { ms: 600 });
+      const r = await call(pool, "mcp.fixture.slow", { ms: 2000 });
       expect(r).toMatchObject({
         isError: true,
         taint: { tainted: true, sources: ["mcp:fixture"] },
       });
-      expect(r.content).toBe("MCP tool slow timed out after 40 ms");
+      expect(r.content).toBe("MCP tool slow timed out after 250 ms");
       expect((await call(pool, "mcp.fixture.echo", { text: "still here" })).content).toBe(
         "echo: still here",
       );

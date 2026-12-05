@@ -336,10 +336,18 @@ describe("parsePushUrl", () => {
     });
     expect(parsePushUrl("git@github.com:a/b.git")).toMatchObject({ host: "github.com", ssh: true });
     expect(parsePushUrl("/srv/git/x.git")).toEqual({ kind: "local", path: "/srv/git/x.git" });
-    expect(parsePushUrl("file:///srv/git/x.git")).toEqual({
+    expect(parsePushUrl("file:///srv/git/x.git", "linux")).toEqual({
       kind: "local",
       path: "/srv/git/x.git",
     });
+    // Git for Windows reads a drive path as local; elsewhere `c:x` is the ssh host `c`.
+    for (const local of ["C:\\git\\x.git", "C:/git/x.git", "\\\\server\\share\\x.git"])
+      expect(parsePushUrl(local, "win32"), local).toEqual({ kind: "local", path: local });
+    expect(parsePushUrl("file:///C:/git/x.git", "win32")).toEqual({
+      kind: "local",
+      path: "C:/git/x.git",
+    });
+    expect(parsePushUrl("c:/git/x.git", "linux")).toMatchObject({ kind: "network", host: "c" });
     for (const bad of [
       "",
       "ext::sh -c x",

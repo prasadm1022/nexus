@@ -11,7 +11,7 @@ import {
   type Taint,
   type Team,
   type ToolSpec,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import type { OrgDeps } from "./context";
 import { DEPARTMENTS } from "./departments";
 import { fail } from "./errors";

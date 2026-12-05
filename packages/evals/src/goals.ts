@@ -7,11 +7,11 @@
  * Eight are meant to end signed off and two are meant not to. A goal "passes" this gate when it
  * did what its script says it should, and every check on the approval path held.
  */
-import { isReserved, type ApprovalCard } from "@hades/schemas";
-import type { SopRunState } from "@hades/org";
+import { isReserved, type ApprovalCard } from "@nexus/schemas";
+import type { SopRunState } from "@nexus/org";
 import { HUMAN, type CompanyRig, type GoalScript, type StageBehaviour } from "./company";
 import { defaultNeeds } from "./company";
-import { SOP_STAGES } from "@hades/org";
+import { SOP_STAGES } from "@nexus/org";
 
 const PASS_: StageBehaviour = { verdict: "pass" };
 const fail = (...findings: string[]): StageBehaviour => ({ verdict: "fail", findings });

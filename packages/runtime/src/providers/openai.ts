@@ -1,4 +1,4 @@
-import type { ProviderRequest, ProviderResponse } from "@hades/schemas";
+import type { ProviderRequest, ProviderResponse } from "@nexus/schemas";
 import { requestToOpenAI, responseFromOpenAI } from "../convert/openai";
 import { ToolNameCodec } from "../convert/toolnames";
 import type { Provider, ProviderCallOptions } from "../provider";

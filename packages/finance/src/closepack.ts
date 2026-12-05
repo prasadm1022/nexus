@@ -494,7 +494,7 @@ export function renderCloseMarkdown(pack: ClosePack): string {
     "",
     "---",
     "",
-    "Generated from the ledger log by @hades/finance. The output has no timestamps and depends only on the ledger state and the period. Finance drafts and records; it never moves money.",
+    "Generated from the ledger log by @nexus/finance. The output has no timestamps and depends only on the ledger state and the period. Finance drafts and records; it never moves money.",
     "",
   );
   return L.join("\n");

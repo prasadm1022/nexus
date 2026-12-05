@@ -1,4 +1,4 @@
-import type { ClockPort, IdPort } from "@hades/schemas";
+import type { ClockPort, IdPort } from "@nexus/schemas";
 import { fail } from "./errors";
 import type { Scrub } from "./graph";
 

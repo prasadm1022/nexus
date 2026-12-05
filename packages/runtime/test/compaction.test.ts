@@ -1,7 +1,7 @@
 /** HV-033: reversible context compaction, the archive, and the search tool. */
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import type { Message, Taint } from "@hades/schemas";
+import type { Message, Taint } from "@nexus/schemas";
 import {
   ContextArchive,
   compactMessages,

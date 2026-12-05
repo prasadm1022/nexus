@@ -1,5 +1,5 @@
 /** Shared fixtures: the reference connector wired to the mock sandbox, as a conformance harness. */
-import type { EgressPort } from "@hades/schemas";
+import type { EgressPort } from "@nexus/schemas";
 import {
   HttpJsonConnector,
   MockSandbox,

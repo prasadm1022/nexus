@@ -31,13 +31,13 @@ test fails if a role in any pack gets another `audit.*` tool.
 
 ## Run against the real sources
 
-`test/qa-audit.test.ts` runs the four checks with the real audit chain of `@hades/vault`
+`test/qa-audit.test.ts` runs the four checks with the real audit chain of `@nexus/vault`
 (`AuditLog.verifyChain`, and `verifyAuditJsonl` on an exported chain with one entry changed) and the
-real ledger of `@hades/finance` (its trial balance), and checks the exit codes. The receipts and the
+real ledger of `@nexus/finance` (its trial balance), and checks the exit codes. The receipts and the
 budget envelopes are still hand-built there: the gateway's receipts and org's envelopes are for the CLI to wire.
 
 ## What is not here
 
-- The `hades audit` command itself lives in `@hades/cli`. It has to build the sources and call `runAuditChecks`, print `formatAuditReport` and exit with `auditExitCode`.
-- Running the checks inside `vaultd`, out of reach of the `hades` process, needs the CLI and vaultd wiring. As a plain function they run in whichever process calls them.
+- The `nexus audit` command itself lives in `@nexus/cli`. It has to build the sources and call `runAuditChecks`, print `formatAuditReport` and exit with `auditExitCode`.
+- Running the checks inside `vaultd`, out of reach of the `nexus` process, needs the CLI and vaultd wiring. As a plain function they run in whichever process calls them.
 - `audit.run`, `audit.ledger`, `audit.eval-rerun` and `audit.report` are names inside the department ceiling that the runtime or CLI still has to register.

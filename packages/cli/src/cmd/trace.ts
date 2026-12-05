@@ -1,20 +1,25 @@
-/** `hades trace`: serve the company's real timeline to the animated dashboard. */
+/** `nexus trace`: serve the company's real timeline to the animated dashboard. */
 import { resolve } from "node:path";
-import type { ApprovalPort, AuditPort } from "@hades/schemas";
+import type { ApprovalPort, AuditPort } from "@nexus/schemas";
 import {
   Projection,
+  type OrgTables,
+  type TraceApp,
+  type TraceBus,
   TraceRecorder,
   consoleDeptId,
   createTraceApp,
   listenTrace,
   openTraceBus,
   tablesFromStore,
-} from "@hades/trace";
+} from "@nexus/trace";
 import { argc, flag, str, type CommandSpec, type Outcome } from "../command";
-import { openCompany, reconcile } from "../company";
+import { openCompany, reconcile, type Company } from "../company";
+import type { Paths } from "../config";
+import type { CliContext } from "../context";
 import { readConfig } from "../config";
 import { CliError, ExitCode } from "../exit";
-import { connect, daemonStatus } from "../vaultctl";
+import { connect, daemonStatus, type Connected } from "../vaultctl";
 
 const offline = (): Promise<never> => Promise.reject(new Error("vaultd is not running"));
 const OFFLINE_APPROVALS: ApprovalPort = {
@@ -45,7 +50,7 @@ export const traceCommand: CommandSpec = {
     port: { type: "string", description: "loopback port (8787)" },
     record: {
       type: "string",
-      description: "write a replayable recording; the console reads it with VITE_HADES_SOURCE=log",
+      description: "write a replayable recording; the console reads it with VITE_NEXUS_SOURCE=log",
     },
     token: {
       type: "string",
@@ -68,12 +73,6 @@ export const traceCommand: CommandSpec = {
     // deciding need it. A missing daemon is a watch-only server, not a failure to start.
     const status = await daemonStatus(paths);
     const vault = status.running ? await connect(paths, { console: true }) : undefined;
-    const consoleApi = vault?.console;
-    const company = openCompany(ctx, paths, {
-      approvals: vault?.runtime.ports.approvals ?? OFFLINE_APPROVALS,
-      audit: vault?.runtime.ports.audit ?? OFFLINE_AUDIT,
-    });
-    const bus = openTraceBus(paths.traceDb);
 
     // Approving from the dashboard is a presence check: the passphrase stays in this process and is
     // never sent to the browser. Absent means the operator can watch, nudge and comfort, not approve.
@@ -85,29 +84,8 @@ export const traceCommand: CommandSpec = {
       passphrase = line && line.length > 0 ? line : undefined;
     }
 
-    const tables = () => tablesFromStore(company.store);
-
-    const app = createTraceApp({
-      bus,
-      tables,
-      now: ctx.now,
-      approver: cfg.approver,
-      ...(consoleApi
-        ? {
-            approvals: consoleApi,
-            decide: (cardId, input) => consoleApi.decide(cardId, input),
-            killAll: (reason) => consoleApi.killAll(reason),
-            reconcile: async () => {
-              // The card is decided; org applies it here so the company actually changes.
-              await reconcile(company, consoleApi, ctx.now());
-            },
-          }
-        : {}),
-      ...(passphrase ? { passphrase: () => passphrase } : {}),
-      deptOfSeat: (seatId) => {
-        const employee = company.store.employees.get(seatId);
-        return employee ? consoleDeptId(employee.department) : undefined;
-      },
+    const { app, bus, company, tables } = openTimeline(ctx, paths, cfg.approver, vault, {
+      ...(passphrase ? { passphrase } : {}),
       ...(token ? { token } : {}),
     });
 
@@ -130,14 +108,14 @@ export const traceCommand: CommandSpec = {
       `  stream   ${listening.origin}/v1/trace/stream   (SSE, Last-Event-ID aware)`,
       `  events   ${listening.origin}/v1/trace/events   (polling fallback)`,
       `  operator POST ${listening.origin}/v1/operator/{halt|nudge|comfort|approval}`,
-      `  vaultd ${vault ? "connected" : "not running: watch-only until `hades vault start`"}`,
+      `  vaultd ${vault ? "connected" : "not running: watch-only until `nexus vault start`"}`,
       token
         ? "  token auth is on: set VITE_VAULT_TOKEN to the same secret"
         : "  token auth is off (loopback only)",
       recorder ? `  recording ${recorder.paths.log}` : "",
       recorder ? `  raw events ${recorder.paths.events}` : "",
       `The company has ${seats} seat(s) on the floor.`,
-      "In the dashboard: VITE_HADES_SOURCE=vault, then open http://localhost:5210",
+      "In the dashboard: VITE_NEXUS_SOURCE=vault, then open http://localhost:5210",
       "Press Ctrl-C to stop the timeline.",
     ].filter(Boolean);
     ctx.io.out(
@@ -167,3 +145,67 @@ export const traceCommand: CommandSpec = {
     };
   },
 };
+
+export interface Timeline {
+  app: TraceApp;
+  bus: TraceBus;
+  company: Company;
+  tables: () => OrgTables;
+  close(): void;
+}
+
+/**
+ * The company's live timeline: the org store, the trace bus and the app that serves them. Used by
+ * `nexus trace` and `nexus dashboard`. Without vaultd it watches only: halting and deciding need it.
+ * The passphrase, when given, stays in this process and is never sent to a browser.
+ */
+export function openTimeline(
+  ctx: CliContext,
+  paths: Paths,
+  approver: string,
+  vault: Connected | undefined,
+  opts: { passphrase?: string; token?: string } = {},
+): Timeline {
+  const consoleApi = vault?.console;
+  const company = openCompany(ctx, paths, {
+    approvals: vault?.runtime.ports.approvals ?? OFFLINE_APPROVALS,
+    audit: vault?.runtime.ports.audit ?? OFFLINE_AUDIT,
+  });
+  const bus = openTraceBus(paths.traceDb);
+  const tables = () => tablesFromStore(company.store);
+  const passphrase = opts.passphrase;
+  const app = createTraceApp({
+    bus,
+    tables,
+    now: ctx.now,
+    approver,
+    ...(consoleApi
+      ? {
+          approvals: consoleApi,
+          decide: (cardId, input) => consoleApi.decide(cardId, input),
+          killAll: (reason) => consoleApi.killAll(reason),
+          reconcile: async () => {
+            // The card is decided; org applies it here so the company actually changes.
+            await reconcile(company, consoleApi, ctx.now());
+          },
+        }
+      : {}),
+    ...(passphrase ? { passphrase: () => passphrase } : {}),
+    deptOfSeat: (seatId) => {
+      const employee = company.store.employees.get(seatId);
+      return employee ? consoleDeptId(employee.department) : undefined;
+    },
+    ...(opts.token ? { token: opts.token } : {}),
+  });
+  return {
+    app,
+    bus,
+    company,
+    tables,
+    close: () => {
+      app.close();
+      bus.close();
+      company.close();
+    },
+  };
+}

@@ -11,7 +11,7 @@
  */
 import { closeSync, existsSync, openSync } from "node:fs";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { sha256Hex } from "@hades/schemas";
+import { sha256Hex } from "@nexus/schemas";
 import { VaultError } from "./errors";
 
 export type SqlValue = SQLInputValue;

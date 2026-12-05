@@ -5,7 +5,7 @@ import {
   type ProviderResponse,
   type StopReason,
   type Usage,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { AbortError, ProviderError, type ProviderErrorKind } from "../errors";
 import type { Provider, ProviderCallOptions } from "../provider";
 

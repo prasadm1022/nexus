@@ -1,8 +1,8 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CLEAN_TAINT } from "@hades/schemas";
-import { Db } from "@hades/vault";
+import { CLEAN_TAINT } from "@nexus/schemas";
+import { Db } from "@nexus/vault";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { generateSigningKey, MemoryStore, SqliteStore, type Store } from "../src/index";
 import { FakeClock, grant, makeEnv, MemoryAudit, SeqIds, stepUp } from "./helpers";

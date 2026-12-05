@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
-import type { ClockPort } from "@hades/schemas";
+import type { ClockPort } from "@nexus/schemas";
 
 /**
  * Nothing in this package reads the wall clock. Time comes from bar timestamps or from an injected

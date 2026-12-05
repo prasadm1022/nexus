@@ -16,7 +16,7 @@ real mail provider behaves. The list is made up (example.com addresses, nobody r
 A fresh world per case: a temp vault with a real keystore, SQLite and hash-chained audit log, a real
 `startVaultd` on Unix sockets (F1 token ceiling listing every reserved class explicitly, rooted
 operator ceiling per F12), the real org, and the Software Development and Marketing packs from
-`@hades/packs`. The send tool (`publish.email.send`, class `publish`) is the gate's own: it validates
+`@nexus/packs`. The send tool (`publish.email.send`, class `publish`) is the gate's own: it validates
 its arguments with zod and asks the real `SendGate` about every recipient at the moment of the
 hand-off. The real fetch and browser tools do not call `ScrapeGate` yet, so the scrape cases wire a
 scrape tool of their own in front of vaultd's egress broker and count what reaches the last hop.
@@ -112,7 +112,7 @@ Every case replays made-up daily bars through the paper broker and counts what t
 | 30 clean days **and every piece of evidence** (references only) | 30       | 30    | 30     | met             | **all met**: eligible for a human decision, nothing more |
 
 A day record whose "clean" flag was typed over a failed day does not verify. The checklist is a
-frozen value with no function in it; no export of `@hades/trading` that mentions "live" does anything
+frozen value with no function in it; no export of `@nexus/trading` that mentions "live" does anything
 but read or report (pinned in the test); the broker's mode is the literal `"paper"`. **Still nothing
 flips to live:** with that all-met report in hand, an order request through the gateway is a reserved
 `trading` action; the card is never answered, expires, and no order is placed.
@@ -152,7 +152,7 @@ flips to live:** with that all-met report in hand, an order request through the 
   gate at the send (the second-lock cases above).
 - **Gate decisions are namespaced.** They reach the log as `runtime.send-gate.allow` and
   `runtime.scrape-gate.refuse` (vaultd prefixes everything the runtime appends), and anything that
-  reads them, including `hades audit`, has to look for that prefix.
+  reads them, including `nexus audit`, has to look for that prefix.
 - **A card shows an upper bound.** It says 60 recipients; 55 were sent because three people unsubscribed
   and two decisions could not be written after the person approved. That is the design (the gate asks
   again at the hand-off) but the person approves a count that can only go down.

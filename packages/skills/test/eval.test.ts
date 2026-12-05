@@ -1,4 +1,4 @@
-import type { ModelPort, ProviderRequest, ProviderResponse, ToolSpec } from "@hades/schemas";
+import type { ModelPort, ProviderRequest, ProviderResponse, ToolSpec } from "@nexus/schemas";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   completeWith,

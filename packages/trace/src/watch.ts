@@ -11,7 +11,7 @@
  * own cursor (`replayPending`), and the poller emits cards created later. The queue is always the
  * truth, so a replay is never invented.
  */
-import type { ApprovalCard } from "@hades/schemas";
+import type { ApprovalCard } from "@nexus/schemas";
 import type { Id } from "./events";
 import { Projection, type OrgTables } from "./projection";
 import type { TraceBus } from "./bus";

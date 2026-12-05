@@ -4,11 +4,11 @@ Terms as this repository uses them. Where a word has an everyday meaning, this i
 
 **Action class.** What a tool call does to the world: `read`, `write-local`, `write-external`, `money`, `trading`, `credential`, `cloud-resource`, `publish` or `irreversible`. vaultd's catalog assigns it, never the runtime. See **Reserved class** below and the [trust kernel](architecture/trust-kernel.md).
 
-**Anchor.** An audit chain head written down as `<seq>:<hash>` and kept somewhere else. `hades audit verify --anchor <seq>:<hash>` checks that the log still contains it, which catches a tail that was cut off.
+**Anchor.** An audit chain head written down as `<seq>:<hash>` and kept somewhere else. `nexus audit verify --anchor <seq>:<hash>` checks that the log still contains it, which catches a tail that was cut off.
 
 **Approval card (card).** A request for a human decision, shown in the console. The text is restated from vault data, never from model text. A card expires to deny. A _tool card_ asks about one exact call; a _decision card_ asks about a charter, a sign-off, a budget or a veto override. See [approvals and receipts](architecture/trust-kernel.md#approvals-and-receipts).
 
-**Audit chain.** The append-only log in the vault. Each entry holds the hash of the one before it, so an edit, a deletion or a reordering breaks the chain. `hades audit verify` checks it.
+**Audit chain.** The append-only log in the vault. Each entry holds the hash of the one before it, so an edit, a deletion or a reordering breaks the chain. `nexus audit verify` checks it.
 
 **Brain.** An employee's thinking: a model tier chosen per task, memory, skills and strategy notes. See [learning](plan/learning.md).
 
@@ -20,7 +20,7 @@ Terms as this repository uses them. Where a word has an everyday meaning, this i
 
 **Charter.** A goal turned into a title, objectives, success criteria and constraints. Only the CEO confirms it, in the console. See the [operating model](plan/operating-model.md).
 
-**Console.** The approval console: the one place where cards are decided, with a presence check. `hades console` serves it on loopback. See `@hades/console`.
+**Console.** The approval console: the one place where cards are decided, with a presence check. `nexus console` serves it on loopback. See `@nexus/console`.
 
 **Department.** A part of the company with teams, roles, guardrails and a hands ceiling. There are thirteen, in three waves.
 
@@ -56,11 +56,11 @@ Terms as this repository uses them. Where a word has an everyday meaning, this i
 
 **MCP.** Model Context Protocol. The runtime has a client pool for stdio MCP servers (their output is untrusted), and the goal-intake server is an MCP server that exposes only a draft submission and read-only status.
 
-**Pack.** A department's content as data: role templates, SOPs and skills, loaded and checked by `@hades/packs`.
+**Pack.** A department's content as data: role templates, SOPs and skills, loaded and checked by `@nexus/packs`.
 
 **Paper trading.** Simulated trading with no path to a broker. It is the only kind of trading in this repository ([ADR 0006](adr/0006-paper-only-trading.md)).
 
-**Port.** An interface between packages, defined in `@hades/schemas`. See [ports](architecture/ports.md).
+**Port.** An interface between packages, defined in `@nexus/schemas`. See [ports](architecture/ports.md).
 
 **Presence check (step-up).** A fresh proof that a human is at the console: the passphrase, or an RFC 6238 one-time code. Rate limited, with lockout. Every approval needs one.
 
@@ -72,7 +72,7 @@ Terms as this repository uses them. Where a word has an everyday meaning, this i
 
 **Receipt.** A single-use proof, bound to `hashArgs(tool, args)`, that an external write was allowed. The gateway mints and consumes it; the runtime never sees one. For reserved classes it comes from an approved card; for `write-external` vaultd mints a policy receipt itself.
 
-**Recovery key.** A second way to unlock the vault, printed once by `hades init` and stored nowhere. See the [recovery runbook](runbooks/recovery-key.md).
+**Recovery key.** A second way to unlock the vault, printed once by `nexus init` and stored nowhere. See the [recovery runbook](runbooks/recovery-key.md).
 
 **Reserved class.** `money`, `trading`, `credential`, `cloud-resource`, `publish` and `irreversible`. Each use needs a human-approved card and a receipt, is never auto-approved, and is unavailable to a tainted run.
 
@@ -98,15 +98,15 @@ Terms as this repository uses them. Where a word has an everyday meaning, this i
 
 **Terms gate.** `canRecordForLearning`: no run of a closed provider is recorded for learning until counsel has approved that provider and plan.
 
-**Ticket.** Two meanings. A _work ticket_ is a unit of work inside the company (`@hades/org`). A _build ticket_ is a file in `tickets/HV-###-*.md` that plans this repository's own construction.
+**Ticket.** Two meanings. A _work ticket_ is a unit of work inside the company (`@nexus/org`). A _build ticket_ is a file in `tickets/HV-###-*.md` that plans this repository's own construction.
 
 **Tier (model tier).** `teacher`, `specialist` or `own`: which kind of model does the work.
 
 **Trace.** A scrubbed record of a run: who executed, the plan, steps, outcome, cost, taint and whether it may be used for training.
 
-**Trust kernel.** `@hades/vault` and `@hades/vaultd`: everything that holds a key or makes a security decision.
+**Trust kernel.** `@nexus/vault` and `@nexus/vaultd`: everything that holds a key or makes a security decision.
 
-**Vault.** The private datastore folder (keystore, SQLite database, encrypted blobs), and the `@hades/vault` package that manages it. **`vaultd`** is the separate trusted process that holds the unlocked vault and serves every decision.
+**Vault.** The private datastore folder (keystore, SQLite database, encrypted blobs), and the `@nexus/vault` package that manages it. **`vaultd`** is the separate trusted process that holds the unlocked vault and serves every decision.
 
 **Veto.** A block that Security, QA & Audit or Legal & Compliance can place on a ticket. Only the CEO can override it, with a card.
 

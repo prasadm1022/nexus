@@ -14,7 +14,7 @@
  * The model is a script, so this tests the machinery around a model, not what a model would write
  * or decide. The mail transport is an in-memory outbox.
  */
-import { sha256Hex } from "@hades/schemas";
+import { sha256Hex } from "@nexus/schemas";
 import { CompanyRig, type GoalScript } from "./company";
 import { FakeClock } from "./fakes";
 import { verifyWorld } from "./gate-p2";

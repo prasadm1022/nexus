@@ -1,11 +1,11 @@
-/** `hades skills`, `hades audit verify` and `hades kill`. */
+/** `nexus skills`, `nexus audit verify` and `nexus kill`. */
 import { existsSync } from "node:fs";
-import { formatAuditReport } from "@hades/packs";
-import { Keyring, SkillRegistry } from "@hades/skills";
-import { Vault } from "@hades/vault";
+import { formatAuditReport } from "@nexus/packs";
+import { Keyring, SkillRegistry } from "@nexus/skills";
+import { Vault } from "@nexus/vault";
 import { argc, flag, str, type CommandSpec, type Invocation, type Outcome } from "../command";
 import { auditCheckExit, checkAudit } from "../auditcheck";
-import { readConfig, type HadesConfig } from "../config";
+import { readConfig, type NexusConfig } from "../config";
 import { CliError, ExitCode } from "../exit";
 import { clean } from "../io";
 import { table } from "../render";
@@ -71,7 +71,7 @@ function parseAnchor(inv: Invocation): { seq: number; hash: string } | undefined
  */
 async function openVaultForAudit(
   inv: Invocation,
-  cfg: HadesConfig,
+  cfg: NexusConfig,
   asCheck: boolean,
 ): Promise<Vault> {
   const passphrase = await passphraseFor(inv, { confirm: false, prompt: "Vault passphrase: " });
@@ -188,14 +188,14 @@ export const killCommand: CommandSpec = {
         const s = await api.killState();
         return {
           data: { engaged: s.killed, epoch: s.epoch },
-          text: `Kill switch engaged (epoch ${s.epoch}). Every token is revoked; none will be issued until \`hades kill reset\`.`,
+          text: `Kill switch engaged (epoch ${s.epoch}). Every token is revoked; none will be issued until \`nexus kill reset\`.`,
         };
       }
       if (!ctx.io.interactive) {
         throw new CliError(
           ExitCode.denied,
           "resetting the kill switch needs a person at a terminal",
-          "Run `hades kill reset` yourself.",
+          "Run `nexus kill reset` yourself.",
         );
       }
       const by = str(inv, "by") ?? cfg.approver;

@@ -1,5 +1,5 @@
 /** Small text renderers shared by the commands. Everything printed from stored text goes through `clean`. */
-import type { ApprovalCard } from "@hades/schemas";
+import type { ApprovalCard } from "@nexus/schemas";
 import { clean } from "./io";
 
 export function table(headers: string[], rows: string[][]): string {

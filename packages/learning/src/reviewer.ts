@@ -5,7 +5,7 @@ import {
   type ModelPort,
   type Trace,
   type Usage,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 import type { TraceArchive } from "./archive";
 import { fail } from "./errors";

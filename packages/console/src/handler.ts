@@ -9,7 +9,7 @@
  * a backend that forgot to ask would still not approve from here.
  *
  * Every response carries the same security headers: a CSP with `default-src 'none'` and no inline
- * script or style, no framing, no sniffing, no referrer, no caching.
+ * script or style, no framing, no sniffing, no referrer to other origins, no caching.
  */
 import { createHash, randomBytes } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -28,14 +28,17 @@ const SECURITY_HEADERS: Record<string, string> = {
   "content-security-policy": CONSOLE_CSP,
   "x-content-type-options": "nosniff",
   "x-frame-options": "DENY",
-  "referrer-policy": "no-referrer",
+  // Not "no-referrer": under that policy a browser sends `Origin: null` on a form post (Fetch spec,
+  // "append a request Origin header"), and the Origin check below would refuse every approval.
+  // "same-origin" still sends nothing to another origin.
+  "referrer-policy": "same-origin",
   "cache-control": "no-store",
   "cross-origin-opener-policy": "same-origin",
   "cross-origin-resource-policy": "same-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
 };
 
-const COOKIE = "hades_console";
+const COOKIE = "nexus_console";
 const CARD_PATH = /^\/cards\/([A-Za-z0-9][A-Za-z0-9._:-]{0,127})(\/decide)?$/;
 
 const DEFAULTS = {
@@ -221,14 +224,14 @@ export function createConsoleHandler(deps: ConsoleDeps): ConsoleHandle {
   };
 
   const cookieOf = (req: IncomingMessage): string | undefined =>
-    /(?:^|;\s*)hades_console=([A-Za-z0-9_-]{20,64})(?:;|$)/.exec(req.headers.cookie ?? "")?.[1];
+    /(?:^|;\s*)nexus_console=([A-Za-z0-9_-]{20,64})(?:;|$)/.exec(req.headers.cookie ?? "")?.[1];
 
   async function afterDecision(card: ApprovalCard): Promise<string> {
     if (!deps.afterDecision) return "";
     try {
       return (await deps.afterDecision(card)) ?? "";
     } catch {
-      return "The decision is recorded in the vault, but applying it to the company failed. Run hades status.";
+      return "The decision is recorded in the vault, but applying it to the company failed. Run nexus status.";
     }
   }
 
@@ -326,7 +329,7 @@ export function createConsoleHandler(deps: ConsoleDeps): ConsoleHandle {
             title: "Launch link not valid",
             body: messageBody(
               "error",
-              "This link was already used or has expired. Run hades console again for a new one.",
+              "This link was already used or has expired. Run nexus console again for a new one.",
               [],
             ),
           }),
@@ -350,7 +353,7 @@ export function createConsoleHandler(deps: ConsoleDeps): ConsoleHandle {
           title: "Sign in with the launch link",
           body: messageBody(
             "error",
-            "Open the link that hades console printed. It works once.",
+            "Open the link that nexus console printed. It works once.",
             [],
           ),
         }),

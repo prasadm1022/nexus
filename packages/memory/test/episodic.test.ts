@@ -1,4 +1,4 @@
-import type { RunEvent } from "@hades/runtime";
+import type { RunEvent } from "@nexus/runtime";
 import { describe, expect, it } from "vitest";
 import { EpisodeRecorder, EpisodicMemory, episodeId } from "../src/episodic";
 import { PLANTED_SECRET, T0, rig, scrub } from "./helpers";

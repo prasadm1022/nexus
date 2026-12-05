@@ -6,7 +6,7 @@ import { TraceBus } from "../src/bus";
 
 const dirs: string[] = [];
 const tempDb = (): string => {
-  const dir = mkdtempSync(join(tmpdir(), "hades-trace-bus-"));
+  const dir = mkdtempSync(join(tmpdir(), "nexus-trace-bus-"));
   dirs.push(dir);
   return join(dir, "trace.sqlite");
 };

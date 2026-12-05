@@ -1,11 +1,11 @@
 /**
- * @hades/trace: the company's timeline, as the dashboard already understands it.
+ * @nexus/trace: the company's timeline, as the dashboard already understands it.
  *
  * `TraceBus` is the append-only log every endpoint reads. `Projection` turns live org tables into
  * the boot payload. `createTraceApp`/`listenTrace` serve the four routes, `CompanyWatcher` derives
- * deltas, `Operator` applies the four console actions, and `createRunTraceSink` lets `hades run`
+ * deltas, `Operator` applies the four console actions, and `createRunTraceSink` lets `nexus run`
  * write real runs into the same log. `LogCodec`/`TraceRecorder` produce a recording the console can
- * replay with `VITE_HADES_SOURCE=log`.
+ * replay with `VITE_NEXUS_SOURCE=log`.
  */
 export { TraceBus, TraceBusError, openTraceBus } from "./bus";
 export {

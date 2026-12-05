@@ -1,15 +1,15 @@
 /**
- * `hades run` loads the site-terms register before it starts any work: a register that is there
+ * `nexus run` loads the site-terms register before it starts any work: a register that is there
  * but wrong stops the run (exit 1) instead of being ignored, and a good one does not get in the
  * way of runs that scrape nothing. The refusal paths themselves are in `scrape.test.ts`.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { SqliteOrgStore } from "@hades/org";
+import { SqliteOrgStore } from "@nexus/org";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { ExitCode, HadesConfig, demoProvider, demoRoles, demoTools, type CliContext } from "../src";
+import { ExitCode, NexusConfig, demoProvider, demoRoles, demoTools, type CliContext } from "../src";
 import {
   PASS,
-  hades,
+  nexus,
   initHome,
   makeHome,
   startInProcessDaemon,
@@ -24,7 +24,7 @@ beforeEach(async () => {
   await initHome(h);
   d = await startInProcessDaemon(
     h,
-    HadesConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
+    NexusConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
   );
 });
 afterEach(async () => {
@@ -40,10 +40,10 @@ const ctx: Partial<CliContext> = {
 };
 
 async function ticket(): Promise<string> {
-  const g = await hades(h.home, ["goal", "Fix the lint errors in the sample project", "--json"], {
+  const g = await nexus(h.home, ["goal", "Fix the lint errors in the sample project", "--json"], {
     io: { interactive: true },
   });
-  const ok = await hades(h.home, ["approve", String(g.json().result?.cardId)], {
+  const ok = await nexus(h.home, ["approve", String(g.json().result?.cardId)], {
     io: { interactive: true, secrets: [PASS] },
   });
   expect(ok.code).toBe(0);
@@ -57,11 +57,11 @@ async function ticket(): Promise<string> {
   }
 }
 
-describe("hades run and the site-terms register", () => {
+describe("nexus run and the site-terms register", () => {
   it("refuses to start with a register file that is wrong, and says so", async () => {
     const id = await ticket();
     writeFileSync(h.paths.siteTerms, JSON.stringify([{ host: "ok.example", verdict: "sure" }]));
-    const r = await hades(h.home, ["run", id, "--json"], { ctx });
+    const r = await nexus(h.home, ["run", id, "--json"], { ctx });
     expect(r.code).toBe(ExitCode.failure);
     expect(JSON.stringify(r.json())).toContain("site-terms file is refused");
   });
@@ -69,7 +69,7 @@ describe("hades run and the site-terms register", () => {
   it("a good register, or none, does not stop a run that scrapes nothing", async () => {
     const id = await ticket();
     // no budget yet, so the run stops there (7): it got past the register and into the SOP
-    expect((await hades(h.home, ["run", id], { ctx })).code).toBe(ExitCode.waiting);
+    expect((await nexus(h.home, ["run", id], { ctx })).code).toBe(ExitCode.waiting);
     writeFileSync(
       h.paths.siteTerms,
       JSON.stringify([
@@ -82,6 +82,6 @@ describe("hades run and the site-terms register", () => {
         },
       ]),
     );
-    expect((await hades(h.home, ["run", id], { ctx })).code).toBe(ExitCode.waiting);
+    expect((await nexus(h.home, ["run", id], { ctx })).code).toBe(ExitCode.waiting);
   });
 });

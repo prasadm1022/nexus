@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// @hades/trading: deterministic PAPER trading. Nothing here routes a live order.
+// @nexus/trading: deterministic PAPER trading. Nothing here routes a live order.
 export * from "./decimal";
 export * from "./types";
 export * from "./prng";

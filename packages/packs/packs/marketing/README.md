@@ -24,7 +24,7 @@ The department's guardrail is "every send or publish needs legal sign-off and yo
 at `deliver`, a `citation` whose ref is `legal-approval:<record id>`. A test runs both SOPs through
 the real SOP engine and shows that without it the ticket never reaches `deliver`.
 
-`legal-approval` is **not an evidence kind** in `@hades/schemas` (`Evidence.kind` has seven values),
+`legal-approval` is **not an evidence kind** in `@nexus/schemas` (`Evidence.kind` has seven values),
 and a SOP definition can only name those. So the engine can only check that a citation exists, not
 that it is a real Legal record. The real check is `SendGate` in `src/compliance`: it looks the record
 up and refuses unless it is approved, by someone other than the requester, for this campaign and

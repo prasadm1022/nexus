@@ -19,7 +19,7 @@ reuse:
 
 ## Goal
 
-Parse and write SKILL.md (front matter plus body) in the Agent Skills format with hades fields; validate and hash the whole skill directory.
+Parse and write SKILL.md (front matter plus body) in the Agent Skills format with nexus fields; validate and hash the whole skill directory.
 
 ## Acceptance criteria
 

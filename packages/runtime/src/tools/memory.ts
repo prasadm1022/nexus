@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Taint } from "@hades/schemas";
+import type { Taint } from "@nexus/schemas";
 import {
   jsonSchema,
   parseArgs,
@@ -17,7 +17,7 @@ export interface MemoryRecord {
   taint?: Taint;
 }
 
-/** What the runtime needs from a memory backend; @hades/memory is adapted to this by the CLI. */
+/** What the runtime needs from a memory backend; @nexus/memory is adapted to this by the CLI. */
 export interface MemoryStore {
   read(
     q: { query?: string; key?: string; limit: number },

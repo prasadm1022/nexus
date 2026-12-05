@@ -1,9 +1,10 @@
 /** Helpers for the tool tests: a temp workspace on the real filesystem and a tool context. */
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach } from "vitest";
 import type { ToolContext } from "../src/index";
+import { symlinkOrSkip } from "./links";
 
 export function toolCtx(roots: string[] | undefined, over: Partial<ToolContext> = {}): ToolContext {
   return {
@@ -28,8 +29,9 @@ export function useTempTree() {
     for (const d of made.splice(0)) rmSync(d, { recursive: true, force: true });
   });
   return (files: Record<string, string> = {}, links: Record<string, string> = {}) => {
-    // realpath: on some systems the temp directory is itself a symlink.
-    const base = realpathSync(mkdtempSync(join(tmpdir(), "hv-rt-")));
+    // realpath: on some systems the temp directory is itself a symlink. The native one, as the
+    // guard uses: on Windows it also expands a short 8.3 name such as RUNNER~1.
+    const base = realpathSync.native(mkdtempSync(join(tmpdir(), "hv-rt-")));
     made.push(base);
     const root = join(base, "root");
     mkdirSync(root);
@@ -44,7 +46,7 @@ export function useTempTree() {
     for (const [rel, target] of Object.entries(links)) {
       const p = join(root, rel);
       mkdirSync(dirname(p), { recursive: true });
-      symlinkSync(target.replaceAll("$OUTSIDE", outside), p);
+      symlinkOrSkip(target.replaceAll("$OUTSIDE", outside), p);
     }
     return { base, root, outside };
   };

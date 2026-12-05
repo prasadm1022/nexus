@@ -1,7 +1,7 @@
 /**
  * The company world for Gate P2: the P1 rig (real vault, real vaultd on Unix sockets, real
  * clients) with the real org on top of it, the Software Development pack (and the Security pack,
- * for a vetoing employee) installed from @hades/packs, and a scripted model behind the real agent
+ * for a vetoing employee) installed from @nexus/packs, and a scripted model behind the real agent
  * loop.
  *
  *   console-source goal -> charter -> confirmation card (presence check) -> tickets -> HR forms a
@@ -24,7 +24,7 @@ import {
   type RunEvent,
   type RunEventSink,
   type ScriptTurn,
-} from "@hades/runtime";
+} from "@nexus/runtime";
 import {
   AgentStageExecutor,
   DEPARTMENT_IDS,
@@ -42,8 +42,8 @@ import {
   type LessonCandidate,
   type Org,
   type OrgTicket,
-} from "@hades/org";
-import { PACKS_ROOT, installPacks, loadPack, type LoadedPack } from "@hades/packs";
+} from "@nexus/org";
+import { PACKS_ROOT, installPacks, loadPack, type LoadedPack } from "@nexus/packs";
 import type {
   ActionClass,
   ApprovalCard,
@@ -51,9 +51,9 @@ import type {
   Employee,
   ProviderRequest,
   SopStage,
-} from "@hades/schemas";
-import { newId } from "@hades/schemas";
-import { defaultCatalog, renderFact, type ToolCatalog } from "@hades/vaultd";
+} from "@nexus/schemas";
+import { newId } from "@nexus/schemas";
+import { defaultCatalog, renderFact, type ToolCatalog } from "@nexus/vaultd";
 import { join } from "node:path";
 import { SeqIds, type FakeClock } from "./fakes";
 import { CARD_TTL_MS, Rig, STEP_UP } from "./rig";
@@ -309,7 +309,7 @@ const loadOne = (id: string): Promise<LoadedPack> => {
 };
 const loadPacks = (ids: readonly string[]): Promise<LoadedPack[]> => Promise.all(ids.map(loadOne));
 
-/** What a world is made of beyond the default: more packs (installed from `@hades/packs`) and tools. */
+/** What a world is made of beyond the default: more packs (installed from `@nexus/packs`) and tools. */
 export interface CompanyOptions {
   /** Pack ids to install. Default: software-development and security (Gate P2). */
   packs?: readonly string[];

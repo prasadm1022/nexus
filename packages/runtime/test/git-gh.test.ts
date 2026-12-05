@@ -29,6 +29,9 @@ import {
 import { rig, runInput, USAGE_3500 } from "./helpers";
 import { toolCtx, useTempTree } from "./tool-helpers";
 
+/** A path as git's shell reads it: on Windows, backslashes would be escapes, so use slashes. */
+const shPath = (p: string): string => p.replaceAll("\\", "/");
+
 const tree = useTempTree();
 
 interface Call {
@@ -811,7 +814,7 @@ const sh = (args: string[], cwd: string): string =>
 
 describe.skipIf(!hasGit)("git tool against real git", () => {
   const real = (root: string) => {
-    const t = createGitTool({ identity: { name: "Hades Test", email: "test@hades.invalid" } });
+    const t = createGitTool({ identity: { name: "Nexus Test", email: "test@nexus.invalid" } });
     const ctx = toolCtx([root]);
     return (args: Record<string, unknown>, c = ctx): Promise<ToolExecResult> => t.execute(args, c);
   };
@@ -829,7 +832,7 @@ describe.skipIf(!hasGit)("git tool against real git", () => {
     expect(ok(await git({ subcommand: "status" }))).toContain("A  a.txt");
     ok(await git({ subcommand: "commit", message: "first commit" }));
     expect(ok(await git({ subcommand: "log" }))).toMatch(
-      /^[0-9a-f]+ \d{4}-\d{2}-\d{2} Hades Test first commit\n?$/,
+      /^[0-9a-f]+ \d{4}-\d{2}-\d{2} Nexus Test first commit\n?$/,
     );
     expect(ok(await git({ subcommand: "ls-files" })).trim()).toBe("a.txt");
     writeFileSync(join(root, "a.txt"), "two\n");
@@ -847,7 +850,7 @@ describe.skipIf(!hasGit)("git tool against real git", () => {
     ok(await git({ subcommand: "init" }));
     const marker = join(root, "hook-ran");
     const hook = join(root, ".git", "hooks", "pre-commit");
-    writeFileSync(hook, `#!/bin/sh\ntouch '${marker}'\n`, { mode: 0o755 });
+    writeFileSync(hook, `#!/bin/sh\ntouch '${shPath(marker)}'\n`, { mode: 0o755 });
     writeFileSync(join(root, "a.txt"), "x\n");
     ok(await git({ subcommand: "add", paths: ["a.txt"] }));
     ok(await git({ subcommand: "commit", message: "m" }));
@@ -859,14 +862,14 @@ describe.skipIf(!hasGit)("git tool against real git", () => {
     const git = real(root);
     ok(await git({ subcommand: "init" }));
     const marker = join(root, "fsmonitor-ran");
-    sh(["config", "--local", "core.fsmonitor", `touch '${marker}'`], root);
+    sh(["config", "--local", "core.fsmonitor", `touch '${shPath(marker)}'`], root);
     const r = await git({ subcommand: "status" });
     expect(r.isError).toBe(true);
     expect(r.content).toMatch(/core\.fsmonitor/);
     expect(existsSync(marker)).toBe(false);
     // A clean filter configured the same way is refused too.
     sh(["config", "--local", "--unset", "core.fsmonitor"], root);
-    sh(["config", "--local", "filter.evil.clean", `touch '${marker}'`], root);
+    sh(["config", "--local", "filter.evil.clean", `touch '${shPath(marker)}'`], root);
     writeFileSync(join(root, ".gitattributes"), "* filter=evil\n");
     writeFileSync(join(root, "a.txt"), "x\n");
     const r2 = await git({ subcommand: "add", paths: ["a.txt"] });
@@ -888,7 +891,7 @@ describe.skipIf(!hasGit)("git tool against real git", () => {
     const { root } = tree();
     // Local-path targets are off by default (F16); this test is the operator who turned them on.
     const t = createGitTool({
-      identity: { name: "Hades Test", email: "test@hades.invalid" },
+      identity: { name: "Nexus Test", email: "test@nexus.invalid" },
       allowLocalPush: true,
     });
     const git = (args: Record<string, unknown>, c = toolCtx([root])): Promise<ToolExecResult> =>

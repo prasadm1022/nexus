@@ -18,8 +18,8 @@ import type {
   BudgetEnvelope,
   Money,
   Team,
-} from "@hades/schemas";
-import type { LevelRecord, OrgStore, OrgTicket, SopRunState } from "@hades/org";
+} from "@nexus/schemas";
+import type { LevelRecord, OrgStore, OrgTicket, SopRunState } from "@nexus/org";
 import {
   CONSOLE_DEPARTMENTS,
   consoleDept,

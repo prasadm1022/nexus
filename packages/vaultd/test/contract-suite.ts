@@ -3,7 +3,7 @@
  * (HV-026). Whatever a caller can observe through the five ports and the console API must be
  * the same on both sides: results, error codes, audit entries, and what is refused.
  */
-import { CLEAN_TAINT, hashArgs, type CapabilityClaims, type Grant } from "@hades/schemas";
+import { CLEAN_TAINT, hashArgs, type CapabilityClaims, type Grant } from "@nexus/schemas";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { receiptCoverage, VaultdError } from "../src/index";
 import type { Harness } from "./harness";

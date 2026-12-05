@@ -10,8 +10,8 @@ import type {
   AuditPort,
   ModelPort,
   TokenIssuerPort,
-} from "@hades/schemas";
-import { newId, type Team } from "@hades/schemas";
+} from "@nexus/schemas";
+import { newId, type Team } from "@nexus/schemas";
 import {
   RoleRegistry,
   SopRegistry,
@@ -27,7 +27,7 @@ import {
   type OrgStore,
   type OrgTicket,
   type StageExecutor,
-} from "@hades/org";
+} from "@nexus/org";
 import type { Paths } from "./config";
 import type { CliContext } from "./context";
 import { CliError, ExitCode } from "./exit";
@@ -169,7 +169,7 @@ export const dollars = (micros: bigint): string => formatUsd(usd(micros));
 export const describeApplied = (a: Applied): string =>
   `${a.purpose} card ${a.cardId}: ${a.ok ? a.result : `not applied (${a.result})`}`;
 
-/** Envelope rows for the console and `hades budget`, with money formatted by org. */
+/** Envelope rows for the console and `nexus budget`, with money formatted by org. */
 export function budgetRows(
   store: OrgStore,
   period: string,

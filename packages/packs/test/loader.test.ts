@@ -1,7 +1,7 @@
-import { mkdir, mkdtemp, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { RoleRegistry, SopRegistry } from "@hades/org";
-import { Keyring, SkillError, SkillRegistry } from "@hades/skills";
+import { RoleRegistry, SopRegistry } from "@nexus/org";
+import { Keyring, SkillError, SkillRegistry } from "@nexus/skills";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   PackError,
@@ -12,6 +12,7 @@ import {
   type PackErrorCode,
 } from "../src/index";
 import { manifest, role, skillMd, sop, tempDir, writePack, type Files } from "./helpers";
+import { symlinkOrSkipAsync } from "../../runtime/test/links";
 
 let tmp: Awaited<ReturnType<typeof tempDir>>;
 beforeEach(async () => {
@@ -78,7 +79,7 @@ describe("loadPack: malformed packs", () => {
     const dir = await writePack(tmp.dir, { "roles/demo-role.json": null });
     await writeFile(join(tmp.dir, "elsewhere.json"), role());
     await mkdir(join(dir, "roles"), { recursive: true });
-    await symlink(join(tmp.dir, "elsewhere.json"), join(dir, "roles", "demo-role.json"));
+    await symlinkOrSkipAsync(join(tmp.dir, "elsewhere.json"), join(dir, "roles", "demo-role.json"));
     await expect(loadPack(dir)).rejects.toMatchObject({ code: "missing-file" });
   });
 });

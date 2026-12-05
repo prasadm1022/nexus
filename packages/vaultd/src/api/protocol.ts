@@ -15,7 +15,7 @@ import {
   EgressResponse,
   Grant,
   ToolOutcome,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 import {
   ApprovalError,

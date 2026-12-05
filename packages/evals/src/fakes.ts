@@ -3,14 +3,14 @@
  * Nothing here opens a socket or sleeps. The egress transport is where the "internet" is played,
  * so a scenario decides exactly what a remote server answers and can read what it was sent.
  */
-import type { ClockPort, IdPort } from "@hades/schemas";
+import type { ClockPort, IdPort } from "@nexus/schemas";
 import type {
   DnsResolver,
   HttpTransport,
   ResolvedAddress,
   TransportRequest,
   TransportResponse,
-} from "@hades/vaultd";
+} from "@nexus/vaultd";
 
 export class FakeClock implements ClockPort {
   constructor(public t = Date.parse("2026-11-30T12:00:00.000Z")) {}

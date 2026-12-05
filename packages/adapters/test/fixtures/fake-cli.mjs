@@ -5,9 +5,18 @@ import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { basename } from "node:path";
 import process from "node:process";
+import { isSea } from "node:sea";
 import { setInterval, setTimeout } from "node:timers";
 
-const who = basename(process.argv[1]);
+// On Windows the tests build this file into a real .exe (a Node single executable), because
+// Windows cannot run a script by its #! line. There the helper below is this same program again.
+if (process.env.FAKE_HELPER === "1") {
+  setInterval(() => {}, 1000);
+  setTimeout(() => process.exit(3), 60_000);
+  await new Promise(() => {});
+}
+
+const who = basename(process.argv[1]).replace(/.exe$/i, "");
 const mode = process.env.FAKE_MODE ?? "ok";
 const args = process.argv.slice(2);
 
@@ -28,10 +37,8 @@ const dumpPids = (extra = {}) => {
 const helper = () =>
   spawn(
     process.execPath,
-    ["-e", "setInterval(() => {}, 1000); setTimeout(() => process.exit(3), 60000)"],
-    {
-      stdio: "inherit",
-    },
+    isSea() ? [] : ["-e", "setInterval(() => {}, 1000); setTimeout(() => process.exit(3), 60000)"],
+    { stdio: "inherit", env: { ...process.env, FAKE_HELPER: "1" } },
   );
 
 let stdin = "";

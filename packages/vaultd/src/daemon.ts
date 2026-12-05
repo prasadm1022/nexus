@@ -8,8 +8,8 @@
  * revocations and the kill switch persist in the vault's SQLite file and survive a restart.
  */
 import { randomBytes } from "node:crypto";
-import type { ClockPort, Grant, IdPort } from "@hades/schemas";
-import type { SecretStore, Vault, VaultOpenOptions } from "@hades/vault";
+import type { ClockPort, Grant, IdPort } from "@nexus/schemas";
+import type { SecretStore, Vault, VaultOpenOptions } from "@nexus/vault";
 import { createVaultdCore, type VaultdCore, type VaultdCoreOptions } from "./core";
 import type { SecretResolver } from "./egress/broker";
 import { createConsoleApi, createRuntimeApi } from "./api/local";

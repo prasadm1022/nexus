@@ -23,7 +23,7 @@ import {
   type IdPort,
   type TokenIssuerPort,
   type TokenRequest,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 import { GrantError, KillSwitchError, TokenError } from "./errors";
 import { narrow } from "./grants";

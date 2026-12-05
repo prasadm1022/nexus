@@ -21,7 +21,7 @@
  * when two layers both constrain it, the result is the intersection, which can be an empty list
  * (meaning nothing is allowed in that dimension), never a wider one.
  */
-import { ActionClass, canonicalJson, Grant } from "@hades/schemas";
+import { ActionClass, canonicalJson, Grant } from "@nexus/schemas";
 import { GrantError } from "./errors";
 
 type Constraints = Grant["constraints"];

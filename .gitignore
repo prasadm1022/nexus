@@ -7,7 +7,11 @@ coverage/
 .env.*
 !.env.example
 .DS_Store
-.hades/
+.nexus/
 *.hvault/
 .vitest/
 tmp/
+
+# dashboard session recordings (dev server)
+.nexus-log/
+.nexus-log/

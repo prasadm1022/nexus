@@ -1,6 +1,6 @@
 {
-  "name": "@hades/trace",
-  "version": "3.0.0",
+  "name": "@nexus/trace",
+  "version": "3.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -8,8 +8,8 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@hades/org": "*",
-    "@hades/runtime": "*",
-    "@hades/schemas": "*"
+    "@nexus/org": "*",
+    "@nexus/runtime": "*",
+    "@nexus/schemas": "*"
   }
 }

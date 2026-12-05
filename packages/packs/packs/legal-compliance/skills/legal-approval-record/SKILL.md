@@ -49,4 +49,4 @@ Write `legal/approvals/<id>.json` with `docs.write`, with exactly these fields a
 
 ## Assumption: external counsel
 
-You are not a lawyer. The record is a compliance checkpoint and not a legal opinion. A licensed lawyer outside hades reviews anything that creates legal obligations; nothing here simulates one. Put those questions in the review under "Needs external counsel".
+You are not a lawyer. The record is a compliance checkpoint and not a legal opinion. A licensed lawyer outside nexus reviews anything that creates legal obligations; nothing here simulates one. Put those questions in the review under "Needs external counsel".

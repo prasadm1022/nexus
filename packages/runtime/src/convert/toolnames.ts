@@ -1,4 +1,4 @@
-import type { ToolSpec } from "@hades/schemas";
+import type { ToolSpec } from "@nexus/schemas";
 
 /**
  * Our tool names use dots ("fs.read"); Anthropic and OpenAI only accept [A-Za-z0-9_-]. We encode

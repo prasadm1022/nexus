@@ -7,7 +7,7 @@ import {
   type ClockPort,
   type IdPort,
   type Trace,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import {
   ScanPolicy,
   computeContentHash,
@@ -16,7 +16,7 @@ import {
   scanSkill,
   serializeSkillMd,
   type SkillFile,
-} from "@hades/skills";
+} from "@nexus/skills";
 import type { TraceArchive } from "./archive";
 import { CandidateRecord, type TraceRecord } from "./records";
 import { screenText } from "./screen";

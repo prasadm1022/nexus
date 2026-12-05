@@ -2,7 +2,7 @@
  * Per-run call counters, persisted in the Store. `take` checks and increments atomically so two
  * concurrent calls cannot both slip under a cap.
  */
-import { sha256Hex } from "@hades/schemas";
+import { sha256Hex } from "@nexus/schemas";
 import { Mutex, type Store } from "./store";
 
 export interface CounterLimit {

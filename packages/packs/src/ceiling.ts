@@ -1,5 +1,5 @@
-import { DEPARTMENTS, hostCovers, rootCovers, toolCovers } from "@hades/org";
-import { isReserved, type DepartmentId, type Grant, type SkillRequires } from "@hades/schemas";
+import { DEPARTMENTS, hostCovers, rootCovers, toolCovers } from "@nexus/org";
+import { isReserved, type DepartmentId, type Grant, type SkillRequires } from "@nexus/schemas";
 
 /**
  * Pack data may only ask for hands the department can give. Permissions only narrow (invariant 2):

@@ -4,7 +4,7 @@ import {
   type ActionClass,
   type DepartmentId,
   type Grant,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 
 /**
  * The 13 departments as data. Ceilings are the most a department's hands can ever hold; reserved
@@ -177,7 +177,7 @@ const defs: DepartmentDefinition[] = [
     teams: [{ name: "finance", roles: ["project-manager", "accountant", "reviewer"] }],
     guardrails: [
       "Drafts payments; you execute at the bank.",
-      "Keeps a double-entry ledger; no money moves from inside hades.",
+      "Keeps a double-entry ledger; no money moves from inside nexus.",
     ],
     hasVeto: false,
     ceiling: [g("ledger.*", ...RW), g("payments.draft", ...RW), g("fs.*", ...RW)],

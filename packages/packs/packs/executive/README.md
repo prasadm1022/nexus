@@ -19,9 +19,9 @@ propose. Only the CEO decides.
 
 ## Sub-teams
 
-The tickets name a portfolio office and a product manager. The Executive roster in `@hades/org` has
+The tickets name a portfolio office and a product manager. The Executive roster in `@nexus/org` has
 no such roles, so they are skills: `portfolio-review` for the chief of staff and `product-brief` for
-the intake analyst. A separate role needs a roster entry in `@hades/org`.
+the intake analyst. A separate role needs a roster entry in `@nexus/org`.
 
 ## Tools the pack assumes
 

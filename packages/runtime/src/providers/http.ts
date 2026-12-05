@@ -1,4 +1,4 @@
-import type { EgressPort, EgressRequest, SecretHandle } from "@hades/schemas";
+import type { EgressPort, EgressRequest, SecretHandle } from "@nexus/schemas";
 import { AbortError, ProviderError, clip, kindForStatus } from "../errors";
 import { type RetryOptions, header, parseRetryAfter, withRetry } from "../provider";
 

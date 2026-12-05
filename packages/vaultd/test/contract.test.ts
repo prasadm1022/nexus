@@ -1,6 +1,6 @@
 import { describe } from "vitest";
 import { runContract } from "./contract-suite";
-import { makeHarness, type HarnessKind } from "./harness";
+import { HAS_UNIX_SOCKETS, makeHarness, type HarnessKind } from "./harness";
 
 /**
  * HV-026: the same contract tests run in process, over a Unix domain socket and over loopback
@@ -8,7 +8,7 @@ import { makeHarness, type HarnessKind } from "./harness";
  */
 const KINDS: Array<[string, HarnessKind]> = [
   ["in process", "in-process"],
-  ["over a Unix domain socket", "unix"],
+  ...(HAS_UNIX_SOCKETS ? [["over a Unix domain socket", "unix"] as [string, HarnessKind]] : []),
   ["over loopback TCP with a bearer secret", "tcp"],
 ];
 

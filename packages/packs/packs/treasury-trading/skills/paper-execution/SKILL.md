@@ -24,7 +24,7 @@ task-types:
 
 # Paper execution
 
-The desk acts through the simulated broker (`PaperBroker` in `@hades/trading`), whose mode is the literal `paper`. No tool you hold reaches a real broker, and none exists.
+The desk acts through the simulated broker (`PaperBroker` in `@nexus/trading`), whose mode is the literal `paper`. No tool you hold reaches a real broker, and none exists.
 
 ## Steps
 

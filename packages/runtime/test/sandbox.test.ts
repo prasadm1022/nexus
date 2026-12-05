@@ -3,6 +3,7 @@
  * with one, the network is either off or only the egress proxy.
  */
 import { describe, expect, it } from "vitest";
+import { join } from "node:path";
 import {
   DockerSandbox,
   EXEC_SANDBOXED,
@@ -88,12 +89,12 @@ describe("SandboxPolicy", () => {
 });
 
 describe("DockerSandbox argv", () => {
-  const docker = { image: "hades-sandbox@sha256:abc" };
+  const docker = { image: "nexus-sandbox@sha256:abc" };
   const get = (args: string[], flag: string) => args[args.indexOf(flag) + 1];
 
   it("drops privileges, isolates the network and the filesystem, and limits resources", () => {
-    const args = buildDockerArgs(docker, REQ, "hades-exec-1");
-    expect(args.slice(0, 4)).toEqual(["run", "--rm", "--name", "hades-exec-1"]);
+    const args = buildDockerArgs(docker, REQ, "nexus-exec-1");
+    expect(args.slice(0, 4)).toEqual(["run", "--rm", "--name", "nexus-exec-1"]);
     expect(get(args, "--cap-drop")).toBe("ALL");
     expect(get(args, "--security-opt")).toBe("no-new-privileges");
     expect(get(args, "--network")).toBe("none");
@@ -153,11 +154,11 @@ describe("DockerSandbox argv", () => {
   });
 
   describe("network: only the egress proxy", () => {
-    const net = { egressProxy: "http://hv-egress:8080", dockerNetwork: "hades-egress" };
+    const net = { egressProxy: "http://hv-egress:8080", dockerNetwork: "nexus-egress" };
 
     it("joins the named isolated network and points every proxy variable at the egress broker", () => {
       const args = buildDockerArgs({ ...docker, network: net }, REQ, "n");
-      expect(get(args, "--network")).toBe("hades-egress");
+      expect(get(args, "--network")).toBe("nexus-egress");
       for (const k of ["HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"])
         expect(args).toContain(`${k}=http://hv-egress:8080`);
     });
@@ -267,7 +268,7 @@ describe("DockerSandbox with a fake docker CLI", () => {
       await new DockerSandbox({ image: "img", run: d.run, dockerBinary: "podman" }).run(REQ);
       expect(d.calls).toHaveLength(2);
       const name = d.calls[0]?.args[d.calls[0].args.indexOf("--name") + 1];
-      expect(name).toMatch(/^hades-exec-[0-9a-f]{12}$/);
+      expect(name).toMatch(/^nexus-exec-[0-9a-f]{12}$/);
       expect(d.calls[1]).toMatchObject({ file: "podman", args: ["rm", "-f", name] });
     }
   });
@@ -352,7 +353,7 @@ describe("exec.run is never silent", () => {
       expect(fa.runs).toHaveLength(1);
       expect(fa.runs[0]).toMatchObject({
         argv: ["ls", "-l"],
-        cwd: `${root}/sub`,
+        cwd: join(root, "sub"),
         roots: [root],
         timeoutMs: 500,
       });

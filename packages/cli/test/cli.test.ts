@@ -1,9 +1,9 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { scrub, unsafeTestKdfParams, Vault } from "@hades/vault";
+import { scrub, unsafeTestKdfParams, Vault } from "@nexus/vault";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { COMMANDS, ExitCode, HadesConfig, topHelp, VERSION } from "../src";
-import { PASS, fakeIo, hades, initHome, makeHome, type Home } from "./helpers";
+import { COMMANDS, ExitCode, NexusConfig, topHelp, VERSION } from "../src";
+import { PASS, fakeIo, nexus, initHome, makeHome, type Home } from "./helpers";
 
 const RECOVERY = /\b[0-9A-Z]{4}(?:-[0-9A-Z]{4}){8}\b/g;
 
@@ -21,14 +21,14 @@ function filesUnder(dir: string): string[] {
 
 describe("arguments and exit codes", () => {
   it("prints help and exits 0; no command is a usage error", async () => {
-    const help = await hades(h.home, ["--help"]);
+    const help = await nexus(h.home, ["--help"]);
     expect(help.code).toBe(0);
     for (const c of COMMANDS) expect(help.out).toContain(c.name);
     expect(help.out).toBe(topHelp());
-    const none = await hades(h.home, []);
+    const none = await nexus(h.home, []);
     expect(none.code).toBe(2);
     expect(none.out).toContain("Usage:");
-    const v = await hades(h.home, ["--version"]);
+    const v = await nexus(h.home, ["--version"]);
     expect(v.out.trim()).toBe(VERSION);
   });
 
@@ -54,9 +54,9 @@ describe("arguments and exit codes", () => {
       ]),
     );
     for (const c of COMMANDS) {
-      const r = await hades(h.home, [c.name, "--help"]);
+      const r = await nexus(h.home, [c.name, "--help"]);
       expect(r.code, c.name).toBe(0);
-      expect(r.out).toContain(`hades ${c.name}`);
+      expect(r.out).toContain(`nexus ${c.name}`);
       expect(r.out).toContain("--json");
     }
   });
@@ -77,16 +77,17 @@ describe("arguments and exit codes", () => {
       ["budget", "set", "software-development"],
     ];
     for (const argv of cases) {
-      const r = await hades(h.home, argv);
+      const r = await nexus(h.home, argv);
       expect(r.code, argv.join(" ")).toBe(2);
-      expect(r.err).toMatch(/^hades: /);
+      expect(r.err).toMatch(/^nexus: /);
     }
   });
 
   it("answers --json with one document, for every command, success or failure", async () => {
     for (const c of COMMANDS) {
       if (c.name === "demo") continue; // runs the whole company: tested in demo.test.ts
-      const r = await hades(h.home, [c.name, "--json"]);
+      if (c.name === "dashboard") continue; // serves until stopped: dashboard-server.test.ts
+      const r = await nexus(h.home, [c.name, "--json"]);
       const doc = r.json();
       expect(typeof doc.ok, c.name).toBe("boolean");
       expect(r.out.trim().split("\n")).toHaveLength(1);
@@ -104,22 +105,22 @@ describe("arguments and exit codes", () => {
       "budget",
       "kill",
     ]) {
-      expect((await hades(h.home, [name, "--json"])).code, name).toBe(ExitCode.notInitialised);
+      expect((await nexus(h.home, [name, "--json"])).code, name).toBe(ExitCode.notInitialised);
     }
   });
 
-  it("accepts --home before or after the command, and $HADES_HOME", async () => {
+  it("accepts --home before or after the command, and $NEXUS_HOME", async () => {
     const other = makeHome();
     try {
       await initHome(other);
-      const after = await hades(h.home, ["doctor", "--home", other.home, "--json"]);
+      const after = await nexus(h.home, ["doctor", "--home", other.home, "--json"]);
       expect(after.json().result?.checks).toBeDefined();
       expect(after.code).toBe(0);
-      const before = await hades(h.home, ["--home", other.home, "doctor"]);
+      const before = await nexus(h.home, ["--home", other.home, "doctor"]);
       expect(before.code).toBe(0);
-      const viaEnv = await hades(other.home, ["doctor"]);
+      const viaEnv = await nexus(other.home, ["doctor"]);
       expect(viaEnv.code).toBe(0);
-      expect((await hades(h.home, ["doctor"])).code).toBe(ExitCode.notInitialised);
+      expect((await nexus(h.home, ["doctor"])).code).toBe(ExitCode.notInitialised);
     } finally {
       other.cleanup();
     }
@@ -146,9 +147,9 @@ describe("arguments and exit codes", () => {
   });
 });
 
-describe("hades init", () => {
+describe("nexus init", () => {
   it("creates a vault, prints the recovery key exactly once, and stores it nowhere", async () => {
-    const r = await hades(h.home, ["init", "--passphrase-stdin"], { io: { stdin: [PASS] } });
+    const r = await nexus(h.home, ["init", "--passphrase-stdin"], { io: { stdin: [PASS] } });
     expect(r.code).toBe(0);
     const keys = r.out.match(RECOVERY) ?? [];
     expect(keys).toHaveLength(1);
@@ -167,7 +168,7 @@ describe("hades init", () => {
       ["skills"],
       ["inbox"],
     ]) {
-      const later = await hades(h.home, argv);
+      const later = await nexus(h.home, argv);
       expect(later.out + later.err, argv.join(" ")).not.toContain(key);
     }
     // and nothing under the home holds it or the passphrase: not the config, the vault or the logs
@@ -183,7 +184,7 @@ describe("hades init", () => {
   it("writes a private config with no secret in it", async () => {
     await initHome(h);
     const text = readFileSync(h.paths.config, "utf8");
-    const cfg = HadesConfig.parse(JSON.parse(text));
+    const cfg = NexusConfig.parse(JSON.parse(text));
     expect(cfg.approver).toBe("ceo");
     expect(cfg.model.secretHandle).toMatch(/^hv-secret:\/\//); // a handle, never a value
     expect(scrub(text)).toBe(text);
@@ -197,7 +198,7 @@ describe("hades init", () => {
   });
 
   it("puts the recovery key in the JSON result once, and nowhere else", async () => {
-    const r = await hades(h.home, ["init", "--passphrase-stdin", "--json"], {
+    const r = await nexus(h.home, ["init", "--passphrase-stdin", "--json"], {
       io: { stdin: [PASS] },
     });
     const key = String(r.json().result?.recoveryKey);
@@ -208,7 +209,7 @@ describe("hades init", () => {
 
   it("a vault it made opens with the passphrase and not with a wrong one", async () => {
     await initHome(h);
-    const cfg = HadesConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8")));
+    const cfg = NexusConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8")));
     await expect(
       Vault.open({
         dir: cfg.vaultDir,
@@ -226,12 +227,12 @@ describe("hades init", () => {
 
     // and through the command: a wrong passphrase is exit 5 and is not echoed
     const wrong = "a different passphrase";
-    const bad = await hades(h.home, ["audit", "verify", "--passphrase-stdin", "--json"], {
+    const bad = await nexus(h.home, ["audit", "verify", "--passphrase-stdin", "--json"], {
       io: { stdin: [wrong] },
     });
     expect(bad.code).toBe(ExitCode.denied);
     expect(bad.out + bad.err).not.toContain(wrong);
-    const good = await hades(h.home, ["audit", "verify", "--passphrase-stdin"], {
+    const good = await nexus(h.home, ["audit", "verify", "--passphrase-stdin"], {
       io: { stdin: [PASS] },
     });
     expect(good.code).toBe(0);
@@ -240,13 +241,13 @@ describe("hades init", () => {
   });
 
   it("asks twice at a terminal, without echo, and refuses two different answers", async () => {
-    const ok = await hades(h.home, ["init"], { io: { interactive: true, secrets: [PASS, PASS] } });
+    const ok = await nexus(h.home, ["init"], { io: { interactive: true, secrets: [PASS, PASS] } });
     expect(ok.code).toBe(0);
     expect(ok.io.prompts).toHaveLength(2);
     expect(ok.out + ok.err).not.toContain(PASS);
     const other = makeHome();
     try {
-      const bad = await hades(other.home, ["init"], {
+      const bad = await nexus(other.home, ["init"], {
         io: { interactive: true, secrets: [PASS, `${PASS}!`] },
       });
       expect(bad.code).toBe(2);
@@ -257,31 +258,31 @@ describe("hades init", () => {
   });
 
   it("refuses with no terminal and no --passphrase-stdin, a short passphrase, or a second init", async () => {
-    const none = await hades(h.home, ["init"]);
+    const none = await nexus(h.home, ["init"]);
     expect(none.code).toBe(2);
     expect(none.err).toContain("--passphrase-stdin");
-    const short = await hades(h.home, ["init", "--passphrase-stdin"], { io: { stdin: ["short"] } });
+    const short = await nexus(h.home, ["init", "--passphrase-stdin"], { io: { stdin: ["short"] } });
     expect(short.code).toBe(2);
     expect(existsSync(h.paths.config)).toBe(false);
     expect(existsSync(join(h.home, "vault"))).toBe(false);
     await initHome(h);
-    const again = await hades(h.home, ["init", "--passphrase-stdin"], { io: { stdin: [PASS] } });
+    const again = await nexus(h.home, ["init", "--passphrase-stdin"], { io: { stdin: [PASS] } });
     expect(again.code).toBe(1);
     expect(again.err).toContain("already set up");
-    const org = await hades(makeHome().home, ["init", "--passphrase-stdin", "--approver", "org"], {
+    const org = await nexus(makeHome().home, ["init", "--passphrase-stdin", "--approver", "org"], {
       io: { stdin: [PASS] },
     });
     expect(org.code).toBe(2);
   });
 });
 
-describe("hades doctor", () => {
+describe("nexus doctor", () => {
   it("is exit 3 before init and exit 0 after, with vaultd a warning", async () => {
-    const before = await hades(h.home, ["doctor"]);
+    const before = await nexus(h.home, ["doctor"]);
     expect(before.code).toBe(ExitCode.notInitialised);
     expect(before.out).toMatch(/\[FAIL\]\s+config/);
     await initHome(h);
-    const after = await hades(h.home, ["doctor", "--json"]);
+    const after = await nexus(h.home, ["doctor", "--json"]);
     expect(after.code).toBe(0);
     const checks = after.json().result?.checks as { id: string; status: string }[];
     const by = Object.fromEntries(checks.map((c) => [c.id, c.status]));
@@ -299,7 +300,7 @@ describe("hades doctor", () => {
   it("warns when the config holds something shaped like a secret, and when the home is open to others", async () => {
     const fake = ["sk", "live", "FAKE".repeat(6)].join("_");
     await initHome(h, ["--workspace", join(h.home, fake)]);
-    const r = await hades(h.home, ["doctor", "--json"]);
+    const r = await nexus(h.home, ["doctor", "--json"]);
     const by = Object.fromEntries(
       (r.json().result?.checks as { id: string; status: string }[]).map((c) => [c.id, c.status]),
     );
@@ -307,7 +308,7 @@ describe("hades doctor", () => {
     if (process.platform !== "win32") {
       const { chmodSync } = await import("node:fs");
       chmodSync(h.paths.config, 0o644);
-      const loose = await hades(h.home, ["doctor", "--json"]);
+      const loose = await nexus(h.home, ["doctor", "--json"]);
       const by2 = Object.fromEntries(
         (loose.json().result?.checks as { id: string; status: string }[]).map((c) => [
           c.id,
@@ -327,7 +328,7 @@ describe("interactive guards without a terminal", () => {
       ["kill", "reset"],
       ["budget", "set", "software-development", "5"],
     ]) {
-      const r = await hades(h.home, argv, {
+      const r = await nexus(h.home, argv, {
         io: { interactive: false, secrets: [PASS], stdin: [PASS] },
       });
       // not initialised for vaultd yet or denied: either way never a successful approval

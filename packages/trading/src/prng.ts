@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
-import { sha256Hex } from "@hades/schemas";
+import { sha256Hex } from "@nexus/schemas";
 
 /**
  * Seeded integer PRNG (xoshiro128**, 32-bit state words). Pure integer arithmetic, so the same

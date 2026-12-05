@@ -9,7 +9,7 @@ import {
   SkillName,
   type ScanFinding,
   type SkillManifest,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import semver from "semver";
 import { z } from "zod";
 import type { CodecMode } from "./codec";

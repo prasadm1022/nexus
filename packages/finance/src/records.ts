@@ -6,7 +6,7 @@
  * There is no key here: someone who can rewrite the whole log and recompute every hash can forge
  * a history. Anchor `headHash` somewhere they cannot reach (the vault audit log) to close that gap.
  */
-import { canonicalJson, sha256Hex } from "@hades/schemas";
+import { canonicalJson, sha256Hex } from "@nexus/schemas";
 import { GENESIS_HASH, type LedgerRecord, type RecordBody } from "./types";
 
 export const HASH_VERSION = 1;

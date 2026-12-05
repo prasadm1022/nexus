@@ -1,12 +1,12 @@
 # Operating model
 
-This page says how the company is meant to work: who decides what, how a goal travels from your first sentence to your sign-off, and what always stays with you. The code is `@hades/org` (the company) on top of `@hades/vaultd` (the approvals it relies on). Status labels are as of 2026-12-01 and come from the tickets; `tickets/INDEX.md` is live. **implemented** means the tickets are `done` and tested on scripted models. It does not mean the company works well with a real model, which nothing here has shown.
+This page says how the company is meant to work: who decides what, how a goal travels from your first sentence to your sign-off, and what always stays with you. The code is `@nexus/org` (the company) on top of `@nexus/vaultd` (the approvals it relies on). Status labels are as of 2026-12-01 and come from the tickets; `tickets/INDEX.md` is live. **implemented** means the tickets are `done` and tested on scripted models. It does not mean the company works well with a real model, which nothing here has shown.
 
 ## The path of one goal
 
 You are the CEO. Every goal follows one path, and only you can approve the actions that cannot be undone.
 
-1. **Intake.** A goal arrives from the console or the `hades goal` command, or from a coding agent (Claude Code, Codex, Qoder) through the intake MCP server. Every goal starts as a **draft**. A goal from a coding agent is tainted and stays a draft, because a session that read hostile content could otherwise pretend to be you ([ADR 0007](../adr/0007-coding-agent-goals-are-drafts.md)). A goal typed with no terminal is also tainted.
+1. **Intake.** A goal arrives from the console or the `nexus goal` command, or from a coding agent (Claude Code, Codex, Qoder) through the intake MCP server. Every goal starts as a **draft**. A goal from a coding agent is tainted and stays a draft, because a session that read hostile content could otherwise pretend to be you ([ADR 0007](../adr/0007-coding-agent-goals-are-drafts.md)). A goal typed with no terminal is also tainted.
 2. **Charter.** The core proposes a charter: title, objectives, success criteria and constraints. With no model, or a bad answer, it uses a deterministic template. Priority, deadline and budget come only from your overrides, never from model text. **Only you confirm a charter**, in the approval console with a presence check, on a card the vault restates from stored data.
 3. **Routing.** Keyword rules per department, with every match recorded as a reason. A model may break a tie or pick when nothing matched. A goal nothing matches goes to the Executive Office with a card for you.
 4. **Tickets.** The charter is split into tickets per objective and department, with acceptance criteria and a task type `<department>.<task>`. A ticket that crosses departments carries a contract: provider, consumer and deliverable.
@@ -41,7 +41,7 @@ The [data flow](../architecture/data-flow.md) page shows the same path with the 
 | Choosing between teacher, specialist and the employee's own model                            | Production deploys, deletions, active security scans, publishing and bulk sends              |
 | Promoting skills that passed evaluation, signed by the security lead's key, never an agent's | New departments, budget increases, overriding a Security, Legal or Audit veto                |
 
-The right-hand column is [invariant 4](../policies/security-invariants.md): money, trading, credentials, cloud resources, publishing and irreversible actions always need a human-approved card. Never auto-approved, and every card **expires to deny**. Nothing in `@hades/org` decides anything for you: each approval is a card org builds from stored data, binds with `hashArgs`, and re-checks when it applies your answer. A decision made by the org, by nobody, or by whoever asked is not a human decision and is refused.
+The right-hand column is [invariant 4](../policies/security-invariants.md): money, trading, credentials, cloud resources, publishing and irreversible actions always need a human-approved card. Never auto-approved, and every card **expires to deny**. Nothing in `@nexus/org` decides anything for you: each approval is a card org builds from stored data, binds with `hashArgs`, and re-checks when it applies your answer. A decision made by the org, by nobody, or by whoever asked is not a human decision and is refused.
 
 Conflicts between goals resolve by charter priority, then deadline. Ties come to you: an equal priority and deadline is never broken by id or time. A waiting charter ages up one priority step a week so it cannot starve. Retiring an employee follows a rule: after two failed reviews or any guardrail breach, and the role is backfilled.
 
@@ -55,7 +55,7 @@ The plan's target is about 25 cards a week with a daily digest, and cards that e
 
 ## The kill switch
 
-`hades kill` engages a kill switch in vaultd that revokes every token and refuses new ones. It needs no proof. Resetting it needs your passphrase at a terminal. See the [incident runbook](../runbooks/incident-kill-switch.md).
+`nexus kill` engages a kill switch in vaultd that revokes every token and refuses new ones. It needs no proof. Resetting it needs your passphrase at a terminal. See the [incident runbook](../runbooks/incident-kill-switch.md).
 
 ## What is built
 
@@ -65,7 +65,7 @@ The plan's target is about 25 cards a week with a daily digest, and cards that e
 | Budgets, conflicts, vetoes, sign-off, run tokens              | **implemented** (HV-054, HV-055, HV-057, HV-058, HV-056)                            |
 | Approval cards and receipts, kill switch                      | **implemented** (HV-020, HV-022)                                                    |
 | Approval console                                              | **partial** (HV-062): no pages for the audit log, traces, skills or taint clearing  |
-| `hades` command and offline demo                              | **partial** (HV-061 done, HV-063 partial): the demo does not show a distilled skill |
+| `nexus` command and offline demo                              | **partial** (HV-061 done, HV-063 partial): the demo does not show a distilled skill |
 | Gate P2: goals to sign-off and injection cases                | **planned** (HV-068, not run)                                                       |
 
 Known gaps in the company, from the package README: routing is keyword rules rather than a trained classifier and will misroute goals phrased unlike the rules; nothing schedules the aging and card lifetimes yet (the CLI has to call `step`); conflict ordering is advisory, because no other part consults it; and the org store is plaintext JSON in its own SQLite file.

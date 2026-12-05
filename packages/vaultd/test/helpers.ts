@@ -11,7 +11,7 @@ import {
   type Grant,
   type IdPort,
   type Taint,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import {
   createVaultdCore,
   hostAllowed,

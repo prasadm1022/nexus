@@ -1,4 +1,4 @@
-import type { RuntimeMemoryStore } from "@hades/runtime";
+import type { RuntimeMemoryStore } from "@nexus/runtime";
 import { describe, expect, it } from "vitest";
 import { docIdForKey, toRuntimeMemory } from "../src/runtime";
 import { PLANTED_SECRET, rig } from "./helpers";

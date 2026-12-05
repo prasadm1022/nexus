@@ -1,17 +1,17 @@
 /**
- * `hades schedule` against a real vaultd (in this process) and a real org store, with a fake
+ * `nexus schedule` against a real vaultd (in this process) and a real org store, with a fake
  * clock. The schedule is the marketing pack's own social-listening SOP ("every 6h"). Nothing here
  * starts a timer: `run-due` is what a user's cron calls.
  */
 import { readFileSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { SqliteOrgStore, type SopDefinition } from "@hades/org";
-import { PACKS_ROOT, loadPack } from "@hades/packs";
+import { SqliteOrgStore, type SopDefinition } from "@nexus/org";
+import { PACKS_ROOT, loadPack } from "@nexus/packs";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { ExitCode, HadesConfig, type CliContext } from "../src";
+import { ExitCode, NexusConfig, type CliContext } from "../src";
 import {
   FIXED_NOW,
-  hades,
+  nexus,
   initHome,
   makeHome,
   startInProcessDaemon,
@@ -32,7 +32,7 @@ beforeEach(async () => {
   await initHome(h);
   d = await startInProcessDaemon(
     h,
-    HadesConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
+    NexusConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
   );
 });
 afterEach(async () => {
@@ -47,7 +47,7 @@ const at = (iso: string): Partial<CliContext> => ({
 const base = at(FIXED_NOW.toISOString());
 const person = { interactive: true };
 const run = (argv: string[], ctx: Partial<CliContext> = base, io: object = {}) =>
-  hades(h.home, ["schedule", ...argv, "--json"], { ctx, io });
+  nexus(h.home, ["schedule", ...argv, "--json"], { ctx, io });
 
 function org<T>(fn: (s: SqliteOrgStore) => T): T {
   const s = new SqliteOrgStore(h.paths.orgDb);
@@ -93,7 +93,7 @@ type Result = {
   skipped: { reason: string }[];
 } & Record<string, unknown>;
 
-describe("hades schedule list", () => {
+describe("nexus schedule list", () => {
   it("shows the marketing pack's every-6h schedule, off until a charter is bound", async () => {
     const r = await run(["list"]);
     expect(r.code).toBe(0);
@@ -108,19 +108,19 @@ describe("hades schedule list", () => {
         nextSlot: "2026-11-30T18:00:00.000Z",
       }),
     ]);
-    const human = await hades(h.home, ["schedule"], { ctx: base });
+    const human = await nexus(h.home, ["schedule"], { ctx: base });
     expect(human.out).toContain("not enabled");
     expect(human.out).toContain("every 6h");
   });
 
   it("reads the packs that ship here when nothing else is given", async () => {
-    const r = await hades(h.home, ["schedule", "--json"], { ctx: { now: base.now! } });
+    const r = await nexus(h.home, ["schedule", "--json"], { ctx: { now: base.now! } });
     expect(r.code, r.out).toBe(0);
     expect(JSON.stringify(r.json().result?.schedules)).toContain(SOP);
   }, 30_000);
 });
 
-describe("hades schedule enable and disable", () => {
+describe("nexus schedule enable and disable", () => {
   it("is for a person, with an active charter of the SOP's department", async () => {
     charter("ch_ok");
     charter("ch_draft", { status: "draft" });
@@ -154,7 +154,7 @@ describe("hades schedule enable and disable", () => {
   });
 });
 
-describe("hades schedule run-due", () => {
+describe("nexus schedule run-due", () => {
   it("opens nothing for a schedule nobody enabled, and says why; it is still due afterwards", async () => {
     const r = await run(["run-due"]);
     expect(r.code).toBe(0);
@@ -193,7 +193,7 @@ describe("hades schedule run-due", () => {
     // the same slot again: nothing, and it does not even need vaultd
     await d!.stop();
     d = undefined;
-    const again = await hades(h.home, ["schedule", "run-due"], { ctx: base });
+    const again = await nexus(h.home, ["schedule", "run-due"], { ctx: base });
     expect(again.code).toBe(0);
     expect(again.out).toContain("Nothing is due.");
     expect(tickets()).toHaveLength(1);

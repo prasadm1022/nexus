@@ -8,7 +8,7 @@
  * to start with such a ceiling (F12).
  */
 import { resolve } from "node:path";
-import { ActionClass, isReserved, type Grant } from "@hades/schemas";
+import { ActionClass, isReserved, type Grant } from "@nexus/schemas";
 
 /** The folder the demo's scripted file tools pretend to work in. Nothing is read or written there. */
 export const DEMO_WORKSPACE = "/srv/demo-workspace";

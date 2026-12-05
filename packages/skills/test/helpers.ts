@@ -2,7 +2,7 @@ import { generateKeyPairSync, type KeyObject } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import type { SkillManifest } from "@hades/schemas";
+import type { SkillManifest } from "@nexus/schemas";
 import { afterEach } from "vitest";
 import {
   computeContentHash,

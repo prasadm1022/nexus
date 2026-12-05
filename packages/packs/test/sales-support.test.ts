@@ -5,7 +5,7 @@ import {
   inferActionClasses,
   rosterOf,
   taskTypeFor,
-} from "@hades/org";
+} from "@nexus/org";
 import { beforeAll, describe, expect, it } from "vitest";
 import { grantViolation, loadAllPacks, type LoadedPack } from "../src/index";
 import { grant, runPackSop } from "./sop-harness";

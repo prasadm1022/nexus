@@ -5,8 +5,8 @@ import {
   stageGates,
   type EvidenceKind,
   type SopDefinition,
-} from "@hades/org";
-import type { Grant } from "@hades/schemas";
+} from "@nexus/org";
+import type { Grant } from "@nexus/schemas";
 
 /**
  * Can the evidence a stage asks for actually be produced? A gate nobody can meet would stall every

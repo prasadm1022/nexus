@@ -2,7 +2,7 @@
 // paths that belong to the machine that built this and email addresses nobody meant to publish.
 //
 //   node scripts/audit.mjs [tree|history|all]
-//   HADES_AUDIT_PRIVATE="a@b.example,some-company" node scripts/audit.mjs
+//   NEXUS_AUDIT_PRIVATE="a@b.example,some-company" node scripts/audit.mjs
 //
 // It says where a finding is and which rule matched, never what the matched text was, so its output is
 // safe to paste into a ticket. The private terms come from the environment because they must not be
@@ -62,7 +62,8 @@ const git = (root, args, opts = {}) =>
 
 /** Private terms from the environment: comma separated, trimmed, lower-cased, empties dropped. */
 export function privateTermsFromEnv(env = process.env) {
-  return (env.HADES_AUDIT_PRIVATE ?? "")
+  // HADES_AUDIT_PRIVATE is the v3.0 name, kept until v4.
+  return (env.NEXUS_AUDIT_PRIVATE ?? env.HADES_AUDIT_PRIVATE ?? "")
     .split(",")
     .map((t) => t.trim().toLowerCase())
     .filter(Boolean);
@@ -220,7 +221,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     `${what}: ${tree.length} in the tracked files, ${history.length} in history (${history.filter((f) => f.pushed).length} already public)` +
       (privateTerms.length
         ? `; ${privateTerms.length} private term(s) checked`
-        : "; no private terms given (set HADES_AUDIT_PRIVATE)"),
+        : "; no private terms given (set NEXUS_AUDIT_PRIVATE)"),
   );
   if (fatal) {
     console.error(`Audit found ${fatal} thing(s) to fix. Nothing above shows the matched text.`);

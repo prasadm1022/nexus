@@ -6,11 +6,11 @@ it out at their own bank. Not accounting or tax advice; no external review.
 
 | Part   | What                                                                                                                                                                                                                                              |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Role   | `accountant` (accounting, FP&A, spend control and tax are skills of this one role: the Finance roster in `@hades/org` is `project-manager`, `accountant`, `reviewer`)                                                                             |
+| Role   | `accountant` (accounting, FP&A, spend control and tax are skills of this one role: the Finance roster in `@nexus/org` is `project-manager`, `accountant`, `reviewer`)                                                                             |
 | SOPs   | `invoice-intake` (department default, `.bookkeeping`, `.invoice-intake`), `payment-run` (`.payments`), `monthly-close` (`.reporting`, `.close`), `weekly-spend-review` (`.spend-review`), `cash-forecast` (`.forecast`), `tax-prep` (`.tax-prep`) |
 | Skills | `invoice-intake`, `payment-drafts`, `monthly-close`, `weekly-spend-review`, `cash-forecast`, `tax-prep`                                                                                                                                           |
 
-The skills use the concepts of `@hades/finance`: the double-entry ledger, invoice intake records,
+The skills use the concepts of `@nexus/finance`: the double-entry ledger, invoice intake records,
 payment drafts, `settlementOf`, and the close pack with its six checks. A test reads the skill text
 and fails if a function or check id it names is not exported by that package.
 
@@ -45,13 +45,13 @@ Operations' `cloud-hygiene-sweep` looks at the resources; Finance looks at the m
 `ledger.read`, `ledger.close-pack` (read); `ledger.invoice.intake`, `ledger.entry.propose`,
 `ledger.post` (write-local; `ledger.post` is capped at 40 calls per run); `payments.draft` (read,
 write-local); `fs.read`, `fs.list`, `fs.search`, `fs.write`. None of the `ledger.*` or `payments.*`
-tools exists in the runtime yet; `@hades/finance` is the engine they would call. A tool that is
+tools exists in the runtime yet; `@nexus/finance` is the engine they would call. A tool that is
 absent is unavailable to the run, never a wider grant.
 
 ## What is real and what is simulated
 
 Real: the data, the loader checks, the SOPs through the real SOP engine on a scripted executor, and
-the tie to `@hades/finance` (skill text against its exports and its close checks). Simulated or
+the tie to `@nexus/finance` (skill text against its exports and its close checks). Simulated or
 absent: any model behaviour, the tools above, and everything outside the ledger (bank, tax
 authority, cost exports).
 

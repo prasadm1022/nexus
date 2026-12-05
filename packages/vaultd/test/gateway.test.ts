@@ -1,4 +1,4 @@
-import { CLEAN_TAINT, hashArgs, isReserved, ActionClass, type ToolCall } from "@hades/schemas";
+import { CLEAN_TAINT, hashArgs, isReserved, ActionClass, type ToolCall } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { receiptCoverage } from "../src/index";
 import { grant, makeEnv, reply, SECRET, HANDLE, stepUp, type Env } from "./helpers";

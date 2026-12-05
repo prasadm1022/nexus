@@ -16,12 +16,12 @@ export default tseslint.config(
         {
           patterns: [
             {
-              group: ["@hades/*/*"],
-              message: "Import other packages through their public index only (@hades/<name>).",
+              group: ["@nexus/*/*"],
+              message: "Import other packages through their public index only (@nexus/<name>).",
             },
             {
               group: ["**/packages/*/src/*", "../../*/src/*", "../../../*/src/*"],
-              message: "Do not reach into another package's source; use @hades/<name>.",
+              message: "Do not reach into another package's source; use @nexus/<name>.",
             },
           ],
         },

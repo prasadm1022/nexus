@@ -2,14 +2,14 @@
  * The site-terms gate wired into the runner: a skill that declares scraping reads only hosts a
  * person reviewed. Everything is real except the model and the gateway: the real `net.fetch` tool,
  * the real agent loop built by `buildRunner`, the real `ScrapeGate` and `TermsRegister` from
- * `@hades/packs`. The audit port and the gateway are fakes that record what reached them.
+ * `@nexus/packs`. The audit port and the gateway are fakes that record what reached them.
  */
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ScriptedProvider, createNetFetchTool, type ScriptTurn } from "@hades/runtime";
-import type { AuditEntry, AuditPort, GatewayPort, ToolCall } from "@hades/schemas";
-import type { VaultPorts } from "@hades/vaultd";
+import { ScriptedProvider, createNetFetchTool, type ScriptTurn } from "@nexus/runtime";
+import type { AuditEntry, AuditPort, GatewayPort, ToolCall } from "@nexus/schemas";
+import type { VaultPorts } from "@nexus/vaultd";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { CliError, ExitCode, demoPricing } from "../src";
 import { buildRunner } from "../src/runner";
@@ -19,7 +19,7 @@ import { FIXED_NOW } from "./helpers";
 let dir: string;
 let paths: { siteTerms: string; skillsDir: string };
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "hades-scrape-"));
+  dir = mkdtempSync(join(tmpdir(), "nexus-scrape-"));
   paths = { siteTerms: join(dir, "site-terms.json"), skillsDir: join(dir, "skills") };
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));

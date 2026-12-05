@@ -1,11 +1,11 @@
-/** `hades init` and `hades doctor`. */
+/** `nexus init` and `nexus doctor`. */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { SqliteOrgStore } from "@hades/org";
-import { Vault, scrub } from "@hades/vault";
+import { SqliteOrgStore } from "@nexus/org";
+import { Vault, scrub } from "@nexus/vault";
 import { argc, flag, str, type CommandSpec, type Invocation, type Outcome } from "../command";
 import {
-  HadesConfig,
+  NexusConfig,
   CONFIG_VERSION,
   ensureDir,
   readConfig,
@@ -59,7 +59,7 @@ export const initCommand: CommandSpec = {
     if (existsSync(paths.config)) {
       throw new CliError(
         ExitCode.failure,
-        `hades is already set up at ${paths.home}`,
+        `nexus is already set up at ${paths.home}`,
         "Nothing was changed.",
       );
     }
@@ -72,7 +72,7 @@ export const initCommand: CommandSpec = {
       approver: str(inv, "approver") ?? "ceo",
       ...(workspace ? { workspace: resolve(ctx.cwd, workspace) } : {}),
     };
-    const parsed = HadesConfig.safeParse(draft);
+    const parsed = NexusConfig.safeParse(draft);
     if (!parsed.success) {
       throw new CliError(ExitCode.usage, `invalid setting: ${parsed.error.issues[0]?.message}`);
     }
@@ -108,7 +108,7 @@ export const initCommand: CommandSpec = {
       "",
       "Without the passphrase or this key the vault cannot be opened, and nobody can recover it.",
       "",
-      'Next: hades vault start, then hades demo (offline, no API key) or hades goal "..."',
+      'Next: nexus vault start, then nexus demo (offline, no API key) or nexus goal "..."',
     ].join("\n");
     return { data, text };
   },
@@ -143,12 +143,13 @@ export const doctorCommand: CommandSpec = {
       checks.push({ id, status, detail });
     };
     const node = ctx.nodeVersion ?? process.versions.node;
+    // Matches `engines` in package.json: Node 24.11 (the first 24 LTS) or newer.
+    const [major = 0, minor = 0] = node.split(".").map(Number);
+    const nodeOk = major > 24 || (major === 24 && minor >= 11);
     add(
       "node",
-      Number(node.split(".")[0]) >= 22 ? "ok" : "fail",
-      Number(node.split(".")[0]) >= 22
-        ? `Node ${node}`
-        : `Node ${node}; version 22 or newer is needed`,
+      nodeOk ? "ok" : "fail",
+      nodeOk ? `Node ${node}` : `Node ${node}; version 24.11 or newer is needed`,
     );
     try {
       new SqliteOrgStore(":memory:").close();
@@ -157,7 +158,7 @@ export const doctorCommand: CommandSpec = {
       add("sqlite", "fail", "node:sqlite is not available in this Node build");
     }
     let notInitialised = false;
-    let cfg: HadesConfig | undefined;
+    let cfg: NexusConfig | undefined;
     try {
       cfg = readConfig(paths);
       add("config", "ok", paths.config);
@@ -217,7 +218,7 @@ export const doctorCommand: CommandSpec = {
 async function vaultChecks(
   inv: Invocation,
   paths: Paths,
-  cfg: HadesConfig,
+  cfg: NexusConfig,
   add: (id: string, status: Status, detail: string) => void,
 ): Promise<void> {
   if (process.platform !== "win32") {
@@ -254,8 +255,8 @@ async function vaultChecks(
       "vaultd",
       "warn",
       st.stale
-        ? "not running (a stale state file was left behind); `hades vault start`"
-        : "not running; `hades vault start`",
+        ? "not running (a stale state file was left behind); `nexus vault start`"
+        : "not running; `nexus vault start`",
     );
   } else {
     add("vaultd", "ok", `running, pid ${st.state?.pid}`);
@@ -266,7 +267,7 @@ async function vaultChecks(
         add(
           "kill-switch",
           k?.killed ? "warn" : "ok",
-          k?.killed ? "ENGAGED: no new work can start; `hades kill reset`" : "not engaged",
+          k?.killed ? "ENGAGED: no new work can start; `nexus kill reset`" : "not engaged",
         );
       } finally {
         c.close();

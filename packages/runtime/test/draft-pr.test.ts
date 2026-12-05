@@ -4,7 +4,7 @@
  * offered. Everything runs on fakes: no network, no GitHub.
  */
 import { describe, expect, it } from "vitest";
-import { isReserved, type ActionClass, type EgressRequest } from "@hades/schemas";
+import { isReserved, type ActionClass, type EgressRequest } from "@nexus/schemas";
 import {
   DRAFT_PR_CLASS,
   DRAFT_PR_RESERVED,

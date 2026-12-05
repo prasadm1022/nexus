@@ -1,4 +1,4 @@
-import type { ToolCall } from "@hades/schemas";
+import type { ToolCall } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { ApprovalError, totp, type PresenceVerifier } from "../src/index";
 import { grant, makeEnv, stepUp, type Env } from "./helpers";

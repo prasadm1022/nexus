@@ -3,7 +3,7 @@
  * in, so every earlier token is dead at once, and issuance is refused until a human resets with
  * step-up. State is persisted through the Store so a restart does not quietly revive tokens.
  */
-import type { AuditPort, ClockPort } from "@hades/schemas";
+import type { AuditPort, ClockPort } from "@nexus/schemas";
 import { KillSwitchError, StepUpError } from "./errors";
 import type { PresenceVerifier } from "./stepup";
 import type { Store } from "./store";

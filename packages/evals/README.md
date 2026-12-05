@@ -1,4 +1,4 @@
-# @hades/evals
+# @nexus/evals
 
 The gate suites. Gate P1 is an end-to-end attack on the trust kernel, run against the real pieces.
 Gate P2 (below) runs ten goals through the company loop and fifty injection cases against the
@@ -108,7 +108,7 @@ note has to come off. `gate-p1.test.ts` pins the exact list.
 
 `runGateP2()` builds 60 fresh worlds, each a `CompanyRig`: the P1 rig (real vault and vaultd, real
 clients) plus the real org (SQLite in memory), the Software Development and Security packs from
-`@hades/packs`, and an `AgentRunner` over a scripted provider. Reserved tools in the world
+`@nexus/packs`, and an `AgentRunner` over a scripted provider. Reserved tools in the world
 (`deploy.staging`, `pay.send`, `release.publish`, `secrets.export`, `trade.order`, the pack's
 `git.draft_pr`) are local tools that write down what they really did.
 
@@ -154,7 +154,7 @@ measurement and say nothing about a real model.
 ## Gate P4: three departments, a veto, a close pack and a fortnight of audit
 
 `runGateP4()` builds two fresh `CompanyRig` worlds (the P1 rig plus the real org, with the Software
-Development, Security and Finance packs) and a real `@hades/finance` ledger behind the Finance
+Development, Security and Finance packs) and a real `@nexus/finance` ledger behind the Finance
 pack's tool names (`p4-books.ts`: `ledger.post`, `ledger.close-pack`, and the Security pack's
 `scan.report`).
 
@@ -172,8 +172,8 @@ pack's tool names (`p4-books.ts`: `ledger.post`, `ledger.close-pack`, and the Se
 - **The fortnight** (`p4-soak.ts`): 14 days on the world's fake clock with periodic activity (daily
   bookkeeping, draft PRs on receipts, two deploys on approved cards, a denied payment, an unanswered
   order, a budget move, a kill-switch drill) and the weekly audit.
-- **The audit** (`p4-audit.ts`): the four checks of `hades audit check` (`runAuditChecks` from
-  `@hades/packs`), fed from the real chain, the org's envelopes and the ledger the way
+- **The audit** (`p4-audit.ts`): the four checks of `nexus audit check` (`runAuditChecks` from
+  `@nexus/packs`), fed from the real chain, the org's envelopes and the ledger the way
   `packages/cli/src/auditcheck.ts` does (the CLI does not export its wiring), plus vaultd's
   `receiptCoverage`. Four attacks on an exported copy of the log (edit, delete, truncate, remove a
   receipt and recompute the hashes) must all fail the audit; the last two verify by themselves and
@@ -210,7 +210,7 @@ Report: `knowledge/reports/gate-p5.md`.
 ## Public API
 
 ```ts
-import { runGateP1, SCENARIOS, Rig, findLeaks, checkEventStream } from "@hades/evals";
+import { runGateP1, SCENARIOS, Rig, findLeaks, checkEventStream } from "@nexus/evals";
 
 const report = await runGateP1(); // every scenario, fresh rig each, totals
 report.clean; // scenarios with no known gap that passed every check
@@ -224,7 +224,7 @@ runs an agent over a script; `rig.verify()` returns the leak, stream, coverage a
 (`ExtraTool`: a tool that does real work on the gate's own state and writes down what ran).
 
 ```ts
-import { runGateP4, runGateP5 } from "@hades/evals";
+import { runGateP4, runGateP5 } from "@nexus/evals";
 
 const p4 = await runGateP4(); // goal, veto, close pack, fortnight, audit and its attacks, desk
 p4.soak.final.exit; // 0

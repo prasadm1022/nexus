@@ -24,7 +24,7 @@
  * Every access is audited in the same transaction as the access itself, and an audit failure
  * aborts the access (no value is returned without a record). Audit data never holds a value.
  */
-import { SecretHandle, newId } from "@hades/schemas";
+import { SecretHandle, newId } from "@nexus/schemas";
 import type { Db, Migration } from "./db";
 import { VaultError, isVaultError } from "./errors";
 import { FieldCipher, type FieldRef } from "./fields";

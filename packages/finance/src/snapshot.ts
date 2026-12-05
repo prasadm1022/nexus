@@ -3,7 +3,7 @@
  * Import verifies the file hash, the record count, the head hash and the hash chain before the
  * engine replays and re-validates every record.
  */
-import { canonicalJson, sha256Hex } from "@hades/schemas";
+import { canonicalJson, sha256Hex } from "@nexus/schemas";
 import { LedgerError } from "./errors";
 import { verifyChain } from "./records";
 import {

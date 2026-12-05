@@ -1,4 +1,4 @@
-import type { ClockPort } from "@hades/schemas";
+import type { ClockPort } from "@nexus/schemas";
 import { expect } from "vitest";
 import {
   Ledger,

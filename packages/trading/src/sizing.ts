@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors.
+// Copyright (c) nexus contributors.
 //
 // Provenance: written from scratch for this repository. It implements the standard
 // fixed-fractional position-sizing rule (risk a fixed fraction of equity per trade; size =

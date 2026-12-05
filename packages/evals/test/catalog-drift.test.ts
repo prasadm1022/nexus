@@ -3,17 +3,17 @@ import {
   connectorCatalogEntries,
   mailReadManifest,
   mailSendManifest,
-} from "@hades/connectors";
+} from "@nexus/connectors";
 import {
   DRAFT_PR_CLASS,
   DRAFT_PR_RESERVED,
   DRAFT_PR_TOOL,
   createBuiltinTools,
   createDraftPrTool,
-} from "@hades/runtime";
-import type { EgressPort } from "@hades/schemas";
-import { isReserved } from "@hades/schemas";
-import { defaultCatalog } from "@hades/vaultd";
+} from "@nexus/runtime";
+import type { EgressPort } from "@nexus/schemas";
+import { isReserved } from "@nexus/schemas";
+import { defaultCatalog } from "@nexus/vaultd";
 import { describe, expect, it } from "vitest";
 
 /**

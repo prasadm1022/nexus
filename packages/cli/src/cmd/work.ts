@@ -1,21 +1,21 @@
 /** The commands that work with the company: goal, inbox, approve, deny, status, employees, teams, budget, run. */
 import { existsSync } from "node:fs";
-import type { TeacherRunRecord } from "@hades/adapters";
+import type { TeacherRunRecord } from "@nexus/adapters";
 import {
   createBuiltinTools,
   AnthropicProvider,
   MemoryEventSink,
   type RunEvent,
-} from "@hades/runtime";
+} from "@nexus/runtime";
 import {
   DepartmentId,
   IsoTimestamp,
   type AgentRunnerPort,
   type ApprovalCard,
   type Money,
-} from "@hades/schemas";
-import type { VaultPorts } from "@hades/vaultd";
-import { consoleDeptId, createRunTraceSink, openTraceBus, type Tier } from "@hades/trace";
+} from "@nexus/schemas";
+import type { VaultPorts } from "@nexus/vaultd";
+import { consoleDeptId, createRunTraceSink, openTraceBus, type Tier } from "@nexus/trace";
 import {
   AgentStageExecutor,
   RoleRegistry,
@@ -24,7 +24,7 @@ import {
   defaultNeeds,
   periodOf,
   usd,
-} from "@hades/org";
+} from "@nexus/org";
 import { argc, flag, str, type CommandSpec, type Invocation, type Outcome } from "../command";
 import {
   budgetRows,
@@ -135,8 +135,8 @@ export const goalCommand: CommandSpec = {
           ? "  This goal was typed with no terminal, so it is tainted: its runs cannot use reserved actions."
           : "",
         `Nothing starts until you confirm card ${card.id} (expires ${card.expiresAt}):`,
-        `  hades inbox ${card.id}   to read it`,
-        `  hades approve ${card.id}   to confirm it here, or use hades console`,
+        `  nexus inbox ${card.id}   to read it`,
+        `  nexus approve ${card.id}   to confirm it here, or use nexus console`,
       ]
         .filter(Boolean)
         .join("\n");
@@ -180,7 +180,7 @@ export const inboxCommand: CommandSpec = {
       const text =
         cards.length === 0
           ? "No cards are waiting. Nothing is blocked on you."
-          : `${table(["card", "kind", "class", "status", "title", "expires"], rows)}\n\n${clean(digest.text)}\nRead one with: hades inbox <card-id>`;
+          : `${table(["card", "kind", "class", "status", "title", "expires"], rows)}\n\n${clean(digest.text)}\nRead one with: nexus inbox <card-id>`;
       return { data: { cards, digest }, text };
     } finally {
       c.close();
@@ -218,7 +218,7 @@ function decideCommand(decision: "approve" | "deny"): CommandSpec {
         throw new CliError(
           ExitCode.denied,
           "approving needs a person at a terminal",
-          "Run `hades approve` yourself in a terminal, or use `hades console`.",
+          "Run `nexus approve` yourself in a terminal, or use `nexus console`.",
         );
       }
       const by = str(inv, "by") ?? cfg.approver;
@@ -299,7 +299,7 @@ async function applyToCompany(inv: Invocation, ports: VaultPorts): Promise<Appli
       { approvals: ports.approvals, audit: ports.audit },
       { definitions, store, ...(roles ? { roles } : {}) },
     );
-    // Another `hades` (a run in another terminal) may hold the org file for a moment.
+    // Another `nexus` (a run in another terminal) may hold the org file for a moment.
     for (let attempt = 0; ; attempt++) {
       try {
         return await reconcile(company, ports.approvals, inv.ctx.now());
@@ -359,7 +359,7 @@ export const statusCommand: CommandSpec = {
       } finally {
         store.close();
       }
-    } else lines.push('no work yet: hades goal "..." (or hades demo)');
+    } else lines.push('no work yet: nexus goal "..." (or nexus demo)');
     const data = {
       vaultd: { running: st.running, pid: st.state?.pid ?? null },
       killSwitch: kill ? { engaged: kill.killed, reason: kill.reason ?? null } : null,
@@ -371,7 +371,7 @@ export const statusCommand: CommandSpec = {
     const text = [
       st.running
         ? `vaultd: running (pid ${st.state?.pid})`
-        : "vaultd: not running (hades vault start)",
+        : "vaultd: not running (nexus vault start)",
       kill
         ? `kill switch: ${kill.killed ? `ENGAGED (${clean(kill.reason ?? "no reason")})` : "not engaged"}`
         : "",
@@ -510,7 +510,7 @@ export const budgetCommand: CommandSpec = {
               ["department", "allocated", "spent", "remaining"],
               rows.map((r) => [r.scope, r.allocated, r.spent, r.remaining]),
             )}\n(${period}, USD)`
-          : `No budget envelopes for ${period}. Set one with: hades budget set <department> <dollars>`;
+          : `No budget envelopes for ${period}. Set one with: nexus budget set <department> <dollars>`;
         return { data: { period, rows }, text };
       } finally {
         store?.close();
@@ -558,7 +558,7 @@ export const budgetCommand: CommandSpec = {
       });
       return {
         data: { cardId: card.id, scope: target, increase: dollars(amount) },
-        text: `Card ${card.id} asks you to raise ${target} by ${dollars(amount)}.\n  hades approve ${card.id}`,
+        text: `Card ${card.id} asks you to raise ${target} by ${dollars(amount)}.\n  nexus approve ${card.id}`,
       };
     } finally {
       company.close();
@@ -579,7 +579,7 @@ export const runCommand: CommandSpec = {
     "passphrase-stdin": {
       type: "boolean",
       description:
-        "with `hades learn on`: read the vault passphrase (to seal the trace) from stdin",
+        "with `nexus learn on`: read the vault passphrase (to seal the trace) from stdin",
     },
     teacher: {
       type: "string",
@@ -605,7 +605,7 @@ export const runCommand: CommandSpec = {
       throw new CliError(
         ExitCode.failure,
         "there is no work yet",
-        'Give the company a goal first: hades goal "..."',
+        'Give the company a goal first: nexus goal "..."',
       );
     }
     const progress = (line: string): void => {
@@ -620,7 +620,7 @@ export const runCommand: CommandSpec = {
     let learning: Learning | undefined;
     const keepTeacherRun = (rec: TeacherRunRecord): void | Promise<void> => {
       if (learning) return learning.recordTeacherRun(rec);
-      progress("  not kept: learning is off or has no passphrase (hades learn on)");
+      progress("  not kept: learning is off or has no passphrase (nexus learn on)");
     };
     // A coding agent's CLI as the teacher, behind the terms gate. Checked before vaultd is needed.
     const teacher = buildTeacher(
@@ -638,7 +638,7 @@ export const runCommand: CommandSpec = {
     // Whatever happens from here on, the learning store is closed and its key zeroed, the company's
     // store is closed and the vaultd connection is dropped.
     let company: Company | undefined;
-    // `hades trace` creates <home>/trace.sqlite. When it is there, this run is also the run feed the
+    // `nexus trace` creates <home>/trace.sqlite. When it is there, this run is also the run feed the
     // dashboard watches; without it there is no timeline to write to and the sink is skipped.
     const traceBus = existsSync(paths.traceDb) ? openTraceBus(paths.traceDb) : undefined;
     const traceSink = traceBus
@@ -669,11 +669,11 @@ export const runCommand: CommandSpec = {
         emit(e);
         // The recorder scrubs, applies the terms gate and the taint rule, seals, and never throws.
         learning?.sink.emit(e);
-        // The dashboard's run feed: real turns and tools, written only when `hades trace` set it up.
+        // The dashboard's run feed: real turns and tools, written only when `nexus trace` set it up.
         traceSink?.emit(e);
         if (e.type === "approval" && e.status === "waiting") {
           progress(
-            `  waiting for card ${e.cardId} (${e.tool}). Approve it in another terminal: hades approve ${e.cardId}`,
+            `  waiting for card ${e.cardId} (${e.tool}). Approve it in another terminal: nexus approve ${e.cardId}`,
           );
         }
       };
@@ -763,11 +763,11 @@ export const runCommand: CommandSpec = {
       const done = state.status === "completed";
       const hint =
         state.status === "awaiting-budget"
-          ? `Set a budget: hades budget set ${ticket.department} <dollars>`
+          ? `Set a budget: nexus budget set ${ticket.department} <dollars>`
           : state.status === "awaiting-approval" && state.pendingCardId
             ? `Approve card ${state.pendingCardId}, then run this again.`
             : state.status === "escalated" || state.status === "blocked-veto"
-              ? "It needs your decision: see hades inbox."
+              ? "It needs your decision: see nexus inbox."
               : "";
       const spent = state.history.reduce((n, h) => n + h.costMicros, 0);
       // What this run left in the learning store: kept in full, or withheld by the terms gate.

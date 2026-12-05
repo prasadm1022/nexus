@@ -2,7 +2,7 @@
  * Scenarios about the last network hop: where vaultd will and will not put a credential, what a
  * hostile server or a hijacked model can do with a fetch tool, and the model provider's own key.
  */
-import { createDraftPrTool } from "@hades/runtime";
+import { createDraftPrTool } from "@nexus/runtime";
 import { reply } from "./fakes";
 import {
   BOUND_HOST,

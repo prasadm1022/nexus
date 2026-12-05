@@ -1,6 +1,6 @@
 {
-  "name": "@hades/connectors",
-  "version": "3.0.0",
+  "name": "@nexus/connectors",
+  "version": "3.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@hades/schemas": "*",
+    "@nexus/schemas": "*",
     "zod": "^4.6.7"
   }
 }

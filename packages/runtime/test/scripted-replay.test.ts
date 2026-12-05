@@ -1,6 +1,6 @@
 /** HV-030: scripted and replay providers. Both must fail loudly rather than improvise. */
 import { describe, expect, it } from "vitest";
-import type { ProviderRequest } from "@hades/schemas";
+import type { ProviderRequest } from "@nexus/schemas";
 import {
   AbortError,
   ProviderError,

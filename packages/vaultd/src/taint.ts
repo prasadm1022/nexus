@@ -20,7 +20,7 @@ import {
   type AuditPort,
   type CapabilityClaims,
   type ClockPort,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { StepUpError } from "./errors";
 import type { PresenceVerifier } from "./stepup";
 import { Mutex, type Store } from "./store";

@@ -1,5 +1,5 @@
 /**
- * Wires the goal-intake MCP server (`@hades/adapters`) to the company. A coding agent submits a
+ * Wires the goal-intake MCP server (`@nexus/adapters`) to the company. A coding agent submits a
  * goal; org stores it as a draft with `source: "coding-agent"` and a tainted label, and this file
  * then proposes a charter and raises the confirmation card, so the draft reaches the person who
  * can act on it. Only that person, in the vault console or at a terminal with a presence check,
@@ -9,7 +9,7 @@
  * The process that serves an agent connects to vaultd with the runtime endpoint only: it holds no
  * console endpoint, so it cannot decide a card even if it were asked to.
  */
-import type { IntakeApi } from "@hades/adapters";
+import type { IntakeApi } from "@nexus/adapters";
 import type { Company } from "./company";
 
 export function intakeApiFor(

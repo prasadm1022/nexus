@@ -1,6 +1,6 @@
-/** `hades schedule`: list the schedules packs declare, open what is due, bind a charter to one. */
+/** `nexus schedule`: list the schedules packs declare, open what is due, bind a charter to one. */
 import { existsSync } from "node:fs";
-import { dueRuns, nextSlot, SqliteOrgStore, type SopDefinition } from "@hades/org";
+import { dueRuns, nextSlot, SqliteOrgStore, type SopDefinition } from "@nexus/org";
 import { argc, flag, str, type CommandSpec, type Invocation, type Outcome } from "../command";
 import { openCompany } from "../company";
 import { readConfig } from "../config";
@@ -15,7 +15,7 @@ import { runCommand } from "./work";
 
 /**
  * The SOP definitions that declare a schedule: those of the packs the loader accepts (the same
- * packs `run` installs). A `hades.mjs` copied away from its `packs` folder has no packs directory
+ * packs `run` installs). A `nexus.mjs` copied away from its `packs` folder has no packs directory
  * beside it, so there the answer is an error that says so, not an empty list that would look like
  * "nothing is scheduled";
  * a pack the loader refuses is an error with the loader's own message, not an omission.
@@ -30,7 +30,7 @@ async function scheduledSops(ctx: CliContext): Promise<SopDefinition[]> {
         ExitCode.failure,
         "the department packs could not be found, so no schedule is known",
         set.absent ??
-          "Packs are read from the packs folder beside hades.mjs (`dist/packs` after a build); keep the two together.",
+          "Packs are read from the packs folder beside nexus.mjs (`dist/packs` after a build); keep the two together.",
       );
     }
     sops = set.packs.flatMap((p) => p.sops);
@@ -69,11 +69,11 @@ export const scheduleCommand: CommandSpec = {
     run: {
       type: "boolean",
       description:
-        "(run-due) also run each ticket it opened, as `hades run` does, one after another",
+        "(run-due) also run each ticket it opened, as `nexus run` does, one after another",
     },
     "passphrase-stdin": {
       type: "boolean",
-      description: "(run-due --run) with `hades learn on`: the vault passphrase, from stdin",
+      description: "(run-due --run) with `nexus learn on`: the vault passphrase, from stdin",
     },
   },
   async run(inv): Promise<Outcome> {
@@ -219,7 +219,7 @@ async function runDue(inv: Invocation): Promise<Outcome> {
         }`,
     ),
     ...skipped.map((s) => `skipped ${s.sop}, slot ${s.slot}: ${s.reason}`),
-    opened.length ? "Run a ticket with: hades run <ticket-id>" : "",
+    opened.length ? "Run a ticket with: nexus run <ticket-id>" : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -229,14 +229,14 @@ async function runDue(inv: Invocation): Promise<Outcome> {
 interface RunReport {
   ticketId: string;
   exit: number;
-  /** What `hades run` reported, or why it could not run. */
+  /** What `nexus run` reported, or why it could not run. */
   result?: unknown;
   error?: string;
 }
 
 /**
  * `run-due --run`: one timer entry opens each due slot and runs its ticket through the same gated
- * loop as `hades run` (budget, vetoes, cards), one after another. Only the tickets this call
+ * loop as `nexus run` (budget, vetoes, cards), one after another. Only the tickets this call
  * opened are run: a slot that was missed stays a gap and an earlier ticket that never ran is not
  * picked up late. A ticket that cannot run does not stop the others; the exit code is the worst
  * one (a failure before waiting on a person before ok).
@@ -289,7 +289,7 @@ async function enable(inv: Invocation, id: string): Promise<Outcome> {
     const charter = store.charters.get(charterId);
     if (!charter) problem = `no charter ${clean(charterId).slice(0, 60)}`;
     else if (charter.status !== "active") {
-      problem = `charter ${charter.id} is ${charter.status}: confirm it first (hades inbox)`;
+      problem = `charter ${charter.id} is ${charter.status}: confirm it first (nexus inbox)`;
     } else if (
       ![charter.leadDepartment, ...charter.supportingDepartments].includes(def.department)
     ) {

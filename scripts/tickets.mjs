@@ -1,4 +1,4 @@
-// Ticket tooling. Tickets live in tickets/HV-###-slug.md (front matter + markdown body).
+// Ticket tooling. Tickets live in tickets/HV-###-slug.md or NX-###-slug.md (front matter + markdown body).
 //   node scripts/tickets.mjs check                validate every ticket
 //   node scripts/tickets.mjs index [--check]      write (or verify) tickets/INDEX.md
 //   node scripts/tickets.mjs next [--phase P1] [--area vault]   unblocked todo tickets
@@ -30,7 +30,8 @@ export function loadTickets(root = defaultRoot) {
   const dir = join(root, "tickets");
   const tickets = [];
   for (const file of readdirSync(dir).sort()) {
-    if (!/^HV-\d{3}-.+\.md$/.test(file)) continue;
+    // HV- tickets come from v3.0 (named Hades); new ones are NX-. Both stay valid.
+    if (!/^(HV|NX)-\d{3}-.+\.md$/.test(file)) continue;
     const text = readFileSync(join(dir, file), "utf8");
     const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text);
     if (!m) {
@@ -56,7 +57,7 @@ export function validate(tickets) {
     }
     const { meta, body, file } = t;
     const err = (msg) => errors.push(`${file}: ${msg}`);
-    if (!/^HV-\d{3}$/.test(meta.id ?? "")) err(`bad id "${meta.id}"`);
+    if (!/^(HV|NX)-\d{3}$/.test(meta.id ?? "")) err(`bad id "${meta.id}"`);
     else {
       if (!file.startsWith(`${meta.id}-`)) err(`file name must start with ${meta.id}-`);
       if (ids.has(meta.id)) err(`duplicate id ${meta.id}`);

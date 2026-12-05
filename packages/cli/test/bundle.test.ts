@@ -15,9 +15,9 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const BUNDLE = join(ROOT, "dist/hades.mjs");
+const BUNDLE = join(ROOT, "dist/nexus.mjs");
 
-describe("the bundled hades.mjs", () => {
+describe("the bundled nexus.mjs", () => {
   it("is one file built by npm run build, and runs from an empty directory", () => {
     execFileSync(process.execPath, [join(ROOT, "scripts/build.mjs")], { cwd: ROOT, stdio: "pipe" });
     expect(existsSync(BUNDLE)).toBe(true);
@@ -25,10 +25,10 @@ describe("the bundled hades.mjs", () => {
     const text = readFileSync(BUNDLE, "utf8");
     expect(text.startsWith("#!/usr/bin/env node\n")).toBe(true);
     // everything is inside it: no import of a workspace package or a path in this checkout
-    expect(text).not.toMatch(/from ["']@hades\//);
+    expect(text).not.toMatch(/from ["']@nexus\//);
     expect(text).not.toContain(ROOT);
 
-    const cwd = mkdtempSync(join(tmpdir(), "hades-bundle-"));
+    const cwd = mkdtempSync(join(tmpdir(), "nexus-bundle-"));
     try {
       const run = (args: string[]) =>
         spawnSync(process.execPath, [BUNDLE, ...args], {
@@ -36,7 +36,7 @@ describe("the bundled hades.mjs", () => {
           env: {
             PATH: process.env.PATH ?? "",
             NODE_NO_WARNINGS: "1",
-            HADES_HOME: join(cwd, "home"),
+            NEXUS_HOME: join(cwd, "home"),
           },
           encoding: "utf8",
         });
@@ -44,6 +44,15 @@ describe("the bundled hades.mjs", () => {
       expect(help.status).toBe(0);
       expect(help.stdout).toContain("Commands:");
       expect(help.stdout).toContain("demo");
+      // v3.0's file name still works for v3.1: it says so on stderr and runs nexus.mjs.
+      const shim = spawnSync(process.execPath, [join(ROOT, "dist/hades.mjs"), "--help"], {
+        cwd,
+        env: { PATH: process.env.PATH ?? "", NODE_NO_WARNINGS: "1", NEXUS_HOME: join(cwd, "home") },
+        encoding: "utf8",
+      });
+      expect(shim.status).toBe(0);
+      expect(shim.stdout).toBe(help.stdout);
+      expect(shim.stderr).toContain("hades is now nexus");
       const doctor = run(["doctor", "--json"]);
       expect(doctor.status).toBe(3); // not set up here: a documented exit code
       expect(JSON.parse(doctor.stdout.trim()).ok).toBe(false);
@@ -55,19 +64,19 @@ describe("the bundled hades.mjs", () => {
       expect(listed.packs.map((x: { id: string }) => x.id)).toEqual(
         expect.arrayContaining(["marketing", "software-development", "treasury-trading"]),
       );
-      // A hades.mjs copied away on its own has no packs, and does not look in the folder above it.
+      // A nexus.mjs copied away on its own has no packs, and does not look in the folder above it.
       mkdirSync(join(cwd, "stray/packs/not-ours"), { recursive: true });
       mkdirSync(join(cwd, "stray/bin"), { recursive: true });
-      copyFileSync(BUNDLE, join(cwd, "stray/bin/hades.mjs"));
+      copyFileSync(BUNDLE, join(cwd, "stray/bin/nexus.mjs"));
       const lone = spawnSync(
         process.execPath,
-        [join(cwd, "stray/bin/hades.mjs"), "packs", "list"],
+        [join(cwd, "stray/bin/nexus.mjs"), "packs", "list"],
         {
           cwd,
           env: {
             PATH: process.env.PATH ?? "",
             NODE_NO_WARNINGS: "1",
-            HADES_HOME: join(cwd, "home"),
+            NEXUS_HOME: join(cwd, "home"),
           },
           encoding: "utf8",
         },

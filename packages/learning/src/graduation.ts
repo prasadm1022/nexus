@@ -7,7 +7,7 @@ import {
   type GraduationLevel,
   type IdPort,
   type ModelTier,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { fail } from "./errors";
 import { employeeSubject, type EvalBoard } from "./evalboard";
 import { GraduationRun, GraduationState, TaskProfile, type RunMode } from "./records";

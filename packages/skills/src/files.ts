@@ -1,6 +1,6 @@
 import { lstat, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { canonicalJson, sha256Hex, type SkillManifest } from "@hades/schemas";
+import { canonicalJson, sha256Hex, type SkillManifest } from "@nexus/schemas";
 import { parseSkillMd, type CodecMode } from "./codec";
 import { SkillError } from "./errors";
 

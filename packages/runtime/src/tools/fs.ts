@@ -7,7 +7,7 @@ import { constants as C } from "node:fs";
 import { mkdir, readdir, unlink, lstat } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { z } from "zod";
-import type { Taint } from "@hades/schemas";
+import type { Taint } from "@nexus/schemas";
 import {
   jsonSchema,
   parseArgs,

@@ -1,4 +1,4 @@
-import type { Money } from "@hades/schemas";
+import type { Money } from "@nexus/schemas";
 import { fail } from "./errors";
 
 /**

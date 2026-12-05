@@ -29,7 +29,7 @@ Test ideas on history the honest way and report them as the anecdotes they usual
 
 1. State the strategy as rules that return intents (an order request exactly as the simulated broker takes it, or a cancel), using only the point-in-time view the replay gives. Asking for a later bar raises `LookAheadError`, the run fails and it is not scored.
 2. Check the data with `market.quality`. A replay refuses data with gaps unless the gaps are declared; declare them only with a reason. Say where the data came from and whether it was restated after the fact, because look-ahead can sit in the data and the engine cannot see it.
-3. Run `paper.replay` (`replay` in `@hades/trading`) with the broker config, the fixed seed, fees and slippage. The same config, seed and bars give the same `stateDigest()`; record it.
+3. Run `paper.replay` (`replay` in `@nexus/trading`) with the broker config, the fixed seed, fees and slippage. The same config, seed and bars give the same `stateDigest()`; record it.
 4. Score with `paper.scorecard` (`buildScorecard`): hit rate, expected value per trade, payoff, profit factor, maximum drawdown, daily Sharpe and the cost-adjusted return. For a probabilistic signal add the Brier score, the skill score and the calibration bins.
 5. Report the number of variants you tried. Reporting only the best of many is a finding against yourself.
 6. Write the result to `quant/<name>-<date>.md` with every warning the scorecard printed.

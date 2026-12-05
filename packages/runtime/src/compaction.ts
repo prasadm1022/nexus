@@ -17,7 +17,7 @@ import {
   type ContentBlock,
   type Message,
   type Taint,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { wrapUntrusted } from "./envelope";
 
 /** Estimates tokens for a piece of text. Injectable; the default is a rough 4 chars per token. */

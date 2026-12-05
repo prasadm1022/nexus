@@ -15,8 +15,8 @@ import {
   evaluateLiveGates,
   verifyPaperDay,
   type LiveGateReport,
-} from "@hades/trading";
-import * as trading from "@hades/trading";
+} from "@nexus/trading";
+import * as trading from "@nexus/trading";
 import type { CompanyRig } from "./company";
 import { CARD_TTL_MS } from "./rig";
 import { BROKER, runDesk } from "./p4-desk";
@@ -48,7 +48,7 @@ export interface TradingOutcome {
     reportOnly: boolean;
     evidenceRefsOnly: boolean;
   };
-  /** Exports of `@hades/trading` that mention "live": all read or report. */
+  /** Exports of `@nexus/trading` that mention "live": all read or report. */
   liveExports: string[];
   /** The broker the replay uses can only be a paper broker. */
   brokerMode: string;

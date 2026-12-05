@@ -12,7 +12,7 @@
  */
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import type { ApprovalCard } from "@hades/schemas";
+import type { ApprovalCard } from "@nexus/schemas";
 import type { CompanyBoot, TraceEvent } from "./events";
 import type { TraceBus } from "./bus";
 import { Projection, type OrgTables } from "./projection";

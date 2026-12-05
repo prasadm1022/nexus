@@ -5,7 +5,7 @@
  * speaks the same four routes (the mock sandbox's `installItemsApi` is one).
  */
 import { z } from "zod";
-import type { EgressPort, Taint } from "@hades/schemas";
+import type { EgressPort, Taint } from "@nexus/schemas";
 import { BaseConnector } from "../connector";
 import type { ConnectorDeps } from "../deps";
 import { ConnectorError } from "../errors";

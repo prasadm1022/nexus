@@ -20,6 +20,11 @@ import { makeEnv, OPEN_CEILING, type Env } from "./helpers";
 
 export type HarnessKind = "in-process" | "unix" | "tcp";
 
+/** Unix domain sockets exist everywhere but Windows, which uses loopback TCP only. */
+export const HAS_UNIX_SOCKETS = process.platform !== "win32";
+/** The transports this platform has, for suites that run over each. */
+export const SOCKET_KINDS: Array<"unix" | "tcp"> = HAS_UNIX_SOCKETS ? ["unix", "tcp"] : ["tcp"];
+
 export interface Harness {
   kind: HarnessKind;
   env: Env;
@@ -83,3 +88,7 @@ export async function makeHarness(
     },
   };
 }
+
+/** Where a test listener goes: a socket at `path`, or loopback TCP on Windows. */
+export const listenAt = (path: string): { kind: "unix"; path: string } | { kind: "tcp" } =>
+  HAS_UNIX_SOCKETS ? { kind: "unix", path } : { kind: "tcp" };

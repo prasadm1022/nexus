@@ -1,4 +1,4 @@
-import { ActionClass, type SkillManifest } from "@hades/schemas";
+import { ActionClass, type SkillManifest } from "@nexus/schemas";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
@@ -407,6 +407,9 @@ describe("fuzz: the scanner", () => {
         });
       }
     });
-    expect(took, `took ${took.toFixed(0)} ms`).toBeLessThan(SLOW_MS * 3);
+    // A runaway pattern would take minutes; Windows runners are slower, so their bound is wider.
+    expect(took, `took ${took.toFixed(0)} ms`).toBeLessThan(
+      SLOW_MS * (process.platform === "win32" ? 6 : 3),
+    );
   }, 120_000);
 });

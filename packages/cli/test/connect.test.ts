@@ -1,24 +1,24 @@
 /**
- * HV-125: `hades connect` on throwaway projects. The files it writes belong to the person, so the
+ * HV-125: `nexus connect` on throwaway projects. The files it writes belong to the person, so the
  * tests care as much about what it leaves alone as about what it adds.
  */
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { BLOCK_BEGIN, BLOCK_END } from "@hades/adapters";
+import { BLOCK_BEGIN, BLOCK_END } from "@nexus/adapters";
 import { ExitCode } from "../src";
-import { hades, initHome, makeHome, type Home } from "./helpers";
+import { nexus, initHome, makeHome, type Home } from "./helpers";
 
 /** What the client is told to run: this program, in the test. */
-const SELF = { command: "node", args: ["hades.mjs"] };
+const SELF = { command: "node", args: ["nexus.mjs"] };
 
 let h: Home;
 let project: string;
 beforeEach(async () => {
   h = makeHome();
   await initHome(h);
-  project = mkdtempSync(join(tmpdir(), "hades-connect-"));
+  project = mkdtempSync(join(tmpdir(), "nexus-connect-"));
 });
 afterEach(() => {
   // On Windows the vault's sqlite file stays locked for a moment after the command closes it, so
@@ -38,20 +38,20 @@ afterEach(() => {
   remove(project);
 });
 
-const run = (argv: string[]) => hades(h.home, argv, { ctx: { self: SELF } });
+const run = (argv: string[]) => nexus(h.home, argv, { ctx: { self: SELF } });
 const read = (file: string): string => readFileSync(join(project, file), "utf8");
 const write = (file: string, text: string): void => writeFileSync(join(project, file), text);
 
-describe("hades connect claude-code", () => {
+describe("nexus connect claude-code", () => {
   it("registers the intake server for this home and writes the rule", async () => {
     const r = await run(["connect", "claude-code", "--project", project]);
     expect(r.code, r.err).toBe(0);
     expect(JSON.parse(read(".mcp.json"))).toEqual({
       mcpServers: {
-        hades: {
+        nexus: {
           command: "node",
-          args: ["hades.mjs", "--home", h.home, "intake", "serve"],
-          env: { HADES_HOME: h.home },
+          args: ["nexus.mjs", "--home", h.home, "intake", "serve"],
+          env: { NEXUS_HOME: h.home },
         },
       },
     });
@@ -86,7 +86,7 @@ describe("hades connect claude-code", () => {
     expect((await run(["connect", "claude-code", "--project", project])).code).toBe(0);
     const doc = JSON.parse(read(".mcp.json"));
     expect(doc.mcpServers.other).toEqual({ command: "x" });
-    expect(doc.mcpServers.hades.command).toBe("node");
+    expect(doc.mcpServers.nexus.command).toBe("node");
     const md = read("CLAUDE.md");
     expect(md.startsWith("# House rules\n\nAlways run the tests.\n\n")).toBe(true);
     expect(md.indexOf(BLOCK_BEGIN)).toBeGreaterThan(md.indexOf("Always run the tests."));
@@ -117,14 +117,14 @@ describe("print only", () => {
     const r = await run(["connect", "claude-code", "--project", project, "--print"]);
     expect(r.code, r.err).toBe(0);
     expect(readdirSync(project)).toEqual([]);
-    expect(JSON.parse(r.out).mcpServers.hades.args).toContain("intake");
+    expect(JSON.parse(r.out).mcpServers.nexus.args).toContain("intake");
   });
 
   it("connect json prints the entry for any client", async () => {
     const r = await run(["connect", "json", "--project", project]);
     expect(r.code, r.err).toBe(0);
     expect(readdirSync(project)).toEqual([]);
-    expect(JSON.parse(r.out).mcpServers.hades.env.HADES_HOME).toBe(h.home);
+    expect(JSON.parse(r.out).mcpServers.nexus.env.NEXUS_HOME).toBe(h.home);
   });
 });
 
@@ -134,14 +134,14 @@ describe("the other clients", () => {
     expect(r.code, r.err).toBe(0);
     expect(existsSync(join(project, ".mcp.json"))).toBe(false);
     expect(read("AGENTS.md")).toContain("submit_goal");
-    expect(r.out).toContain("[mcp_servers.hades]");
+    expect(r.out).toContain("[mcp_servers.nexus]");
     expect(r.out).toContain("config.toml");
   });
 
   it("Qoder gets the entry and AGENTS.md", async () => {
     const r = await run(["connect", "qoder", "--project", project]);
     expect(r.code, r.err).toBe(0);
-    expect(JSON.parse(read(".mcp.json")).mcpServers.hades.command).toBe("node");
+    expect(JSON.parse(read(".mcp.json")).mcpServers.nexus.command).toBe("node");
     expect(read("AGENTS.md")).toContain(BLOCK_BEGIN);
     expect(r.out).toContain("paste the entry");
   });
@@ -151,7 +151,7 @@ describe("refusals", () => {
   it("will not link a home that is not set up", async () => {
     const other = makeHome();
     try {
-      const r = await hades(other.home, ["connect", "claude-code", "--project", project], {
+      const r = await nexus(other.home, ["connect", "claude-code", "--project", project], {
         ctx: { self: SELF },
       });
       expect(r.code).toBe(ExitCode.notInitialised);

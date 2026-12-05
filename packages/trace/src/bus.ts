@@ -3,7 +3,7 @@
  *
  * One SQLite file (`<home>/trace.sqlite`) is the single ordered source of truth. A row is
  * `(seq, id, ts, t, data)`; `ts` is the console's cursor, so it is made strictly increasing inside
- * an IMMEDIATE transaction: two writers (the dashboard server and `hades run`) serialise on the
+ * an IMMEDIATE transaction: two writers (the dashboard server and `nexus run`) serialise on the
  * file, and the second one sees the first one's `MAX(ts)`. Nothing is ever updated or deleted.
  *
  * The log is deliberately not the audit chain. vaultd owns the hash-chained audit record of
@@ -175,5 +175,5 @@ export class TraceBus {
   }
 }
 
-/** Open (creating on first use) the dashboard's log for a Hades home. */
+/** Open (creating on first use) the dashboard's log for a Nexus home. */
 export const openTraceBus = (path: string): TraceBus => new TraceBus(path);

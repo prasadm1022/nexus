@@ -1,4 +1,4 @@
-import { isReserved } from "@hades/schemas";
+import { isReserved } from "@nexus/schemas";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

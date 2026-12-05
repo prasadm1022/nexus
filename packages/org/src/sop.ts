@@ -6,7 +6,7 @@ import {
   type Evidence,
   type Id,
   type SopStage,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import type { BudgetManager } from "./budget";
 import { OrgCards, assertHumanDecision } from "./cards";
 import { audit, logDecision, nowIso, type LessonCandidate, type OrgDeps } from "./context";

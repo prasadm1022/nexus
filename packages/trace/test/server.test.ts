@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import type { ApprovalCard } from "@hades/schemas";
+import type { ApprovalCard } from "@nexus/schemas";
 import { TraceBus } from "../src/bus";
 import { createTraceApp, listenTrace, type ListeningTrace } from "../src/server";
 import type { CompanyBoot, TraceEvent } from "../src/events";

@@ -24,7 +24,7 @@ import {
   type EgressPort,
   type EgressRequest,
   type EgressResponse,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import {
   jsonSchema,
   parseArgs,

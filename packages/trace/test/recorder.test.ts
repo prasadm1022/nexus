@@ -10,7 +10,7 @@ import { emptyTables } from "./fixtures";
 
 const dirs: string[] = [];
 const tempDir = (): string => {
-  const dir = mkdtempSync(join(tmpdir(), "hades-trace-rec-"));
+  const dir = mkdtempSync(join(tmpdir(), "nexus-trace-rec-"));
   dirs.push(dir);
   return dir;
 };

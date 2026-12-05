@@ -214,13 +214,13 @@ export function cardBody(
 export function budgetBody(view: BudgetView | undefined): Raw {
   if (!view) {
     return html`<p class="note">
-      Budget data is not connected to this console. Run <code>hades budget</code> in a terminal.
+      Budget data is not connected to this console. Run <code>nexus budget</code> in a terminal.
     </p>`;
   }
   if (view.rows.length === 0) {
     return html`<p>
       No budget envelopes for ${view.period}. Set one with
-      <code>hades budget set &lt;department&gt; &lt;dollars&gt;</code>.
+      <code>nexus budget set &lt;department&gt; &lt;dollars&gt;</code>.
     </p>`;
   }
   return html`<table>

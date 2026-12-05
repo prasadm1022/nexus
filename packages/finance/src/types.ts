@@ -5,7 +5,7 @@
  * Inside the engine amounts are bigint minor units. On the wire (records, snapshots, JSON tool
  * input) they are decimal strings, because JSON has no bigint.
  */
-import { CurrencyCode, Id, IsoTimestamp, Sha256Hex } from "@hades/schemas";
+import { CurrencyCode, Id, IsoTimestamp, Sha256Hex } from "@nexus/schemas";
 import { z } from "zod";
 import { isValidDate, isValidPeriod } from "./dates";
 import { MAX_AMOUNT_MINOR } from "./money";

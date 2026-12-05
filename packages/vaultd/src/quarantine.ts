@@ -10,7 +10,7 @@
  * because it is trustworthy. Free-text fields (listed in `freeTextPaths`) can still carry
  * injection text up to the cap, so callers treat them as data, never as instructions.
  */
-import { CLEAN_TAINT, type ModelPort, type ProviderResponse, type Taint } from "@hades/schemas";
+import { CLEAN_TAINT, type ModelPort, type ProviderResponse, type Taint } from "@nexus/schemas";
 import { z } from "zod";
 import { QuarantineError } from "./errors";
 

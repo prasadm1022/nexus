@@ -2,8 +2,8 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import type { EgressPort, EgressRequest, EgressResponse } from "@hades/schemas";
-import { ToolSpec, isReserved } from "@hades/schemas";
+import type { EgressPort, EgressRequest, EgressResponse } from "@nexus/schemas";
+import { ToolSpec, isReserved } from "@nexus/schemas";
 import {
   BaseConnector,
   ConnectorError,

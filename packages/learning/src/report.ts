@@ -1,4 +1,4 @@
-import { canonicalJson, type ClockPort, type GraduationLevel, type Money } from "@hades/schemas";
+import { canonicalJson, type ClockPort, type GraduationLevel, type Money } from "@nexus/schemas";
 import type { LearningStore } from "./store";
 import { bpOf, formatBp, formatUsdMicros } from "./util";
 

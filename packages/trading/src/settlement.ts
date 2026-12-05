@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
 import { canonicalTimestamp, type ClosedTrade } from "./types";
 
 /**
  * Settlement, for the learning plane. A closed trade carries `settledAt`: the time its outcome
  * counts as final (the close plus the broker's settlement lag). A trading lesson drawn from a
- * trade may not unlock before that time (`Lesson.unlocksAt` in @hades/schemas), so nobody learns
+ * trade may not unlock before that time (`Lesson.unlocksAt` in @nexus/schemas), so nobody learns
  * from a result that could still change. These helpers only compare times; they hold no state.
  */
 

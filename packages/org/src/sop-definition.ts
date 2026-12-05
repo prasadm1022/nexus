@@ -1,4 +1,4 @@
-import { DepartmentId, Evidence, Id, MAX_FIX_ROUNDS, SemVer, SopStage } from "@hades/schemas";
+import { DepartmentId, Evidence, Id, MAX_FIX_ROUNDS, SemVer, SopStage } from "@nexus/schemas";
 import { z } from "zod";
 import { fail } from "./errors";
 import { isValidSchedule } from "./schedule";
@@ -36,7 +36,7 @@ export const SopDefinition = z
     stages: z.partialRecord(SopStage, SopStageSpec).default({}),
     /**
      * When this SOP's work should be opened without a request: `every 6h`, `daily 09:00 UTC`. Read
-     * by `hades schedule`, which opens one ticket per slot under a charter a person bound to it.
+     * by `nexus schedule`, which opens one ticket per slot under a charter a person bound to it.
      * It starts nothing by itself and widens nothing: the ticket still runs the same gated loop.
      */
     schedule: z

@@ -9,7 +9,7 @@ import {
   routePath,
   type Endpoint,
 } from "../src/index";
-import { makeHarness, type Harness } from "./harness";
+import { HAS_UNIX_SOCKETS, makeHarness, type Harness } from "./harness";
 import { evilValue, params, within } from "./fuzz-kit";
 import { stepUp } from "./helpers";
 
@@ -43,6 +43,8 @@ const HANG_MS = 8_000;
 interface Reply {
   status: number;
   text: string;
+  /** The server refused a huge body by closing the connection before its reply was read. */
+  reset?: boolean;
   json?: { ok?: boolean; error?: { code?: string; message?: string }; result?: unknown };
 }
 
@@ -51,7 +53,9 @@ let tcp: Harness;
 const protoBefore = Object.getOwnPropertyNames(Object.prototype).sort().join();
 
 beforeAll(async () => {
-  uds = await makeHarness("unix", { limits: { maxBodyBytes: MAX_BODY } });
+  uds = await makeHarness(HAS_UNIX_SOCKETS ? "unix" : "tcp", {
+    limits: { maxBodyBytes: MAX_BODY },
+  });
   tcp = await makeHarness("tcp", { limits: { maxBodyBytes: MAX_BODY } });
 });
 afterAll(async () => {
@@ -110,8 +114,11 @@ function send(
         if (
           (e as NodeJS.ErrnoException).code === "EPIPE" ||
           (e as NodeJS.ErrnoException).code === "ECONNRESET"
-        )
-          return resolve({ status: 413, text: "" });
+        ) {
+          // Linux usually delivers the 413 first; macOS often resets while we are still writing.
+          seen.set(413, (seen.get(413) ?? 0) + 1);
+          return resolve({ status: 413, text: "", reset: true });
+        }
         reject(e);
       });
       if (buf) req.write(buf);
@@ -122,6 +129,7 @@ function send(
 
 /** The reply is a normal result or a typed refusal, and never the catch-all. */
 function expectTyped(r: Reply, what: string): void {
+  if (r.reset) return; // refused mid-body: there is no reply to check
   expect(STATUSES.has(r.status), `${what}: status ${r.status} ${r.text.slice(0, 120)}`).toBe(true);
   if (r.status === 200) {
     expect(r.json?.ok, what).toBe(true);
@@ -445,13 +453,12 @@ describe("fuzz: every route answers with a result or a typed refusal", () => {
 
   it("raw sockets: random bytes, half requests and smuggling attempts get a refusal or a closed connection", async () => {
     const ep = uds.endpoints!.runtime;
-    if (ep.kind !== "unix") throw new Error("expected a unix endpoint");
     const exchange = (bytes: Buffer): Promise<string> =>
       within(
         HANG_MS,
         "raw socket",
         new Promise<string>((resolve) => {
-          const c = net.connect(ep.path);
+          const c = ep.kind === "unix" ? net.connect(ep.path) : net.connect(ep.port, ep.host);
           let out = "";
           c.on("data", (d: Buffer) => (out += d.toString("latin1")));
           c.on("error", () => resolve(out));

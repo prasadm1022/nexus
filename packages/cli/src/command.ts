@@ -8,6 +8,11 @@ export interface Invocation {
   ctx: CliContext;
   json: boolean;
   home: string;
+  /**
+   * True when the person chose the home (`--home`, `NEXUS_HOME`). False when it follows the default
+   * or the pointer a data move writes, so nothing should pin its path.
+   */
+  homeFixed?: boolean;
   paths: Paths;
   /** The subcommand, when the command has them. */
   sub: string | undefined;

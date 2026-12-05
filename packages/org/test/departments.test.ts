@@ -1,4 +1,4 @@
-import { DepartmentSpec, RESERVED_CLASSES, type ActionClass } from "@hades/schemas";
+import { DepartmentSpec, RESERVED_CLASSES, type ActionClass } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import {
   DEPARTMENTS,

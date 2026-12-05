@@ -2,7 +2,7 @@
  * Preflight for tools that read web pages (`net.fetch`, browser tools, anything given a URL).
  *
  * The runtime does not decide who may read which site: that is a policy kept elsewhere (the
- * site-terms register of `@hades/packs`, wired in by the CLI). It only offers a place to ask. When
+ * site-terms register of `@nexus/packs`, wired in by the CLI). It only offers a place to ask. When
  * a `ScrapePreflight` is supplied, every tool call that carries a host goes through it before the
  * call reaches the gateway, so a refused host never reaches vaultd and never opens an approval
  * card. With none supplied, nothing changes: the default allows.

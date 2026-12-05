@@ -1,6 +1,6 @@
 /**
  * When recurring work is due. Pure: no clock, no files, no timers, no cron library. The caller
- * (`hades schedule run-due`, started by the user's cron or systemd timer) passes the time and the
+ * (`nexus schedule run-due`, started by the user's cron or systemd timer) passes the time and the
  * record of what already ran, and acts on the answer.
  *
  * Two forms, both in UTC so that a slot means the same thing on every machine:

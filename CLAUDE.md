@@ -1,8 +1,8 @@
-# hades-vault
+# nexus
 
-Open-source agentic framework. **Hades** is the framework, an AI company you direct as CEO: you give a goal, the core routes it to departments, department heads staff teams, and each team runs a fixed loop until you sign off. **Vault** is the private datastore and trust kernel: a separate process (`vaultd`) holds every key, and no agent can approve its own money or irreversible actions.
+Open-source agentic framework. **Nexus** is the framework, an AI company you direct as CEO: you give a goal, the core routes it to departments, department heads staff teams, and each team runs a fixed loop until you sign off. **Vault** is the private datastore and trust kernel: a separate process (`vaultd`) holds every key, and no agent can approve its own money or irreversible actions.
 
-Status: v3.0.0 is the first public release, built in one autonomous pass. Nothing here has had an external security review. Do not describe it as production-ready.
+Status: v3.1.0 "Nexus" is the current release; v3.0.0, the first public one, was built in one autonomous pass. Nothing here has had an external security review. Do not describe it as production-ready.
 
 ## Where things are
 
@@ -18,7 +18,7 @@ Status: v3.0.0 is the first public release, built in one autonomous pass. Nothin
 | `packages/finance`, `packages/trading`     | Double-entry ledger; paper trading engine (no live trading)                             |
 | `packages/connectors`, `packages/adapters` | Connector SDK; coding-agent adapters and intake MCP server                              |
 | `packages/packs`                           | Department packs: role templates, SOPs, skills                                          |
-| `packages/cli`, `packages/console`         | `hades` command and the approval console                                                |
+| `packages/cli`, `packages/console`         | `nexus` command and the approval console                                                |
 | `packages/evals`                           | Gate suites and the offline demo                                                        |
 | `tickets/`                                 | The build plan as tickets (`INDEX.md` is generated)                                     |
 | `knowledge/`                               | Survey, architecture, policies, decisions, glossary, runbooks                           |
@@ -36,12 +36,12 @@ npx eslint packages/vault && npx prettier --check packages/vault
 npm run tickets -- next --area packages/vault
 ```
 
-Node 22, ESM only, TypeScript strict. `node:sqlite` for storage.
+Node 26 LTS (24.11 or newer works), ESM only, TypeScript strict. `node:sqlite` for storage.
 
 ## Conventions
 
-- Import other packages only as `@hades/<name>` (public `src/index.ts`). Lint forbids deep imports.
-- Depend on port interfaces from `@hades/schemas`, not on another package's implementation. The CLI wires the real ones.
+- Import other packages only as `@nexus/<name>` (public `src/index.ts`). Lint forbids deep imports.
+- Depend on port interfaces from `@nexus/schemas`, not on another package's implementation. The CLI wires the real ones.
 - Validate every external input with zod: files, sockets, model output, tool output, CLI flags.
 - Money is a decimal string of integer minor units. Never floats. Hash structured data with `canonicalJson`, bind receipts with `hashArgs`.
 - Tests live in `packages/<name>/test/*.test.ts`, are deterministic, and use no network and no real sleeps. Use the scripted provider, fake clocks and fake ports.

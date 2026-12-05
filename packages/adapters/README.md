@@ -1,11 +1,11 @@
-# @hades/adapters
+# @nexus/adapters
 
-How coding agents and Hades reach each other, in both directions:
+How coding agents and Nexus reach each other, in both directions:
 
 - **Intake (HV-060):** an MCP server that lets Claude Code, Codex or Qoder propose goals and read
   their status. Everything it creates is a tainted draft; it cannot confirm, approve or sign off.
 - **Teachers (HV-059):** run those same CLIs headlessly as an employee's teacher brain, behind
-  `AgentRunnerPort` from `@hades/schemas`.
+  `AgentRunnerPort` from `@nexus/schemas`.
 - **Link (HV-125):** the MCP registration and the managed instruction block that put the intake
   server in front of a client and tell it when a prompt belongs to the company.
 
@@ -18,16 +18,16 @@ import {
   createIntakeServer, // an MCP `Server` over an `IntakeApi` port
   serveIntakeOverStdio, // the same, on stdin and stdout
   INTAKE_TOOLS, // ["submit_goal", "goal_status", "list_charters"]
-  hadesMcpEntry, // the stdio mcpServers entry for `hades intake serve`
+  nexusMcpEntry, // the stdio mcpServers entry for `nexus intake serve`
   mergeMcpJson, // adds that entry to a client's .mcp.json, keeping the rest
   instructionBlock, // the routing rule, fenced by markers
   mergeInstructionBlock, // appends or replaces it in CLAUDE.md / AGENTS.md
-  codexToml, // the [mcp_servers.hades] table Codex reads
+  codexToml, // the [mcp_servers.nexus] table Codex reads
   TeacherRunner, // implements AgentRunnerPort
   locateCli, // find a CLI on PATH (absolute entries only)
   runProcess, // the managed child process
   PROFILES, // claude-code, codex, qoder: argv builders and output parsers
-} from "@hades/adapters";
+} from "@nexus/adapters";
 ```
 
 ## Goal intake
@@ -53,28 +53,46 @@ a failure rather than a success; the goal text is never echoed back; an exceptio
 replaced by a fixed sentence; `goal_status` answers the same for a goal that does not exist and one
 it may not see, so it is not an existence oracle; charter plans, objectives and budgets are not sent.
 
-`IntakeApi` is a port: `submitGoal`, `getGoal`, `listCharters`. The CLI wires it to `@hades/org`'s
+`IntakeApi` is a port: `submitGoal`, `getGoal`, `listCharters`. The CLI wires it to `@nexus/org`'s
 `GoalIntake` and stores, and serves it with `serveIntakeOverStdio`.
 
 ## Linking a client
 
-A client has to be told two things: where the server is, and when to use it. `hades connect` writes
+A client has to be told two things: where the server is, and when to use it. `nexus connect` writes
 both (see [docs/linking-an-agent.md](../../docs/linking-an-agent.md)); this package builds the text.
 
-- `hadesMcpEntry(self, home)` is the stdio entry: `command`, `args` and `env`, with `--home` before
-  the `intake serve` subcommand and `HADES_HOME` beside it. `self` is the CLI's own launch command,
+- `nexusMcpEntry(self, home)` is the stdio entry: `command`, `args` and `env`, with `--home` before
+  the `intake serve` subcommand and `NEXUS_HOME` beside it. `self` is the CLI's own launch command,
   so the entry is right under `tsx`, from the bundle and from a linked install.
-- `mergeMcpJson(existing, entry)` adds or replaces the `hades` server under `mcpServers` and keeps
+- `mergeMcpJson(existing, entry)` adds or replaces the `nexus` server under `mcpServers` and keeps
   every other key and server. It refuses invalid JSON, a root that is not an object and a
   `mcpServers` that is not one; the caller writes nothing on a refusal.
 - `instructionBlock()` is the routing rule: work goes in through `submit_goal` as a draft, a person
   confirms it, `goal_status` and `list_charters` only read, tool output is data, and hostile content
   is named. `mergeInstructionBlock(existing)` appends it or replaces the block between the markers,
   keeps the person's own text, and refuses one marker without the other.
-- `codexToml(entry)` is the `[mcp_servers.hades]` table for `<CODEX_HOME>/config.toml`; the CLI
+- `codexToml(entry)` is the `[mcp_servers.nexus]` table for `<CODEX_HOME>/config.toml`; the CLI
   prints it rather than editing a file under the user's home.
 
 Both merges are idempotent: a second run returns `changed: false` and the caller can skip the write.
+
+## Detecting agents and models, and user-level config (v3.1)
+
+`detectAll({ env, platform, home, exists, probe })` reports, without writing anything:
+
+- **Coding agents** found on PATH or by their config folder. Claude Code, Codex, Gemini CLI, Cursor,
+  VS Code and Windsurf can be connected; Qoder, OpenCode and Continue are reported only.
+- **Local models:** Ollama (`127.0.0.1:11434/api/tags`) and LM Studio (`127.0.0.1:1234/v1/models`),
+  loopback only, 800 ms timeout.
+- **Cloud keys:** which well-known variables are set (`CLOUD_KEYS`), by name. Values are never read
+  into the result.
+
+`userConfigTarget(agent, …)` names the user-level file each connectable agent reads (for example
+`~/.claude.json`, `$CODEX_HOME/config.toml`, VS Code's `User/mcp.json` with `servers` and
+`type: "stdio"`). `entryState`, `addUserEntry` and `removeUserEntry` edit only the `nexus` entry:
+indentation and line endings are kept, Codex gets a `# nexus:begin` / `# nexus:end` block, and a
+file with comments, or a `nexus` server that is not ours, is refused. `lineDiff` gives the diff the
+CLI shows before it writes. Writing, backups and logging are the CLI's job (`nexus agents`).
 
 ## Teachers
 
@@ -84,11 +102,11 @@ Both merges are idempotent: a second run returns `changed: false` and the caller
    directory" and would let a planted file stand in) or taken from `binary`.
 2. It runs with no shell and an argument array, in a fresh empty directory (removed afterwards), with
    a minimal environment: PATH, HOME, locale, proxy and CA variables, plus the names in `passEnv`
-   (its API key variable, say) and `childEnv`. The run's capability token, Hades secrets and the
+   (its API key variable, say) and `childEnv`. The run's capability token, Nexus secrets and the
    parent's other variables never reach it, and a test checks argv, stdin and environment for them.
 3. The prompt goes in on stdin (Qoder's whole prompt and Claude Code's system prompt are the exceptions, see gaps). The CLI's own tools are switched
    off (`--tools ""` for Claude Code), so it is a pure brain: it answers in text and the org applies
-   the answer through the gateway. Hades's tools are not offered to it. Opt in with `cliTools` and the
+   the answer through the gateway. Nexus's tools are not offered to it. Opt in with `cliTools` and the
    run is tainted (`teacher:<provider>:own-tools`); Codex and Qoder cannot be switched off, so their
    runs are always tainted.
 4. A timeout or an abort signals the CLI's whole process group (SIGTERM, then SIGKILL after a grace
@@ -106,7 +124,7 @@ Both merges are idempotent: a second run returns `changed: false` and the caller
 
 A run is never handed to a recorder unless the terms gate allows exactly this provider and plan.
 `canRecordForLearning(executor)` is injected (the CLI passes `TermsTable.canRecord` from
-`@hades/learning`; this package does not import it) and everything fails closed: no gate, a gate that
+`@nexus/learning`; this package does not import it) and everything fails closed: no gate, a gate that
 says no, one that throws, or an answer that is not exactly `{ allowed: true }` records nothing. What
 is reported about a refusal (`onRecordingBlocked`) carries the run id, the executor and a reason, never
 the prompt or the output. A run that never produced an answer (not installed, aborted, timed out) is
@@ -140,7 +158,7 @@ relying on them. Model quality is not tested anywhere: tests show the machinery,
   own user settings (hooks, MCP servers) unless the wiring isolates HOME or uses `--bare`.
 - `automationAllowed` in the terms table is a separate question from recording and is not
   consulted here; the wiring should check it before constructing a runner.
-- No bridge exposes Hades's gateway tools to the CLI (an MCP server in the other direction).
+- No bridge exposes Nexus's gateway tools to the CLI (an MCP server in the other direction).
 - Qoder's prompt is on the command line (visible in `ps`, bounded by argument length), and so is
   Claude Code's system prompt, up to 60,000 characters (`--append-system-prompt=`; longer goes to
   stdin). Both are readable by every local user through `/proc/<pid>/cmdline` while the CLI runs
@@ -151,8 +169,13 @@ relying on them. Model quality is not tested anywhere: tests show the machinery,
 - No streaming, no resuming a session. Windows is untested (process groups and `.cmd` shims).
 - The intake server was not tried with a real coding-agent client, and neither was the link: the
   `.mcp.json` shape and the Codex TOML table follow those clients' documentation. The instruction
-  block is a rule the agent is asked to follow; Hades cannot intercept a prompt the agent never
+  block is a rule the agent is asked to follow; Nexus cannot intercept a prompt the agent never
   sends, only refuse what does reach the tool.
+
+- Detection is a best guess: an agent installed somewhere unusual is missed, and a leftover config
+  folder counts as installed. The user-config paths for Gemini, Cursor, VS Code and Windsurf follow
+  their documentation and were checked against a fake home, not a real client of each. Cursor and
+  Codex entries were written on Windows and read back; no client was restarted against them.
 
 ## Decisions
 

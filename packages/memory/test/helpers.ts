@@ -1,4 +1,4 @@
-import type { ClockPort, IdPort } from "@hades/schemas";
+import type { ClockPort, IdPort } from "@nexus/schemas";
 import { HashingEmbedder, type EmbeddingProvider } from "../src/embedding";
 import { KnowledgeGraph, type Scrub } from "../src/graph";
 import { MemoryDb } from "../src/store";

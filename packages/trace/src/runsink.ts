@@ -1,12 +1,12 @@
 /**
- * A `RunEventSink` that writes a real run into the trace bus, so `hades run` shows up in the
+ * A `RunEventSink` that writes a real run into the trace bus, so `nexus run` shows up in the
  * console's run feed without the agent loop knowing the console exists.
  *
  * Only what actually happened is emitted: a turn start, model turns, tool calls, the completed
  * run, and one honest affect delta when a run fails. Events that cannot satisfy the contract (a
  * run with no ticket) are not invented into shape; they are simply not projected.
  */
-import type { RunEvent, RunEventSink } from "@hades/runtime";
+import type { RunEvent, RunEventSink } from "@nexus/runtime";
 import type { TraceBus } from "./bus";
 import type { Tier } from "./events";
 
@@ -51,7 +51,7 @@ const outcomeOf = (outcome: string): "ok" | "fail" | "rework" => {
   return "ok";
 };
 
-/** Wrap one run. State is per sink instance: `hades run` runs one ticket at a time. */
+/** Wrap one run. State is per sink instance: `nexus run` runs one ticket at a time. */
 export const createRunTraceSink = (deps: RunSinkDeps): RunEventSink => {
   let state: RunState | undefined;
 

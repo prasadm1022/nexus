@@ -1,14 +1,14 @@
 /**
- * `hades learn`: what the learning plane has kept (`status`), and the switch that makes `run`
+ * `nexus learn`: what the learning plane has kept (`status`), and the switch that makes `run`
  * record (`on`, `off`). There is deliberately no `promote`: a candidate skill moves up only with
  * the security lead's signature and a card a person approved, and nothing in this process holds
  * that key (see `learning.ts`).
  */
 import { chmodSync, existsSync } from "node:fs";
-import { openSqliteStore, type LearningStore } from "@hades/learning";
-import type { GraduationLevel } from "@hades/schemas";
+import { openSqliteStore, type LearningStore } from "@nexus/learning";
+import type { GraduationLevel } from "@nexus/schemas";
 import { argc, type CommandSpec, type Invocation, type Outcome } from "../command";
-import { readConfig, writeConfig, type HadesConfig } from "../config";
+import { readConfig, writeConfig, type NexusConfig } from "../config";
 import { CliError, ExitCode } from "../exit";
 import { clean } from "../io";
 import { unlockTraceKey } from "../learning";
@@ -172,7 +172,7 @@ function render(s: LearnStatus): string {
   const lines = [
     s.recording
       ? "recording: on (each run asks for the vault passphrase to seal its trace)"
-      : "recording: off (hades learn on)",
+      : "recording: off (nexus learn on)",
   ];
   if (!s.store) {
     lines.push("nothing has been recorded yet");
@@ -239,7 +239,7 @@ async function audited(
   }
 }
 
-async function turnOn(inv: Invocation, cfg: HadesConfig): Promise<Outcome> {
+async function turnOn(inv: Invocation, cfg: NexusConfig): Promise<Outcome> {
   const { ctx, paths } = inv;
   const passphrase = await passphraseFor(inv, {
     confirm: false,
@@ -269,7 +269,7 @@ async function turnOn(inv: Invocation, cfg: HadesConfig): Promise<Outcome> {
     data: { recording: true, changed: !was, audited: logged },
     text: [
       was ? "recording was already on." : "recording is on.",
-      "Each `hades run` asks for the vault passphrase to seal its trace; with no terminal (or --passphrase-stdin) a run goes ahead unrecorded and says so.",
+      "Each `nexus run` asks for the vault passphrase to seal its trace; with no terminal (or --passphrase-stdin) a run goes ahead unrecorded and says so.",
       "Whether a run's content is kept is the provider-terms gate's call, not this switch's.",
       logged ? "" : "(vaultd is not running, so this was not audited.)",
     ]
@@ -278,7 +278,7 @@ async function turnOn(inv: Invocation, cfg: HadesConfig): Promise<Outcome> {
   };
 }
 
-async function turnOff(inv: Invocation, cfg: HadesConfig): Promise<Outcome> {
+async function turnOff(inv: Invocation, cfg: NexusConfig): Promise<Outcome> {
   // Stopping is always allowed: no terminal, no proof, and it works with vaultd down.
   const was = cfg.learning.record;
   if (was) writeConfig(inv.paths, { ...cfg, learning: { record: false } });

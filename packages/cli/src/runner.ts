@@ -7,9 +7,9 @@ import {
   type RegisteredTool,
   type RunEventSink,
   type ScrapePreflight,
-} from "@hades/runtime";
-import { newId } from "@hades/schemas";
-import type { VaultPorts } from "@hades/vaultd";
+} from "@nexus/runtime";
+import { newId } from "@nexus/schemas";
+import type { VaultPorts } from "@nexus/vaultd";
 import type { ProviderChoice } from "./context";
 
 export function buildRunner(o: {

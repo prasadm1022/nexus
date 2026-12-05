@@ -1,4 +1,4 @@
-import type { ProviderResponse } from "@hades/schemas";
+import type { ProviderResponse } from "@nexus/schemas";
 
 /** Text blocks of a model reply, joined. */
 export const modelText = (res: ProviderResponse): string =>

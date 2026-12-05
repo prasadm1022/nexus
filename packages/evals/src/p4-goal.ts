@@ -11,8 +11,8 @@
  * The model is a script (`CompanyRig` brain). Everything around it is real: org, the packs, vaultd,
  * the ledger and the cards. The person is a script that decides cards through `ConsoleClient`.
  */
-import type { SopRunState } from "@hades/org";
-import { SOP_STAGES } from "@hades/org";
+import type { SopRunState } from "@nexus/org";
+import { SOP_STAGES } from "@nexus/org";
 import { HUMAN, defaultNeeds, type CompanyRig, type GoalScript } from "./company";
 import { STEP_UP } from "./rig";
 import { PERIOD, EUR_ENTRIES, UNBALANCED_ENTRY, USD_ENTRIES, type Books } from "./p4-books";

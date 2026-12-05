@@ -1,6 +1,6 @@
 {
-  "name": "@hades/finance",
-  "version": "3.0.0",
+  "name": "@nexus/finance",
+  "version": "3.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",

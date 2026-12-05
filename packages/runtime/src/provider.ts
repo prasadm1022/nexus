@@ -1,4 +1,4 @@
-import type { ProviderRequest, ProviderResponse } from "@hades/schemas";
+import type { ProviderRequest, ProviderResponse } from "@nexus/schemas";
 import { AbortError, ProviderError, isProviderError } from "./errors";
 
 export interface ProviderCallOptions {

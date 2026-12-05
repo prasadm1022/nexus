@@ -1,4 +1,4 @@
-import { hashArgs, type CapabilityClaims, type Receipt } from "@hades/schemas";
+import { hashArgs, type CapabilityClaims, type Receipt } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import {
   approvalDeciderFacade,

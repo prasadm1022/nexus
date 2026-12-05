@@ -43,7 +43,7 @@ import {
   type ToolCall,
   type ToolSpec,
   type Usage,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { ContextArchive, compactMessages, estimateTokens, type Summarizer } from "./compaction";
 import type { SpendLedger } from "./cost/ledger";
 import { PricingTable, UnknownModelPriceError, ZERO_USAGE, addUsage } from "./cost/pricing";

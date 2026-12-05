@@ -21,7 +21,7 @@
  * Each record carries `contentHash`, the sha256 of its canonical JSON, so an approval card can bind
  * to exactly this content. It identifies content; it is not a signature.
  */
-import { CurrencyCode, Id, Sha256Hex, canonicalJson, sha256Hex } from "@hades/schemas";
+import { CurrencyCode, Id, Sha256Hex, canonicalJson, sha256Hex } from "@nexus/schemas";
 import { z } from "zod";
 import { cmp } from "./dates";
 import { fail } from "./errors";

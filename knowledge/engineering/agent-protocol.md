@@ -6,7 +6,7 @@ Several agents (or people) can build different packages in one checkout at the s
 
 - Each work package owns a set of paths. Edit only those. Never touch another package, root config, `tickets/INDEX.md` or tickets you do not own.
 - Need something from another package? Code against the port interfaces in `packages/schemas/src/ports.ts` with a local fake, and note the gap in your report.
-- Shared contracts live in `@hades/schemas`. Do not change them from a work package; define a local type and report the need.
+- Shared contracts live in `@nexus/schemas`. Do not change them from a work package; define a local type and report the need.
 
 ## Tickets
 
@@ -47,7 +47,7 @@ Never write a complete provider-format token (Stripe, GitHub, Slack, AWS, Google
 
 ## Dependencies
 
-Installed at the root: zod, hash-wasm, @modelcontextprotocol/sdk, yaml, semver, fast-check, vitest, tsx, typescript. Avoid new ones. If unavoidable: MIT, Apache-2.0, BSD or ISC only, installed with `flock /tmp/hv-npm.lock npm install <name> -w @hades/<pkg>`.
+Installed at the root: zod, hash-wasm, @modelcontextprotocol/sdk, yaml, semver, fast-check, vitest, tsx, typescript. Avoid new ones. If unavoidable: MIT, Apache-2.0, BSD or ISC only, installed with `flock /tmp/hv-npm.lock npm install <name> -w @nexus/<pkg>`.
 
 ## Final report
 

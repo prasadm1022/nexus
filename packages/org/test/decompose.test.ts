@@ -1,4 +1,4 @@
-import type { Charter, DepartmentId } from "@hades/schemas";
+import type { Charter, DepartmentId } from "@nexus/schemas";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

@@ -10,7 +10,7 @@ import {
   type Charter,
   type DepartmentId,
   type Goal,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 import { OrgCards } from "./cards";
 import { audit, logDecision, nowIso, type OrgDeps } from "./context";

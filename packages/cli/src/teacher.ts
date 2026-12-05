@@ -1,9 +1,9 @@
 /**
- * `hades run --teacher <claude-code|codex|qoder>`: the stages of a ticket are done by a coding
- * agent's CLI, run headlessly by `TeacherRunner` (`@hades/adapters`), instead of by the company's
+ * `nexus run --teacher <claude-code|codex|qoder>`: the stages of a ticket are done by a coding
+ * agent's CLI, run headlessly by `TeacherRunner` (`@nexus/adapters`), instead of by the company's
  * own model. This file only builds that runner with the terms gate in front of it.
  *
- * Two questions, asked in this order, both answered by `@hades/learning`'s `TermsTable`:
+ * Two questions, asked in this order, both answered by `@nexus/learning`'s `TermsTable`:
  *  1. May this teacher be run unattended at all? A row whose terms say automation is not allowed
  *     refuses the run before any process starts.
  *  2. May what it did be recorded for learning? Asked after each run, by the runner, with the
@@ -11,7 +11,7 @@
  *     recorded; only a counsel-approved row, in a table the caller supplies, says yes.
  *
  * An allowed run goes to `ctx.recordTeacherRun` if the context has one, else to the learning
- * store (`record`, from `learning.ts`, when `hades learn on` and the passphrase are there), and
+ * store (`record`, from `learning.ts`, when `nexus learn on` and the passphrase are there), and
  * is otherwise dropped, with a line that says so. The plan is required, never guessed: it is half
  * the key of the terms row, and a wrong guess could record a run under a plan counsel did approve.
  */
@@ -20,9 +20,9 @@ import {
   TeacherRunner,
   type TeacherProvider,
   type TeacherRunRecord,
-} from "@hades/adapters";
-import { DEFAULT_TERMS } from "@hades/learning";
-import { scrub } from "@hades/vault";
+} from "@nexus/adapters";
+import { DEFAULT_TERMS } from "@nexus/learning";
+import { scrub } from "@nexus/vault";
 import type { CliContext } from "./context";
 import { CliError, ExitCode } from "./exit";
 import { clean } from "./io";

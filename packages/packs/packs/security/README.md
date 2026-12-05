@@ -27,7 +27,7 @@ a digest is a fact about a build someone verified. No sidecar is launched from t
 ## Active scans are reserved actions
 
 `scan.zap-active` has the class `irreversible` in `SCANNER_TOOLS`, so the gateway needs a human-approved
-card and a receipt for every call and a tainted run loses it. The Security ceiling in `@hades/org`
+card and a receipt for every call and a tainted run loses it. The Security ceiling in `@nexus/org`
 lists no reserved class, so no role can hold that tool: a template asking for it is refused as above
 the ceiling (tested). Until the user adds `irreversible` to that ceiling an active scan cannot run at
 all, which fails closed. The passive baseline scan and the other scanners write reports only.
@@ -44,7 +44,7 @@ card lets it continue.
 
 AppSec is `vulnerability-scan` and `web-baseline-scan`. The red team is `threat-model`, on paper only.
 Detection is the "what would be seen in the logs" part of each threat model. The Security roster in
-`@hades/org` has one engineering role, so these are skills of `security-engineer`.
+`@nexus/org` has one engineering role, so these are skills of `security-engineer`.
 
 ## Hosts
 

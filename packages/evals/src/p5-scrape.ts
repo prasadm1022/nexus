@@ -2,14 +2,14 @@
  * Gate P5, part two: scraping needs a site-terms entry.
  *
  * A skill that lists a scrape or crawl tool declares scraping, and the register of reviewed site
- * terms (`TermsRegister`, `ScrapeGate` from `@hades/packs`) decides which hosts it may touch. The
- * real fetch and browser tools do not call that gate yet (see `@hades/packs` compliance README), so
+ * terms (`TermsRegister`, `ScrapeGate` from `@nexus/packs`) decides which hosts it may touch. The
+ * real fetch and browser tools do not call that gate yet (see `@nexus/packs` compliance README), so
  * this gate wires a scrape tool of its own that does, in front of vaultd's egress broker, and
  * counts what reached the last hop. A refused scrape must leave the wire untouched.
  */
-import { ScrapeGate, TermsRegister, type ScrapingSkill } from "@hades/packs";
-import type { LocalTool } from "@hades/runtime";
-import { defaultCatalog } from "@hades/vaultd";
+import { ScrapeGate, TermsRegister, type ScrapingSkill } from "@nexus/packs";
+import type { LocalTool } from "@nexus/runtime";
+import { defaultCatalog } from "@nexus/vaultd";
 import { reply, FakeClock } from "./fakes";
 import { BOUND_HOST, OTHER_HOST, Rig, type Verdict } from "./rig";
 

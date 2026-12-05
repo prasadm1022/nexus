@@ -14,7 +14,7 @@
  * the secret store does this. The decimal counter has no dot, so the AAD still splits
  * unambiguously on its last dot.
  */
-import type { Domain } from "@hades/schemas";
+import type { Domain } from "@nexus/schemas";
 import { assertIdentifier } from "./db";
 import { VaultError } from "./errors";
 import type { KeyRing } from "./keystore";

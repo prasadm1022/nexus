@@ -13,7 +13,7 @@ const walk = (dir: string): string[] =>
     e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".ts") ? [join(dir, e.name)] : [],
   );
 const sources = walk(SRC).map((file) => ({
-  file: relative(SRC, file),
+  file: relative(SRC, file).replaceAll("\\", "/"), // the same spelling on every OS
   text: readFileSync(file, "utf8"),
 }));
 /** The kit under `testing/` builds a tripwire, so it may name `node:net`; nothing else may. */
@@ -66,6 +66,6 @@ describe("the network boundary of the connectors package", () => {
     const pkg = JSON.parse(readFileSync(resolve(SRC, "../package.json"), "utf8")) as {
       dependencies: Record<string, string>;
     };
-    expect(Object.keys(pkg.dependencies).sort()).toEqual(["@hades/schemas", "zod"]);
+    expect(Object.keys(pkg.dependencies).sort()).toEqual(["@nexus/schemas", "zod"]);
   });
 });

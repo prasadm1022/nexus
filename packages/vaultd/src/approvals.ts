@@ -26,7 +26,7 @@ import {
   type IdPort,
   type Receipt,
   type ToolCall,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 import { renderFact, type ToolCatalog } from "./catalog";
 import { ApprovalError, StepUpError } from "./errors";

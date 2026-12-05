@@ -1,4 +1,4 @@
-# @hades/vaultd
+# @nexus/vaultd
 
 The trusted process of the trust kernel. `vaultd` holds every key and makes every decision that
 matters: it issues and checks capability tokens, classifies tool calls, mints and consumes
@@ -12,7 +12,7 @@ Status: first public release (v3.0.0), no external security review. Do not descr
 
 ```ts
 import {
-  // The assembled daemon (needs an unlocked @hades/vault `Vault`)
+  // The assembled daemon (needs an unlocked @nexus/vault `Vault`)
   startVaultd, // persistent store + vault audit/scrubber/secrets + sockets
   runVaultd, // the whole process start-up: unlock, listen, one ready line, wait, stop (main.ts and the CLI call it)
   // Clients, for the processes that talk to it
@@ -25,7 +25,7 @@ import {
   VaultdServer, // the HTTP server for those surfaces
   SqliteStore,
   MemoryStore, // the `Store` implementations
-} from "@hades/vaultd";
+} from "@nexus/vaultd";
 ```
 
 Services in the core: `TokenService` (ed25519 tokens, revocation, epochs), `narrow` and the grant
@@ -41,7 +41,7 @@ matching, consumed receipt.
 `main.ts` is only argv, stdin, signals and exit codes; the start-up sequence is `runVaultd` (it opens
 the vault, makes the `0700` socket directory, listens, hands the ready line to `onReady`, waits for an
 `AbortSignal`, then stops and closes). Failures are a `VaultdStartError` with fixed text and a
-`reason` of `unlock` or `start`. `hades vault serve` calls the same function.
+`reason` of `unlock` or `start`. `nexus vault serve` calls the same function.
 
 ```
 node --import tsx packages/vaultd/src/main.ts --dir <vault dir> [--run-dir <dir>] [--tcp] \
@@ -215,11 +215,11 @@ Windows has not been run: the loopback-TCP path is exercised on Linux only.
 ## Known gaps
 
 - `vaultd_kv` rows (card titles and facts, receipt ids and signatures, taint labels, counters) are
-  **plaintext in `vault.sqlite`**: `@hades/vault` does not expose a field cipher. They hold no
+  **plaintext in `vault.sqlite`**: `@nexus/vault` does not expose a field cipher. They hold no
   secret value, signing key or token. Wants a `vault.cipher(domain)` accessor.
 - The package index also exports the server and key-holding classes, so a runtime that imports
   `VaultClient` loads (but never runs) them. `test/isolation.test.ts` pins the client's own import
-  graph and that `@hades/vault` is only loaded lazily; a true client-only entry needs a package split.
+  graph and that `@nexus/vault` is only loaded lazily; a true client-only entry needs a package split.
 - Unix sockets are protected by directory permissions only (no peer-credential check). The `--tcp`
   secrets are printed to stdout for the parent. The daemon does not notice its parent dying.
 - No rate limit on `audit/append` or other runtime calls beyond connection, header and body limits;

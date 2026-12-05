@@ -1,4 +1,4 @@
-import type { Grant, SkillLevel, SkillManifest } from "@hades/schemas";
+import type { Grant, SkillLevel, SkillManifest } from "@nexus/schemas";
 import { SkillError } from "./errors";
 import { SIGNATURE_FILE, SKILL_FILE, type LoadedSkill } from "./files";
 import { levelRank, type SkillRegistry, type SkillSummary } from "./registry";

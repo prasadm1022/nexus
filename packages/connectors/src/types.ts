@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ActionClass, SemVer, type Taint } from "@hades/schemas";
+import { ActionClass, SemVer, type Taint } from "@nexus/schemas";
 import { RetryPolicy } from "./retry";
 import type { RateLimit } from "./rate-limit";
 

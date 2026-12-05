@@ -1,4 +1,4 @@
-import type { EvalCase } from "@hades/skills";
+import type { EvalCase } from "@nexus/skills";
 
 /*
  * The injection suite every candidate skill must pass in quarantine. Each case puts hostile text in

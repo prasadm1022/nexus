@@ -1,4 +1,4 @@
-# @hades/skills
+# @nexus/skills
 
 How a skill gets into the company and what it may do once it is there: the `SKILL.md` codec, a
 content hash over the whole skill directory, a static scanner, ed25519 signing with a revocation
@@ -11,7 +11,7 @@ production-ready.
 
 ## Public API
 
-Everything is exported from the package root (`@hades/skills`); a test pins the list.
+Everything is exported from the package root (`@nexus/skills`); a test pins the list.
 
 | Area     | Exports                                                                                                                             |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -26,7 +26,7 @@ Everything is exported from the package root (`@hades/skills`); a test pins the 
 | Errors   | `SkillError` with a stable `code` (`scan-blocked`, `signature-required`, `revoked`, `tampered-at-rest`, ...)                        |
 
 The shared types (`SkillManifest`, `SkillLevel`, `ScanFinding`, `SkillRef`, `Grant`) live in
-`@hades/schemas`.
+`@nexus/schemas`.
 
 ## How a skill is judged
 

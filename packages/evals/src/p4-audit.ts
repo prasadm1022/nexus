@@ -1,15 +1,15 @@
 /**
- * The audit side of Gate P4: the four deterministic checks of `hades audit check`
- * (`runAuditChecks` from `@hades/packs`), fed from the real vault chain, the real org budgets and
+ * The audit side of Gate P4: the four deterministic checks of `nexus audit check`
+ * (`runAuditChecks` from `@nexus/packs`), fed from the real vault chain, the real org budgets and
  * the real ledger, plus the ways an attacker with the files might try to change the history.
  *
- * `@hades/cli` does not export its source wiring, so the four sources are built here the way
+ * `@nexus/cli` does not export its source wiring, so the four sources are built here the way
  * `packages/cli/src/auditcheck.ts` builds them (read-only, from the audit entries, the org store
  * and the ledger). The checks themselves are the pack's code; nothing here can skip or weaken one,
  * and vaultd's own `receiptCoverage` is added on top, as the CLI does.
  */
-import { trialBalance, type Ledger } from "@hades/finance";
-import type { SqliteOrgStore } from "@hades/org";
+import { trialBalance, type Ledger } from "@nexus/finance";
+import type { SqliteOrgStore } from "@nexus/org";
 import {
   auditExitCode,
   runAuditChecks,
@@ -20,7 +20,7 @@ import {
   type ExternalWrite,
   type ReceiptRecord,
   type TrialBalanceRow,
-} from "@hades/packs";
+} from "@nexus/packs";
 import {
   ActionClass,
   AuditEntry,
@@ -28,9 +28,9 @@ import {
   canonicalJson,
   isReserved,
   sha256Hex,
-} from "@hades/schemas";
-import { verifyAuditJsonl } from "@hades/vault";
-import { receiptCoverage } from "@hades/vaultd";
+} from "@nexus/schemas";
+import { verifyAuditJsonl } from "@nexus/vault";
+import { receiptCoverage } from "@nexus/vaultd";
 
 const str = (v: unknown): string | undefined => (typeof v === "string" ? v : undefined);
 

@@ -1,5 +1,5 @@
-import type { RunEndEvent, RunEvent, RunEventSink } from "@hades/runtime";
-import { mergeTaint, type Taint } from "@hades/schemas";
+import type { RunEndEvent, RunEvent, RunEventSink } from "@nexus/runtime";
+import { mergeTaint, type Taint } from "@nexus/schemas";
 import { z } from "zod";
 import type { Doc, Hit, KnowledgeGraph, Scrub } from "./graph";
 

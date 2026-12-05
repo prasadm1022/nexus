@@ -1,8 +1,8 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import * as finance from "@hades/finance";
-import { AuditLog, Db, KeyRing, verifyAuditJsonl } from "@hades/vault";
+import * as finance from "@nexus/finance";
+import { AuditLog, Db, KeyRing, verifyAuditJsonl } from "@nexus/vault";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   AUDIT_CHECK_IDS,
@@ -15,10 +15,10 @@ import {
 } from "../src/index";
 
 /**
- * The deterministic audit checks, run against the real audit chain of `@hades/vault` and the real
- * ledger of `@hades/finance` instead of hand-built data. The receipts and budget sources are still
+ * The deterministic audit checks, run against the real audit chain of `@nexus/vault` and the real
+ * ledger of `@nexus/finance` instead of hand-built data. The receipts and budget sources are still
  * empty lists here: nothing in this package can reach the gateway's receipts or org's envelopes
- * without importing them, and `hades audit` (the CLI) is what wires all four.
+ * without importing them, and `nexus audit` (the CLI) is what wires all four.
  */
 let dir: string;
 let db: Db;

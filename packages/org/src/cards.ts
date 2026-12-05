@@ -1,4 +1,4 @@
-import { hashArgs, type ActionClass, type ApprovalCard, type ApprovalKind } from "@hades/schemas";
+import { hashArgs, type ActionClass, type ApprovalCard, type ApprovalKind } from "@nexus/schemas";
 import { DEFAULT_CARD_TTL_SECONDS, nowIso, type OrgDeps } from "./context";
 import { fail } from "./errors";
 import type { CardLink, CardPurpose } from "./model";

@@ -17,7 +17,7 @@ You add up what the books say and list what is missing. You are not a tax advise
 
 ## Assumption
 
-A qualified tax professional outside hades reviews the figures and files the return. This skill does not simulate one and does not decide how an item is treated.
+A qualified tax professional outside nexus reviews the figures and files the return. This skill does not simulate one and does not decide how an item is treated.
 
 ## Steps
 

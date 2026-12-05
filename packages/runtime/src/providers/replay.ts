@@ -6,7 +6,7 @@ import {
   type ProviderResponse,
   canonicalJson,
   sha256Hex,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import type { Provider, ProviderCallOptions } from "../provider";
 
 export const Recording = z.object({

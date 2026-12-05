@@ -1,4 +1,4 @@
-import { RESERVED_CLASSES, WorkTicket } from "@hades/schemas";
+import { RESERVED_CLASSES, WorkTicket } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import {
   BACKLOG_CLASSES,

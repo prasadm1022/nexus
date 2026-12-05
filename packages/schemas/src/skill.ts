@@ -18,7 +18,7 @@ export const SkillRequires = z.object({
 });
 export type SkillRequires = z.infer<typeof SkillRequires>;
 
-/** Front matter of a SKILL.md (Agent Skills format plus hades fields). */
+/** Front matter of a SKILL.md (Agent Skills format plus nexus fields). */
 export const SkillManifest = z.object({
   name: SkillName,
   description: z.string().min(1).max(1024),

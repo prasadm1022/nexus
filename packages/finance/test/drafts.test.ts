@@ -1,4 +1,4 @@
-import { canonicalJson, sha256Hex } from "@hades/schemas";
+import { canonicalJson, sha256Hex } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import * as finance from "../src/index";
 import {

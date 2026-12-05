@@ -10,8 +10,8 @@ import {
   SHADOW_RUNS,
   defaultTaskClasses,
   tierFor,
-} from "@hades/learning";
-import { DEPARTMENTS, HumanResources, MAX_FAILED_REVIEWS } from "@hades/org";
+} from "@nexus/learning";
+import { DEPARTMENTS, HumanResources, MAX_FAILED_REVIEWS } from "@nexus/org";
 import { beforeAll, describe, expect, it } from "vitest";
 import { grantViolation, loadAllPacks, type LoadedPack } from "../src/index";
 import { runPackSop } from "./sop-harness";

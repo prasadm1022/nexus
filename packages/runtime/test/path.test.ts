@@ -4,7 +4,7 @@
  * (file, directory, chain, loop, dangling), case tricks on other filesystems, special files and a
  * swap between check and open.
  */
-import { constants as C, mkdirSync, symlinkSync, writeFileSync, rmSync } from "node:fs";
+import { constants as C, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, sep } from "node:path";
 import fc from "fast-check";
@@ -18,6 +18,7 @@ import {
   type PathFs,
 } from "../src/index";
 import { useTempTree } from "./tool-helpers";
+import { symlinkOrSkip } from "./links";
 
 const tree = useTempTree();
 const denied = (p: Promise<unknown>, re?: RegExp) =>
@@ -60,7 +61,7 @@ describe("PathGuard: what is allowed", () => {
   it("works through a symlinked root, using the real path from then on", async () => {
     const { base, root } = tree({ "f.txt": "x" });
     const viaLink = join(base, "rootlink");
-    symlinkSync(root, viaLink);
+    symlinkOrSkip(root, viaLink);
     const g = await PathGuard.create([viaLink]);
     expect(g.roots).toEqual([root]);
     expect((await g.resolve(join(viaLink, "f.txt"))).real).toBe(join(root, "f.txt"));
@@ -261,28 +262,31 @@ describe("PathGuard: case and Unicode tricks depend on the filesystem", () => {
       },
     };
   }
-  const TREE = ["/", "/work", "/work/Proj", "/work/Proj/File.txt"];
+  // The guard uses this machine's path rules, so on Windows the same tree is spelled C:\work\...
+  const P = (posix: string): string =>
+    process.platform === "win32" ? `C:${posix.replaceAll("/", "\\")}` : posix;
+  const TREE = ["/", "/work", "/work/Proj", "/work/Proj/File.txt"].map(P);
 
   it("detects a case-insensitive filesystem by probing the same inode under a swapped name", async () => {
-    expect(await probeCaseInsensitive("/work/Proj", fakeFs(TREE, true))).toBe(true);
-    expect(await probeCaseInsensitive("/work/Proj", fakeFs(TREE, false))).toBe(false);
+    expect(await probeCaseInsensitive(P("/work/Proj"), fakeFs(TREE, true))).toBe(true);
+    expect(await probeCaseInsensitive(P("/work/Proj"), fakeFs(TREE, false))).toBe(false);
   });
 
   it("on a case-insensitive filesystem, a differently cased spelling of the same place is inside", async () => {
-    const g = await PathGuard.create(["/work/Proj"], fakeFs(TREE, true));
-    expect((await g.resolve("/WORK/proj/FILE.TXT")).rel).toBe("File.txt");
-    expect((await g.resolve("/work/PROJ/new.txt")).exists).toBe(false);
-    await denied(g.resolve("/work/ProjX/File.txt"));
-    await denied(g.resolve("/WORK/other"));
+    const g = await PathGuard.create([P("/work/Proj")], fakeFs(TREE, true));
+    expect((await g.resolve(P("/WORK/proj/FILE.TXT"))).rel).toBe("File.txt");
+    expect((await g.resolve(P("/work/PROJ/new.txt"))).exists).toBe(false);
+    await denied(g.resolve(P("/work/ProjX/File.txt")));
+    await denied(g.resolve(P("/WORK/other")));
   });
 
   it("on a case-sensitive filesystem, a differently cased path is a different place and is refused", async () => {
     // /WORK/PROJ is a real, attacker-owned directory that is not the granted root.
-    const fs = fakeFs([...TREE, "/WORK", "/WORK/PROJ", "/WORK/PROJ/File.txt"], false);
-    const g = await PathGuard.create(["/work/Proj"], fs);
-    await denied(g.resolve("/WORK/PROJ/File.txt"), /outside the allowed roots/);
-    await denied(g.resolve("/work/proj/File.txt"), /outside the allowed roots/);
-    expect((await g.resolve("/work/Proj/File.txt")).exists).toBe(true);
+    const fs = fakeFs([...TREE, ...["/WORK", "/WORK/PROJ", "/WORK/PROJ/File.txt"].map(P)], false);
+    const g = await PathGuard.create([P("/work/Proj")], fs);
+    await denied(g.resolve(P("/WORK/PROJ/File.txt")), /outside the allowed roots/);
+    await denied(g.resolve(P("/work/proj/File.txt")), /outside the allowed roots/);
+    expect((await g.resolve(P("/work/Proj/File.txt"))).exists).toBe(true);
   });
 
   it("probes with real stat on this machine without throwing, whatever it answers", async () => {
@@ -306,7 +310,8 @@ describe("openChecked: files only, and no following a swapped link", () => {
     await denied(openChecked(g, join(root, "d"), C.O_RDONLY), /not a regular file/);
   });
 
-  it("refuses a named pipe without hanging", async () => {
+  // Windows has no mkfifo; its named pipes live in their own namespace, not in a folder.
+  it.skipIf(process.platform === "win32")("refuses a named pipe without hanging", async () => {
     const { root } = tree();
     const fifo = join(root, "pipe");
     execFileSync("mkfifo", [fifo]);
@@ -327,8 +332,15 @@ describe("openChecked: files only, and no following a swapped link", () => {
     const g = await PathGuard.create([root]);
     const checked = (await g.resolve("f.txt")).real; // the check passes...
     rmSync(checked);
-    symlinkSync(join(outside, "secret.txt"), checked); // ...then the attacker swaps in a link
-    await expect(openChecked(g, checked, C.O_RDONLY)).rejects.toMatchObject({ code: "ELOOP" });
+    symlinkOrSkip(join(outside, "secret.txt"), checked); // ...then the attacker swaps in a link
+    // POSIX refuses the link at the open (O_NOFOLLOW). Windows has no such flag, so the check after
+    // the open finds the file outside the roots and refuses it there.
+    const err = await openChecked(g, checked, C.O_RDONLY).then(
+      () => undefined,
+      (e: unknown) => e,
+    );
+    if (process.platform === "win32") expect(err).toBeInstanceOf(PathDeniedError);
+    else expect(err).toMatchObject({ code: "ELOOP" });
   });
 
   it("refuses to open a real path that is outside the roots even if the caller skipped resolve", async () => {

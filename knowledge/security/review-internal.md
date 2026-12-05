@@ -138,14 +138,14 @@ regression tests; F19 is accepted residual risk and documented.
 | F16 | high, reproduced   | Inv 3, Inv 4, T-exec    | `runtime/src/tools/git.ts` (denylist, local target)   | For a push to a local path, git starts `receive-pack` inside the target and drops the `-c` overrides on the way, so the target's own config applies there. A text-only bare repository inside the roots with `core.alternateRefsCommand` ran a shell command as the user on a push that needed only the automatic policy receipt (no card).                                                                                             | fixed (`e693b5b`)            |
 | F17 | medium, reproduced | Inv 8 / secrets at rest | `vault/src/secrets.ts`                                | With write access to the file only (no key), copying an older sealed `payload` over the row restored a host binding that `setHosts` had narrowed. `setHosts` did not bump `version` and the AAD held the row id only, so the old payload still authenticated and its sealed version still matched the plaintext column. The header comment claimed the opposite.                                                                        | fixed (`0e78261`, `f041acc`) |
 | F18 | low, reproduced    | Inv 7                   | `skills/src/registry.ts`                              | The downgrade floor lived only in the per-level `state.json` and vanished when versions were removed. With signed v1 and v2 installed at team level, `demote(v2 -> quarantine)` left the level with no record, and the old signed v1 installed and became active.                                                                                                                                                                       | fixed (`0e78261`, `3254520`) |
-| F19 | medium, lead       | Inv 3, Inv 5 (identity) | `adapters/src/teacher/runner.ts`, `cli/src/state.ts`  | The teacher child gets the real `HOME` and `XDG_*` (its own login needs them). A teacher CLI with read tools, or Codex with `--sandbox read-only`, can read `$HADES_HOME/vault-state.json`, which holds the issuer secret (and the console bearer in TCP mode). This is the F9 class, applied to a third-party agent. Not run as a script; read from the code.                                                                          | **accepted residual risk**   |
+| F19 | medium, lead       | Inv 3, Inv 5 (identity) | `adapters/src/teacher/runner.ts`, `cli/src/state.ts`  | The teacher child gets the real `HOME` and `XDG_*` (its own login needs them). A teacher CLI with read tools, or Codex with `--sandbox read-only`, can read `$NEXUS_HOME/vault-state.json`, which holds the issuer secret (and the console bearer in TCP mode). This is the F9 class, applied to a third-party agent. Not run as a script; read from the code.                                                                          | **accepted residual risk**   |
 
 ### Third-pass notes
 
 - **F15** (`e693b5b`, `bc25f9c`). Every git call, including the push URL lookup and the config scan,
   runs with `safe.bareRepository=explicit`, set through `GIT_CONFIG_COUNT` in the environment so the
   model cannot change it. The tool refuses to run on a git older than 2.38, which would ignore the key,
-  and `hades doctor` warns about it. The push URL is read with `--all` and a remote with more than one
+  and `nexus doctor` warns about it. The push URL is read with `--all` and a remote with more than one
   push URL (or more than one `url` and no `pushurl`) is not bound or pushed to. A config scan that
   fails is now a refusal; it used to read as "nothing dangerous". `gh` runs git in the same directory
   and gets the same guard. Regression tests: `packages/runtime/test/git-bare-repo.test.ts` (the attack
@@ -184,7 +184,7 @@ regression tests; F19 is accepted residual risk and documented.
   (verified), but the child runs as the same OS user with the real `HOME`, so it can read what that
   user can read. The Claude profile has no built-in tools by default, so it cannot; Codex runs with
   `--sandbox read-only`, which restricts writes and not reads. Controls: run teachers in a container
-  or as a separate OS user, and keep `$HADES_HOME` unreadable to that user. Nothing in this repository
+  or as a separate OS user, and keep `$NEXUS_HOME` unreadable to that user. Nothing in this repository
   does that for you. The CLI wiring of teacher agents is partial (HV-059), so this is a note for
   operators now and a hard requirement before a teacher runs on real work.
 

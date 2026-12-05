@@ -4,10 +4,10 @@
  * What it promises:
  * - The CLI is a pure brain by default. It is started with its own tools switched off where the CLI
  *   allows it, in an empty private directory, with a minimal environment that names nothing else.
- *   Hades's tools are not offered to it; its answer is text that the org applies through the
+ *   Nexus's tools are not offered to it; its answer is text that the org applies through the
  *   gateway. A run that lets the CLI use tools of its own (`cliTools`) is tainted.
  * - The run's capability token is never sent to the CLI: not in argv, not in the environment, not
- *   in the prompt. Neither is any Hades secret; the CLI authenticates itself.
+ *   in the prompt. Neither is any Nexus secret; the CLI authenticates itself.
  * - No shell, an argument array, a timeout, capped output, and the whole process group is killed on
  *   timeout and on abort.
  * - A run is handed to the learning recorder only when the injected terms gate allows exactly this
@@ -30,7 +30,7 @@ import {
   type RunResult,
   type Taint,
   type Usage,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { locateCli } from "./locate";
 import { runProcess, type ProcessOptions, type ProcessResult } from "./process";
 import {
@@ -41,7 +41,7 @@ import {
   type TeacherProvider,
 } from "./profiles";
 
-/** The shape of `@hades/learning`'s `RecordingDecision`, without importing it. Only `allowed: true` records. */
+/** The shape of `@nexus/learning`'s `RecordingDecision`, without importing it. Only `allowed: true` records. */
 export type RecordingDecisionLike =
   | { allowed: true; [k: string]: unknown }
   | { allowed: false; reason?: string; [k: string]: unknown };
@@ -90,7 +90,7 @@ export interface TeacherRunnerOptions {
   scrub?: (text: string) => string;
   /** Dollars for a CLI that does not report them (Codex, Qoder). Default: unknown, reported as 0. */
   estimateCostUsdMicros?: (e: { provider: string; model: string; usage: Usage }) => number;
-  /** The terms gate (`@hades/learning`'s `TermsTable.canRecord`, wired by the CLI). */
+  /** The terms gate (`@nexus/learning`'s `TermsTable.canRecord`, wired by the CLI). */
   canRecordForLearning?: (
     executor: Executor,
   ) => RecordingDecisionLike | Promise<RecordingDecisionLike>;

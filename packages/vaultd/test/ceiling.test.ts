@@ -7,7 +7,7 @@ import {
   isReserved,
   type Grant,
   type TokenRequest,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   ApiError,
@@ -25,6 +25,7 @@ import {
   type Endpoint,
 } from "../src/index";
 import { grant, makeEnv, OPEN_CEILING } from "./helpers";
+import { SOCKET_KINDS } from "./harness";
 
 /**
  * F1 (internal review): whoever reached the runtime listener chose its own layers, so one
@@ -128,7 +129,7 @@ describe("token ceiling", () => {
   });
 });
 
-describe.each(["unix", "tcp"] as const)("issuer credential over %s", (kind) => {
+describe.each(SOCKET_KINDS)("issuer credential over %s", (kind) => {
   let dir: string | undefined;
   let server: VaultdServer | undefined;
   afterEach(async () => {

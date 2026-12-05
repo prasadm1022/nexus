@@ -1,5 +1,5 @@
 /**
- * @hades/connectors: the connector SDK and its conformance kit.
+ * @nexus/connectors: the connector SDK and its conformance kit.
  *
  * A connector is a set of declared operations (reads and writes) over some backend. The SDK gives
  * every connector the same behaviour: input and output validated by zod, an idempotency key

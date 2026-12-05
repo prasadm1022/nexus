@@ -5,12 +5,12 @@
  */
 import { cpSync } from "node:fs";
 import { join } from "node:path";
-import { PACKS_ROOT } from "@hades/packs";
-import { SOP_STAGES, SqliteOrgStore, stageGates } from "@hades/org";
-import { ScriptedProvider, type ScriptTurn } from "@hades/runtime";
-import type { ProviderRequest } from "@hades/schemas";
+import { PACKS_ROOT } from "@nexus/packs";
+import { SOP_STAGES, SqliteOrgStore, stageGates } from "@nexus/org";
+import { ScriptedProvider, type ScriptTurn } from "@nexus/runtime";
+import type { ProviderRequest } from "@nexus/schemas";
 import { demoPricing, type CliContext, type ProviderChoice } from "../src";
-import { hades, type Home } from "./helpers";
+import { nexus, type Home } from "./helpers";
 
 export const SOP = "social-listening-digest";
 export const CHARTER = "ch_marketing";
@@ -109,7 +109,7 @@ export async function prepareMarketing(h: Home, ctx: Partial<CliContext>): Promi
     [["schedule", "enable", SOP, "--charter", CHARTER], person],
   ];
   for (const [argv, io] of steps) {
-    const r = await hades(h.home, [...argv, "--json"], { ctx, io });
+    const r = await nexus(h.home, [...argv, "--json"], { ctx, io });
     if (r.code !== 0) throw new Error(`${argv.join(" ")} failed: ${r.out} ${r.err}`);
   }
 }
@@ -117,7 +117,7 @@ export async function prepareMarketing(h: Home, ctx: Partial<CliContext>): Promi
 /** `prepareMarketing`, then one `run-due`. Returns the ticket that slot opened. */
 export async function openMarketingTicket(h: Home, ctx: Partial<CliContext>): Promise<string> {
   await prepareMarketing(h, ctx);
-  const due = await hades(h.home, ["schedule", "run-due", "--json"], { ctx });
+  const due = await nexus(h.home, ["schedule", "run-due", "--json"], { ctx });
   const opened = (due.json().result as { opened?: { ticketId: string }[] } | undefined)?.opened;
   if (due.code !== 0 || !opened?.[0])
     throw new Error(`run-due opened nothing: ${due.out} ${due.err}`);

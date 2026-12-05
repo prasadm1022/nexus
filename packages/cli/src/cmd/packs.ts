@@ -1,5 +1,5 @@
-/** `hades packs list`: the department packs the loader accepts, and what each adds to the company. */
-import { Keyring, SkillRegistry } from "@hades/skills";
+/** `nexus packs list`: the department packs the loader accepts, and what each adds to the company. */
+import { Keyring, SkillRegistry } from "@nexus/skills";
 import { argc, type CommandSpec, type Outcome } from "../command";
 import { CliError, ExitCode } from "../exit";
 import { table } from "../render";

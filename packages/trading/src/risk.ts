@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
 import { z } from "zod";
-import { canonicalJson, sha256Hex } from "@hades/schemas";
+import { canonicalJson, sha256Hex } from "@nexus/schemas";
 import {
   BPS_DENOM,
   DecimalError,
@@ -23,7 +23,7 @@ import {
 /**
  * Hard limits for the paper desk. There are no defaults: every limit must be stated, so a missing
  * field is a startup error rather than an unlimited desk. Money limits are decimal strings of
- * integer minor units, like Money.amountMinor in @hades/schemas.
+ * integer minor units, like Money.amountMinor in @nexus/schemas.
  */
 export const RiskLimitsInput = z.strictObject({
   /** Largest absolute position in one symbol, as notional. */

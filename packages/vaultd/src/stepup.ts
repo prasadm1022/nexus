@@ -9,7 +9,7 @@
  * which of its sessions a proof came from, a limit of that session's own first (F11).
  */
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import type { ClockPort } from "@hades/schemas";
+import type { ClockPort } from "@nexus/schemas";
 import { z } from "zod";
 import { Mutex, type Store } from "./store";
 

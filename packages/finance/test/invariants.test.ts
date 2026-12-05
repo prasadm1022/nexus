@@ -27,13 +27,13 @@ describe("finance source stays pure", () => {
     expect(files).toContain("drafts.ts");
   });
 
-  it("imports only zod, @hades/schemas and its own modules", () => {
+  it("imports only zod, @nexus/schemas and its own modules", () => {
     for (const f of files) {
       const specs = [...code(f).matchAll(/(?:from|import)\s+["']([^"']+)["']/g)].map((m) => m[1]);
       for (const spec of specs) {
         expect(
           spec !== undefined &&
-            (spec.startsWith("./") || spec === "zod" || spec === "@hades/schemas"),
+            (spec.startsWith("./") || spec === "zod" || spec === "@nexus/schemas"),
           `${f} imports ${spec}`,
         ).toBe(true);
       }

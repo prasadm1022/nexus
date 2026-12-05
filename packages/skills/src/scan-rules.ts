@@ -1,4 +1,4 @@
-import type { ActionClass, ScanFinding } from "@hades/schemas";
+import type { ActionClass, ScanFinding } from "@nexus/schemas";
 
 /*
  * Rule data for the skill scanner. Kept apart from the engine so the rules can be read and

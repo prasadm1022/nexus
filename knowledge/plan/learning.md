@@ -1,6 +1,6 @@
 # Learning
 
-Employees are meant to get better at narrow, repeated work and, for that work, to stop needing an external teacher. This page says how the learning plane is designed to do that, the exact thresholds the code uses, and what has and has not been shown. The code is `@hades/learning` (traces, lessons, skills, graduation) and `@hades/memory`; its [README](../../packages/learning/README.md) is the source for every number below.
+Employees are meant to get better at narrow, repeated work and, for that work, to stop needing an external teacher. This page says how the learning plane is designed to do that, the exact thresholds the code uses, and what has and has not been shown. The code is `@nexus/learning` (traces, lessons, skills, graduation) and `@nexus/memory`; its [README](../../packages/learning/README.md) is the source for every number below.
 
 **Read this first.** The gate suites and every test run on scripted models. They show that the machinery works: a run is recorded, a lesson is held when it should be, a candidate is quarantined, a level changes only when the thresholds say so. They do not show that any real model learns anything, and nothing here has run against a real model. Narrow, repeated work (lint fixes, tests, dependency bumps, reports) is the realistic target. Novel and complex work is expected to keep needing the teacher, and the plan measures that dependence per task type.
 
@@ -66,6 +66,6 @@ Status as of 2026-12-01, from the tickets. **implemented** means every ticket is
 - Plan agreement and pass or fail per run are supplied by the caller. Nothing computes them from a trace.
 - Distilled skills request no tools, and their bodies come from a template, not a model. A human authors `requires` in a new version if the routine needs tools.
 - The injection suite is eight hand-written cases. Passing it does not show a skill resists unknown attacks, and judges can be fooled.
-- Nothing yet wires the learning plane into the `hades` command, and the console cannot yet decide spot checks or clear held lessons.
+- Nothing yet wires the learning plane into the `nexus` command, and the console cannot yet decide spot checks or clear held lessons.
 - Learning needs volume: a task type needs about 50 recorded runs before graduation means much. The survey's answer is a backlog of low-risk tickets on your own repositories (`BacklogGenerator`, read and draft-PR classes only, weekly cap), which exists but has no real repository scanner behind it.
 - Reviewing the student's work at G1 can cost as much as it saves, so review spend is metered separately in the dependence report.

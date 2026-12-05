@@ -1,5 +1,5 @@
 /**
- * The learning step of `hades demo`, run after sign-off with the live world: what the company's runs
+ * The learning step of `nexus demo`, run after sign-off with the live world: what the company's runs
  * left behind and what the learning plane makes of them. It shows
  *
  *   a trace         the demo's own runs, replayed into the recorder: scrubbed, sealed at rest
@@ -25,10 +25,10 @@ import {
   TraceRecorder,
   candidateFiles,
   createMemoryStore,
-} from "@hades/learning";
-import { PricingTable, ScriptedProvider, type LocalTool, type ScriptStep } from "@hades/runtime";
-import { newId, type ProviderRequest, type ProviderResponse } from "@hades/schemas";
-import { loadSkillFromFiles, type CompleteFn } from "@hades/skills";
+} from "@nexus/learning";
+import { PricingTable, ScriptedProvider, type LocalTool, type ScriptStep } from "@nexus/runtime";
+import { newId, type ProviderRequest, type ProviderResponse } from "@nexus/schemas";
+import { loadSkillFromFiles, type CompleteFn } from "@nexus/skills";
 import { DEMO_WORKSPACE } from "./ceiling";
 import type { DemoWorld } from "./demo";
 import { clean } from "./io";

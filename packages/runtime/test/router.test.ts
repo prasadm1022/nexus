@@ -1,7 +1,7 @@
 /** HV-034: the model router. Selection is a pure, table-tested function; the router adds health. */
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import type { ModelTier, ProviderRequest } from "@hades/schemas";
+import type { ModelTier, ProviderRequest } from "@nexus/schemas";
 import {
   AllRoutesFailedError,
   ModelRouter,

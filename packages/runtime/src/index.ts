@@ -1,5 +1,5 @@
 /**
- * @hades/runtime public API. Other packages import only from here (`@hades/runtime`).
+ * @nexus/runtime public API. Other packages import only from here (`@nexus/runtime`).
  *
  * - Providers: `AnthropicProvider`, `OpenAICompatibleProvider`, `ScriptedProvider`,
  *   `ReplayProvider`, `RecordingProvider`, and the `Provider` interface they implement.

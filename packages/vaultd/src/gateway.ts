@@ -28,7 +28,7 @@ import {
   type Grant,
   type Taint,
   type ToolOutcome,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 import type { ApprovalService } from "./approvals";
 import type { ToolCatalog } from "./catalog";

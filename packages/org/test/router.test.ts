@@ -1,4 +1,4 @@
-import type { ModelPort } from "@hades/schemas";
+import type { ModelPort } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { DEPARTMENT_IDS, departmentsByWeek } from "../src/departments";
 import { ROUTING_RULES, routeGoal, scoreDepartments } from "../src/router";

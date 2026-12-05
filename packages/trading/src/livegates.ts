@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
-import { IsoTimestamp, SecretHandle } from "@hades/schemas";
+import { IsoTimestamp, SecretHandle } from "@nexus/schemas";
 import { z } from "zod";
 import { stableJson } from "./format";
 import {

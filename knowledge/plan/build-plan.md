@@ -10,7 +10,7 @@ The survey's plan assumed about five to six engineers for roughly 46 weeks (abou
 - The week numbers survive because the code refers to them: a department's `arrivesWeek` and the trading paper clock's 30 days are in the data ([departments](departments.md)).
 - **The gates run on scripted providers.** A gate suite uses scripted models, fake clocks and fake ports. It shows that the machinery does what it is meant to: a secret never reaches a log, an external write carries a receipt, a tainted run loses a reserved class, a skill moves up the ladder only when the thresholds say so. It does not show that any model does the work well, and nothing here has run against a real model.
 - Things that need people outside this repository are `blocked-external`: counsel's review of provider terms, an external security review, real sandbox accounts for connectors, a licensed market-data feed, hardware keys and a named second approver. They are not scheduled, because nobody here can schedule them.
-- The security lead's role (holding the signing key that promotes skills) is a role in the design. In this build no agent holds a signing key, and pack skills ship unsigned (`@hades/packs` README).
+- The security lead's role (holding the signing key that promotes skills) is a role in the design. In this build no agent holds a signing key, and pack skills ship unsigned (`@nexus/packs` README).
 
 ## Phases, gates and where they stand
 

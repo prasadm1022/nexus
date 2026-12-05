@@ -14,7 +14,7 @@
  *
  * The engine never moves money. It only records what happened.
  */
-import { canonicalJson, type ClockPort, IsoTimestamp } from "@hades/schemas";
+import { canonicalJson, type ClockPort, IsoTimestamp } from "@nexus/schemas";
 import { netByAccount, oppositeSide, unbalancedEntries } from "./aggregate";
 import { compareAccounts } from "./chart";
 import { isValidDate, isValidPeriod, periodOf } from "./dates";

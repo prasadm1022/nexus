@@ -4,7 +4,7 @@
  * The offline demo and the tests build the same books from here; the tests check the numbers
  * against figures worked out by hand, not against the engine's own output.
  */
-import type { ClockPort } from "@hades/schemas";
+import type { ClockPort } from "@nexus/schemas";
 import { Ledger } from "./ledger";
 import type { AccountInput } from "./types";
 

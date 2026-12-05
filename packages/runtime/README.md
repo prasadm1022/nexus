@@ -1,15 +1,15 @@
-# @hades/runtime
+# @nexus/runtime
 
 The agent runtime: provider adapters, the tool loop, the model router, MCP client pool, built-in
 tools, context compaction, cost accounting and the run event stream. It implements
-`AgentRunnerPort` and `ModelPort` from `@hades/schemas`. It never holds a secret: it holds
+`AgentRunnerPort` and `ModelPort` from `@nexus/schemas`. It never holds a secret: it holds
 handles and a capability token, and every side effect goes through the gateway port.
 
 Status: first public release (v3.0.0), no external security review. Do not describe it as production-ready.
 
 ## Public API
 
-Import only from `@hades/runtime`.
+Import only from `@nexus/runtime`.
 
 ```ts
 import {
@@ -18,7 +18,7 @@ import {
   ToolRegistry,
   createBuiltinTools,
   AnthropicProvider,
-} from "@hades/runtime";
+} from "@nexus/runtime";
 
 const router = new ModelRouter({ routes, policy: { defaultTier: "teacher" }, clock, pricing });
 const runner = new AgentRunner({ models: router, tools: new ToolRegistry(tools), gateway, sink });

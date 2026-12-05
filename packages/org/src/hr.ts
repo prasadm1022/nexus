@@ -7,7 +7,7 @@ import {
   type Id,
   type RoleTemplate,
   type Team,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { audit, logDecision, nowIso, type OrgDeps } from "./context";
 import { DEPARTMENTS } from "./departments";
 import { fail } from "./errors";

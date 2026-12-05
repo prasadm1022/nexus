@@ -1,12 +1,20 @@
-/** `hades vault start|stop|status|serve` and `hades console`. */
+/** `nexus vault start|stop|status|serve` and `nexus console`. */
 import { resolve } from "node:path";
-import { listenConsole } from "@hades/console";
-import { scrub } from "@hades/vault";
+import { listenConsole, type ListeningConsole } from "@nexus/console";
+import { scrub } from "@nexus/vault";
 import { argc, flag, str, type CommandSpec, type Outcome } from "../command";
-import { budgetView, openCompany, reconcile, describeApplied } from "../company";
+import { budgetView, openCompany, reconcile, describeApplied, type Company } from "../company";
 import { readConfig } from "../config";
 import { CliError, ExitCode } from "../exit";
-import { connect, daemonStatus, serveDaemon, startDaemon, stopDaemon } from "../vaultctl";
+import {
+  connect,
+  daemonStatus,
+  serveDaemon,
+  startDaemon,
+  stopDaemon,
+  type Connected,
+} from "../vaultctl";
+import type { CliContext } from "../context";
 import { describeEndpoint } from "../state";
 import { passphraseFor } from "./init";
 
@@ -62,7 +70,7 @@ export const vaultCommand: CommandSpec = {
             `  runtime endpoint ${describeEndpoint(state.runtime)} (for agents)`,
             `  console endpoint ${describeEndpoint(state.console)} (for you)`,
             `  file tools may touch: ${workspace ?? "nothing (no workspace set)"}`,
-            'Next: hades demo, or hades goal "..."',
+            'Next: nexus demo, or nexus goal "..."',
           ].join("\n"),
         };
       }
@@ -89,7 +97,7 @@ export const vaultCommand: CommandSpec = {
         const text = st.running
           ? `vaultd is running (pid ${data.pid}, since ${data.startedAt})\n  runtime ${data.runtime}\n  console ${data.console}`
           : st.stale
-            ? "vaultd is not running (a stale state file was found; `hades vault start` replaces it)"
+            ? "vaultd is not running (a stale state file was found; `nexus vault start` replaces it)"
             : "vaultd is not running";
         return { data, text, exit: st.running ? ExitCode.ok : ExitCode.unavailable };
       }
@@ -133,25 +141,7 @@ export const consoleCommand: CommandSpec = {
       approvals: c.runtime.ports.approvals,
       audit: c.runtime.ports.audit,
     });
-    const listening = await listenConsole(
-      {
-        backend,
-        approvers: [cfg.approver],
-        clock: { now: ctx.now },
-        redact: scrub,
-        // Whoever decides a card here, the company hears about it at once.
-        afterDecision: async (card) => {
-          const applied = await reconcile(company, backend, ctx.now());
-          const mine = applied.find((a) => a.cardId === card.id);
-          if (mine) return describeApplied(mine);
-          return card.kind === "reserved-action"
-            ? "The run waiting on this card continues on its own."
-            : undefined;
-        },
-        budgets: async () => budgetView(company.store, ctx.now()),
-      },
-      { port },
-    );
+    const listening = await serveConsole(ctx, cfg.approver, backend, company, port);
     const url = listening.launchUrl();
     ctx.io.out(
       inv.json
@@ -165,3 +155,35 @@ export const consoleCommand: CommandSpec = {
     return { data: { stopped: true }, text: "console stopped" };
   },
 };
+
+/**
+ * The approval console on loopback, for `nexus console` and for the dashboard's "open the approval
+ * console" button. Approving stays here, behind the vault's own presence check (invariant 6).
+ */
+export function serveConsole(
+  ctx: CliContext,
+  approver: string,
+  backend: NonNullable<Connected["console"]>,
+  company: Company,
+  port = 0,
+): Promise<ListeningConsole> {
+  return listenConsole(
+    {
+      backend,
+      approvers: [approver],
+      clock: { now: ctx.now },
+      redact: scrub,
+      // Whoever decides a card here, the company hears about it at once.
+      afterDecision: async (card) => {
+        const applied = await reconcile(company, backend, ctx.now());
+        const mine = applied.find((a) => a.cardId === card.id);
+        if (mine) return describeApplied(mine);
+        return card.kind === "reserved-action"
+          ? "The run waiting on this card continues on its own."
+          : undefined;
+      },
+      budgets: async () => budgetView(company.store, ctx.now()),
+    },
+    { port },
+  );
+}

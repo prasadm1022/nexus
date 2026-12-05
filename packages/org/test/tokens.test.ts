@@ -9,7 +9,7 @@ import {
   type Employee,
   type Grant,
   type Team,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { DEPARTMENTS } from "../src/departments";
 import { OrgError } from "../src/errors";

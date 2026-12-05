@@ -1,4 +1,4 @@
-import { isReserved } from "@hades/schemas";
+import { isReserved } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { defaultCatalog } from "../src/index";
 
@@ -100,7 +100,7 @@ describe("the connectors that ship with the repository", () => {
 
   it("wiring registers the rest with the class the connector declares, and cannot redefine a shipped tool", () => {
     const mine = defaultCatalog();
-    // The shape @hades/connectors' `connectorCatalogEntries` returns.
+    // The shape @nexus/connectors' `connectorCatalogEntries` returns.
     mine.register({ name: "acme-crm.contacts.list", actionClass: "read", untrustedOutput: true });
     expect(mine.classify({ tool: "acme-crm.contacts.list", args: {} })).toBe("read");
     expect(() => mine.register({ name: "acme-crm.contacts.list", actionClass: "read" })).toThrow(

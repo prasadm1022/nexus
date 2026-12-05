@@ -2,19 +2,22 @@
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { unsafeTestKdfParams, Vault } from "@hades/vault";
+import { unsafeTestKdfParams, Vault } from "@nexus/vault";
 import {
   ConsoleClient,
   VaultClient,
   startVaultd,
   type Endpoint,
   type RunningVaultd,
-} from "@hades/vaultd";
+} from "@nexus/vaultd";
 import { runCli, type CliContext, type CliIo } from "../src";
 import { pathsFor, type Paths } from "../src/config";
 import { operatorCeiling } from "../src/ceiling";
 import { demoCatalog } from "../src/demo";
 import { writeDaemonState } from "../src/state";
+
+/** Unix domain sockets exist everywhere but Windows. */
+export const UNIX = process.platform !== "win32";
 
 export const PASS = "correct horse battery staple";
 export const FIXED_NOW = new Date("2026-11-30T12:00:00.000Z");
@@ -63,7 +66,7 @@ export interface Home {
 }
 
 export function makeHome(): Home {
-  const home = mkdtempSync(join(tmpdir(), "hades-cli-test-"));
+  const home = mkdtempSync(join(tmpdir(), "nexus-cli-test-"));
   return {
     home,
     paths: pathsFor(home),
@@ -74,7 +77,7 @@ export function makeHome(): Home {
 export function ctxFor(home: string, io: CliIo, extra: Partial<CliContext> = {}): CliContext {
   return {
     io,
-    env: { HADES_HOME: home, PATH: process.env.PATH },
+    env: { NEXUS_HOME: home, PATH: process.env.PATH },
     cwd: process.cwd(),
     now: () => FIXED_NOW,
     testKdf: unsafeTestKdfParams,
@@ -97,7 +100,7 @@ export interface Ran {
 }
 
 /** Runs one command in process with a fresh fake terminal. */
-export async function hades(
+export async function nexus(
   home: string,
   argv: string[],
   o: { io?: Partial<Parameters<typeof fakeIo>[0]>; ctx?: Partial<CliContext> } = {},
@@ -114,9 +117,9 @@ export async function hades(
   };
 }
 
-/** `hades init` with the test KDF, passphrase from stdin. Returns the recovery key. */
+/** `nexus init` with the test KDF, passphrase from stdin. Returns the recovery key. */
 export async function initHome(h: Home, extra: string[] = []): Promise<string> {
-  const r = await hades(h.home, ["init", "--passphrase-stdin", "--json", ...extra], {
+  const r = await nexus(h.home, ["init", "--passphrase-stdin", "--json", ...extra], {
     io: { stdin: [PASS] },
   });
   if (r.code !== 0) throw new Error(`init failed: ${r.out} ${r.err}`);
@@ -132,7 +135,7 @@ export interface Daemon {
 }
 
 /**
- * vaultd in this process on the home's vault, with the state file `hades vault start` would have
+ * vaultd in this process on the home's vault, with the state file `nexus vault start` would have
  * written, so every command finds it the normal way. The demo's catalog knows `deploy.staging`.
  */
 export async function startInProcessDaemon(h: Home, vaultDir: string): Promise<Daemon> {
@@ -149,8 +152,9 @@ export async function startInProcessDaemon(h: Home, vaultDir: string): Promise<D
     // "already expired" once the real date passed that moment: 25 tests failed at 12:00 UTC on
     // 2026-12-03 with no code change.
     clock: { now: () => FIXED_NOW },
-    runtime: { kind: "unix", path: join(h.paths.runDir, "runtime.sock") },
-    console: { kind: "unix", path: join(h.paths.runDir, "console.sock") },
+    // Windows has no Unix sockets: vaultd listens on loopback TCP there, as `nexus vault start` does.
+    runtime: UNIX ? { kind: "unix", path: join(h.paths.runDir, "runtime.sock") } : { kind: "tcp" },
+    console: UNIX ? { kind: "unix", path: join(h.paths.runDir, "console.sock") } : { kind: "tcp" },
     core: { catalog: demoCatalog() },
     // The user's own grant, rooted as vaultd requires (F12): the file tools get this home and no more.
     // It allows the one reserved class below too: the two layers intersect.

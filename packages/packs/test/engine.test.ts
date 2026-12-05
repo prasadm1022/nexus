@@ -4,7 +4,7 @@ import {
   type ApprovalPort,
   type AuditPort,
   type NewApprovalCard,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import {
   DEPARTMENTS,
   DEPARTMENT_IDS,
@@ -23,7 +23,7 @@ import {
   type StageExecution,
   type StageExecutor,
   type StageRequest,
-} from "@hades/org";
+} from "@nexus/org";
 import { beforeAll, describe, expect, it } from "vitest";
 import { installPacks, loadAllPacks, type LoadedPack } from "../src/index";
 

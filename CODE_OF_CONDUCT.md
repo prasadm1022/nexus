@@ -1,6 +1,6 @@
 # Code of conduct
 
-hades-vault is built by a few people and some AI agents, and read by people who may be trying to break it. We want it to be a place where careful work gets done without anyone being made to feel small. This page says what we expect and what happens when it goes wrong.
+nexus is built by a few people and some AI agents, and read by people who may be trying to break it. We want it to be a place where careful work gets done without anyone being made to feel small. This page says what we expect and what happens when it goes wrong.
 
 ## What we expect
 

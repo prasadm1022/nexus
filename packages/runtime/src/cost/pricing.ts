@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Usage } from "@hades/schemas";
+import type { Usage } from "@nexus/schemas";
 import defaultPricing from "./pricing.json";
 
 /** Prices are integers: USD micro-dollars per one million tokens. */

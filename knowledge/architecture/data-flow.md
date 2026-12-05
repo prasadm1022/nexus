@@ -6,13 +6,13 @@ The diagrams use the names from the [ports](ports.md) and the [trust kernel](tru
 
 ## 1. One goal, from charter to sign-off
 
-You give a goal. It becomes a draft, then a charter that only you can confirm, then tickets that teams work through, and it ends when you approve a sign-off card built from stored evidence. Every step where a human decides goes through vaultd's approvals with a presence check. `@hades/org` holds the state and never decides for you.
+You give a goal. It becomes a draft, then a charter that only you can confirm, then tickets that teams work through, and it ends when you approve a sign-off card built from stored evidence. Every step where a human decides goes through vaultd's approvals with a presence check. `@nexus/org` holds the state and never decides for you.
 
 ```mermaid
 sequenceDiagram
   autonumber
   actor You
-  participant Console as Console or hades command
+  participant Console as Console or nexus command
   participant Org as org the company
   participant Vaultd as vaultd approvals and tokens
   participant Runner as Agent runtime
@@ -48,7 +48,7 @@ What to notice:
 - **A vetoed ticket never reaches `deliver`.** Only a card from you lifts a veto.
 - **A stage that needs a reserved action** stops on a card and waits inside the run (diagram 2). The CLI's `run` parks in the same run, because vaultd refuses a card requested by another run.
 
-Real: all of the above in `@hades/org`, vaultd's approvals and tokens, and the `hades` command, tested with a scripted runner and model. Simulated: the model; charters come from the deterministic template. Not built: a scheduler (something has to call `step`). Two processes on the org SQLite file can collide for a moment, and `hades run` does not retry a locked file. See the [operating model](../plan/operating-model.md).
+Real: all of the above in `@nexus/org`, vaultd's approvals and tokens, and the `nexus` command, tested with a scripted runner and model. Simulated: the model; charters come from the deterministic template. Not built: a scheduler (something has to call `step`). Two processes on the org SQLite file can collide for a moment, and `nexus run` does not retry a locked file. See the [operating model](../plan/operating-model.md).
 
 ## 2. One tool call through the gateway
 
@@ -99,7 +99,7 @@ What to notice:
 - **If the report cannot be delivered** the runtime withholds the result and stops the run.
 - **Results are untrusted.** Anything that came from outside is scrubbed, clipped, wrapped in an untrusted envelope and merged into the run's taint before the model sees it.
 
-Real and tested: the whole gateway matrix of class, taint, approval and grant; receipts; the loop; the egress broker against a loopback server. The loop scrubs the model's own message before it joins the history, and the egress broker removes fragments of an injected credential from a response; gate P1 found both leaks on its first run and they are closed, with stated limits ([report](../reports/gate-p1.md)). Simulated: the provider (scripted), DNS and transport in egress tests. Unproven: a real provider call. It is a POST that vaultd classes as an external write, and no built-in role holds `net.fetch` for the provider host, so a real call would be denied until model calls get their own grant ([`@hades/cli` README](../../packages/cli/README.md)).
+Real and tested: the whole gateway matrix of class, taint, approval and grant; receipts; the loop; the egress broker against a loopback server. The loop scrubs the model's own message before it joins the history, and the egress broker removes fragments of an injected credential from a response; gate P1 found both leaks on its first run and they are closed, with stated limits ([report](../reports/gate-p1.md)). Simulated: the provider (scripted), DNS and transport in egress tests. Unproven: a real provider call. It is a POST that vaultd classes as an external write, and no built-in role holds `net.fetch` for the provider host, so a real call would be denied until model calls get their own grant ([`@nexus/cli` README](../../packages/cli/README.md)).
 
 ## 3. One learning loop
 
@@ -133,4 +133,4 @@ What to notice:
 - **Reserved task types graduate only their preparation.** The act itself always needs a card.
 - **Levels and thresholds** are in [learning](../plan/learning.md): G1 needs 20 shadow runs with 80% plan agreement and an 85% held-out pass rate, and so on.
 
-Real: every box, as library code with tests, SQLite storage, real signatures and the real skill scanner. Simulated: every model call. Not built: the wiring. The `hades` command does not yet record traces, feed `GraduationManager.recordRun` from the SOP engine, or surface spot checks and held lessons in the console, so this loop runs in tests and not in the demo (HV-063 is partial). Gate P3 (HV-081), which would exercise it end to end, has not been written.
+Real: every box, as library code with tests, SQLite storage, real signatures and the real skill scanner. Simulated: every model call. Not built: the wiring. The `nexus` command does not yet record traces, feed `GraduationManager.recordRun` from the SOP engine, or surface spot checks and held lessons in the console, so this loop runs in tests and not in the demo (HV-063 is partial). Gate P3 (HV-081), which would exercise it end to end, has not been written.

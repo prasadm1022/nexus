@@ -1,10 +1,10 @@
 # Simulated vs real
 
-This page says what in hades-vault runs for real, what is simulated, and what is not done because it needs the outside world. It is accurate as of 2026-12-03. The live record is [`tickets/INDEX.md`](../tickets/INDEX.md). If this page and the index disagree, the index is right.
+This page says what in nexus runs for real, what is simulated, and what is not done because it needs the outside world. It is accurate as of 2026-12-03. The live record is [`tickets/INDEX.md`](../tickets/INDEX.md). If this page and the index disagree, the index is right.
 
 ## Read this first
 
-- hades-vault was built in one autonomous pass.
+- nexus was built in one autonomous pass.
 - No external security review has happened. Do not use it to protect anything you cannot afford to lose.
 - Nothing has run against a real model. Every model in a test, a gate suite and the demo is a script.
 - Trading is paper only. Nothing in this repository routes a live order.
@@ -43,7 +43,7 @@ This page says what in hades-vault runs for real, what is simulated, and what is
 - **External security review** ([HV-108](../tickets/HV-108-external-security-review.md)). The project's own agents cannot do it. An internal adversarial review has found and fixed issues, and is still partial ([HV-110](../tickets/HV-110-adversarial-internal-security-review.md)). It is not a substitute.
 - **Real accounting, bank, CRM, ads and broker connectors** ([HV-098](../tickets/HV-098-accounting-bank-crm-ads-and-broker-connectors.md)). They need vendor sandbox accounts.
 - **OS keychain backends** ([HV-113](../tickets/HV-113-os-keychain-backends.md)). They need each operating system.
-- **Cross-OS CI** ([HV-069](../tickets/HV-069-cross-os-ci-verification.md)). macOS and Windows are unrun.
+- **Cross-OS CI** ([HV-069](../tickets/HV-069-cross-os-ci-verification.md)). The test suite runs on Linux, macOS and Windows; the release is still built on Linux only.
 - **CI on hosted runners** ([HV-010](../tickets/HV-010-ci-workflow.md), partial). The workflow is written and has never run.
 - **A licensed market data feed** ([HV-094](../tickets/HV-094-licensed-market-data-feed.md)) and **live trading** ([HV-116](../tickets/HV-116-live-trading-under-signed-limits.md)). Live trading is not part of v0.1 and may never be justified.
 - **Auto-send rules** ([HV-117](../tickets/HV-117-auto-send-rules.md)). Every send needs a card.
@@ -51,16 +51,16 @@ This page says what in hades-vault runs for real, what is simulated, and what is
 ## Planned or deferred inside the project
 
 - **No way to sign a skill from the CLI** ([HV-124](../tickets/HV-124-skill-signing-command-and-pack-activation.md), deferred). Pack skills install in quarantine and stay there. A pack's roles and SOP instructions reach the model. Its skills do not.
-- **No model key command.** `hades run` builds an Anthropic provider, but a real call would be denied until model calls get their own grant. Use `hades demo` to see the loop.
+- **No model key command.** `nexus run` builds an Anthropic provider, but a real call would be denied until model calls get their own grant. Use `nexus demo` to see the loop.
 - **No recovery-key use or passphrase change.** No command accepts the recovery key, and none changes the passphrase.
 - **No second approver.** A card that needs two approvers cannot be approved until TOTP secrets can be enrolled.
 - **Plain company data.** `<home>/org.sqlite` is not encrypted. Whole-file encryption ([HV-112](../tickets/HV-112-sqlcipher-backend.md)) is deferred.
 - **No real mail or calendar.** vaultd's egress carries HTTP only, so IMAP, SMTP and CalDAV need new work.
-- **The timer is yours.** `hades schedule run-due` is for your cron. The Marketing digest has no search tool to read with.
+- **The timer is yours.** `nexus schedule run-due` is for your cron. The Marketing digest has no search tool to read with.
 - **Also deferred:** document production tools ([HV-099](../tickets/HV-099-document-production-tools.md)), the weight training pipeline ([HV-114](../tickets/HV-114-optional-weight-training-pipeline.md)) and a Rust port of vaultd ([HV-115](../tickets/HV-115-evaluate-a-rust-port-of-vaultd.md)).
 
 ## What this means for you
 
-Use hades-vault to read the design, run the demo and try the commands in a throwaway home. Do not give it credentials that matter. Do not treat a passing gate suite as proof that a department does good work. It shows the machinery runs.
+Use nexus to read the design, run the demo and try the commands in a throwaway home. Do not give it credentials that matter. Do not treat a passing gate suite as proof that a department does good work. It shows the machinery runs.
 
 The [threat model](../knowledge/security/threat-model.md) lists what is not defended. Each package README has its own "what is real, what is simulated" section and its known gaps.

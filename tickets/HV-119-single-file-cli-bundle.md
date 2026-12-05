@@ -12,16 +12,16 @@ depends_on:
 
 ## Goal
 
-esbuild bundle of the CLI into `dist/hades.mjs`.
+esbuild bundle of the CLI into `dist/nexus.mjs`.
 
 ## Acceptance criteria
 
-- [x] `node dist/hades.mjs --help` works from a clean directory
+- [x] `node dist/nexus.mjs --help` works from a clean directory
 - [x] Bundle excludes tests and dev dependencies
 
 ## Notes
 
-`npm run build` writes `dist/hades.mjs` (about 2.4 MB, one file) and its sha256; no vitest or fast-check in the bundle; `--help` runs from an empty directory.
+`npm run build` writes `dist/nexus.mjs` (about 2.4 MB, one file) and its sha256; no vitest or fast-check in the bundle; `--help` runs from an empty directory.
 
 ## Progress
 

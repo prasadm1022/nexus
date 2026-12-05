@@ -19,7 +19,7 @@
     },
     "deliver": {
       "roles": ["support-agent"],
-      "instructions": "Hand the drafts to the CEO. They stay drafts: nothing is sent from here, and a draft leaves hades only when the CEO sends it or approves it through the send path."
+      "instructions": "Hand the drafts to the CEO. They stay drafts: nothing is sent from here, and a draft leaves nexus only when the CEO sends it or approves it through the send path."
     }
   },
   "maxFixRounds": 3

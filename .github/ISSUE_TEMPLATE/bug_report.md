@@ -10,4 +10,4 @@ labels: bug
 
 **Steps to reproduce**
 
-**Environment** (OS, Node version, hades-vault version)
+**Environment** (OS, Node version, nexus version)

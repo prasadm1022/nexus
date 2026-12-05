@@ -1,5 +1,5 @@
 /**
- * `hades intake serve` as a real child process on real stdio: the way a coding agent launches an MCP
+ * `nexus intake serve` as a real child process on real stdio: the way a coding agent launches an MCP
  * server. The vaultd is the test's own (in this process, found through the home's state file); the
  * child is this repository's CLI, never a coding agent's. Checks that stdout carries the protocol
  * and nothing else, and that the process ends when the client closes stdin.
@@ -8,9 +8,9 @@ import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SqliteOrgStore } from "@hades/org";
+import { SqliteOrgStore } from "@nexus/org";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { HadesConfig } from "../src";
+import { NexusConfig } from "../src";
 import { initHome, makeHome, startInProcessDaemon, type Daemon, type Home } from "./helpers";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -24,7 +24,7 @@ beforeEach(async () => {
   await initHome(h);
   d = await startInProcessDaemon(
     h,
-    HadesConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
+    NexusConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
   );
 });
 afterEach(async () => {
@@ -41,7 +41,7 @@ interface Reply {
   };
 }
 
-describe("hades intake serve on real stdio", () => {
+describe("nexus intake serve on real stdio", () => {
   it("speaks MCP on stdout only, makes a tainted draft, and ends when stdin closes", async () => {
     const child = spawn(
       process.execPath,
@@ -80,7 +80,7 @@ describe("hades intake serve on real stdio", () => {
         capabilities: {},
         clientInfo: { name: "a-coding-agent", version: "0.0.0" },
       });
-      expect(init.result?.serverInfo.name).toBe("hades-intake");
+      expect(init.result?.serverInfo.name).toBe("nexus-intake");
       child.stdin.write(
         `${JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })}\n`,
       );

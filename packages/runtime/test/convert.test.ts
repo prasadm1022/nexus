@@ -4,7 +4,7 @@
  */
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import type { Message, ProviderRequest, ProviderResponse, StopReason, Usage } from "@hades/schemas";
+import type { Message, ProviderRequest, ProviderResponse, StopReason, Usage } from "@nexus/schemas";
 import {
   INVALID_ARGS_KEY,
   ToolNameCodec,

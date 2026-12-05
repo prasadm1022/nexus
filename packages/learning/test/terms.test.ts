@@ -1,4 +1,4 @@
-import type { Executor } from "@hades/schemas";
+import type { Executor } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_TERMS,
@@ -79,7 +79,7 @@ describe("canRecordForLearning", () => {
       allowed: true,
       basis: "open-weight",
     });
-    expect(canRecordForLearning(ex("hades-own", "any", "own"))).toMatchObject({
+    expect(canRecordForLearning(ex("nexus-own", "any", "own"))).toMatchObject({
       allowed: true,
       basis: "company-generated",
     });

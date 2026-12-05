@@ -4,7 +4,7 @@
  * model quality.
  */
 import { describe, expect, it } from "vitest";
-import type { Message, ToolCall } from "@hades/schemas";
+import type { Message, ToolCall } from "@nexus/schemas";
 import {
   AgentRunner,
   ModelRouter,

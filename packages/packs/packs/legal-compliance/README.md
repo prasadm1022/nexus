@@ -7,7 +7,7 @@ legal advice; no external review.
 
 | Part   | What                                                                                                                                                                                                                    |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Role   | `counsel-assistant` (the Legal roster in `@hades/org` is `project-manager`, `counsel-assistant`, `reviewer`, so compliance review and policy analysis are skills of this one role)                                      |
+| Role   | `counsel-assistant` (the Legal roster in `@nexus/org` is `project-manager`, `counsel-assistant`, `reviewer`, so compliance review and policy analysis are skills of this one role)                                      |
 | SOPs   | `compliance-review` (department default, `.compliance-check`), `contract-review` (`.contract-review`), `legal-approval-review` (`.marketing-send-review`, `.live-trade-review`), `policy-analysis` (`.policy-analysis`) |
 | Skills | `compliance-review`, `policy-analysis`, `contract-review`, `legal-approval-record`                                                                                                                                      |
 
@@ -18,7 +18,7 @@ Legal can veto; only the CEO can override (the org's veto desk, covered by the g
 
 The Legal guardrail is "must approve before any marketing send or live trade". Two things carry it.
 
-**The evidence a gate asks for.** `Evidence.kind` in `@hades/schemas` has no `legal-approval` kind,
+**The evidence a gate asks for.** `Evidence.kind` in `@nexus/schemas` has no `legal-approval` kind,
 and a pack cannot add one (it also cannot gate on `approval`: the engine drops those). So the SOPs
 that depend on Legal ask for a `citation` whose `ref` is `legal-approval:<record id>`
 (`LEGAL_APPROVAL_REF_PREFIX` in `src/compliance`). The dependent SOP requires it at **review**, where
@@ -40,7 +40,7 @@ order, and nothing here substitutes for it.
 
 ## External counsel is an assumption, not simulated
 
-A licensed lawyer outside hades is assumed to review anything that creates legal obligations: a
+A licensed lawyer outside nexus is assumed to review anything that creates legal obligations: a
 contract, an indemnity, a reading of a law, a jurisdiction question. The pack does not simulate
 counsel and does not answer those questions: every skill says it is not legal advice and puts such
 questions in a "Needs external counsel" list. There is no tool, host or integration for counsel.

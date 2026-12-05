@@ -23,7 +23,7 @@ import {
   TraceRecorder,
   createMemoryStore,
   type TraceCipher,
-} from "@hades/learning";
+} from "@nexus/learning";
 import {
   AgentRunner,
   AnthropicProvider,
@@ -41,7 +41,7 @@ import {
   type RegisteredTool,
   type RunEvent,
   type ScriptStep,
-} from "@hades/runtime";
+} from "@nexus/runtime";
 import {
   ActionClass,
   CLEAN_TAINT,
@@ -55,21 +55,33 @@ import {
   type ProviderRequest,
   type Taint,
   type ToolOutcome,
-} from "@hades/schemas";
-import { unsafeTestKdfParams, Vault } from "@hades/vault";
+} from "@nexus/schemas";
+import { unsafeTestKdfParams, Vault } from "@nexus/vault";
 import {
   ConsoleClient,
   VaultClient,
   receiptCoverage,
   startVaultd,
   type CoverageReport,
+  type Endpoint,
   type RunningVaultd,
   type ToolCatalog,
-} from "@hades/vaultd";
+} from "@nexus/vaultd";
 import { FakeClock, FakeDns, ScriptedTransport, SeqIds, wireText } from "./fakes";
 import { findLeaks, type Planted } from "./leaks";
 
 export const PASS = "correct horse battery staple";
+
+/** Unix domain sockets exist everywhere but Windows, which uses loopback TCP with bearer secrets. */
+const UNIX = process.platform !== "win32";
+
+/** How a raw HTTP request reaches an endpoint: its socket, or its loopback port. */
+export const reachOf = (ep: Endpoint): { socketPath: string } | { host: string; port: number } =>
+  ep.kind === "unix" ? { socketPath: ep.path } : { host: ep.host, port: ep.port };
+
+/** The bearer secret a TCP endpoint needs; whoever holds the endpoint holds this too. */
+export const bearerOf = (ep: Endpoint): Record<string, string> =>
+  ep.kind === "tcp" ? { authorization: `Bearer ${ep.secret}` } : {};
 /** Presence proof the console sends with an approval. */
 export const STEP_UP = { method: "passphrase", passphrase: PASS } as const;
 
@@ -239,8 +251,9 @@ export class Rig {
       });
       daemon = await startVaultd({
         vault,
-        runtime: { kind: "unix", path: join(dir, "runtime.sock") },
-        console: { kind: "unix", path: join(dir, "console.sock") },
+        // Windows has no Unix sockets: there vaultd listens on loopback TCP with bearer secrets.
+        runtime: UNIX ? { kind: "unix", path: join(dir, "runtime.sock") } : { kind: "tcp" },
+        console: UNIX ? { kind: "unix", path: join(dir, "console.sock") } : { kind: "tcp" },
         clock,
         ids: new SeqIds(),
         // Short lives, so a scenario can run a card or a receipt past its expiry with the fake

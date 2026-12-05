@@ -26,7 +26,7 @@ import {
   type EgressResponse,
   type Grant,
   type Taint,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import type { ToolCatalog } from "../catalog";
 import type { RunCounters } from "../counters";
 import { EgressError, VaultdError } from "../errors";
@@ -299,7 +299,7 @@ export class EgressBroker implements EgressPort {
       const addrs = await this.resolveValid(host);
 
       const headers: Record<string, string> = {
-        "user-agent": "hades-vault",
+        "user-agent": "nexus",
         "accept-encoding": "identity",
         ...callerHeaders,
         host: current.host,

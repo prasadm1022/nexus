@@ -1,11 +1,11 @@
-import type { AuditPort, ClockPort, Executor, IdPort } from "@hades/schemas";
+import type { AuditPort, ClockPort, Executor, IdPort } from "@nexus/schemas";
 import {
   EvalCheck,
   runSkillEval,
   type CompleteFn,
   type EvalReport,
   type PriceFn,
-} from "@hades/skills";
+} from "@nexus/skills";
 import type { z } from "zod";
 import { fail } from "./errors";
 import { EvalScore, HeldOutCase, RegressionAlarm } from "./records";

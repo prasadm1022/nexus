@@ -4,7 +4,7 @@
  *   0  ok            the command did what was asked
  *   1  failure       it ran and failed (a refusal from vaultd or org, bad state, `doctor` found a failing check)
  *   2  usage         unknown command, bad flag, missing or extra argument
- *   3  not-initialised  no config yet (run `hades init`) or an unreadable one
+ *   3  not-initialised  no config yet (run `nexus init`) or an unreadable one
  *   4  unavailable   vaultd is not running or not reachable
  *   5  denied        the presence check failed, a human was needed and absent, or policy said no
  *   6  tampered      `audit verify` found a broken chain

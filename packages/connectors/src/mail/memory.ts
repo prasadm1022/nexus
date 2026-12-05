@@ -3,7 +3,7 @@
  * the way a correct real backend must (paging, idempotent writes with a ledger, conflict on a
  * reused key) and are what the connectors are proved against. Nothing here touches a network.
  */
-import { canonicalJson, sha256Hex } from "@hades/schemas";
+import { canonicalJson, sha256Hex } from "@nexus/schemas";
 import { ConnectorError } from "../errors";
 import type {
   BackendPage,

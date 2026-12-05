@@ -1,6 +1,6 @@
 # Add a connector
 
-A connector is how hades talks to an outside service (an HTTP API, mail, a calendar) without the connector ever holding a credential or opening its own connection. This runbook walks through writing one with the SDK in `@hades/connectors`. Read the package [README](../../packages/connectors/README.md) alongside it.
+A connector is how nexus talks to an outside service (an HTTP API, mail, a calendar) without the connector ever holding a credential or opening its own connection. This runbook walks through writing one with the SDK in `@nexus/connectors`. Read the package [README](../../packages/connectors/README.md) alongside it.
 
 **Status: partly planned.** The SDK, the conformance kit, a reference HTTP connector and mock-backed mail and calendar connectors exist and are tested. **No connector has talked to a real service**, and **nothing yet registers a connector's tools or runs its code behind the gateway**. A connector you write today passes its tests against a mock and cannot yet be used by a running company.
 
@@ -23,7 +23,7 @@ A connector is how hades talks to an outside service (an HTTP API, mail, a calen
 
    `BaseConnector.call` does the rest in a fixed order: look the operation up, refuse a write without a valid key before anything else, validate the input, run the operation, validate the output, and return `{ data, taint }`.
 
-4. **Keep the credential in the vault.** Store it with the secret store and bind it to the hosts it may be sent to; the connector refers to it only by handle. **Status: planned:** there is no `hades` command for storing or rotating a key (see the [CLI README](../../packages/cli/README.md)); today it is a library call from `@hades/vault`, and a second process writing the vault does not teach the running daemon's scrubber the new value, so restart vaultd afterwards. Never put a credential in a config file, a manifest or a test.
+4. **Keep the credential in the vault.** Store it with the secret store and bind it to the hosts it may be sent to; the connector refers to it only by handle. **Status: planned:** there is no `nexus` command for storing or rotating a key (see the [CLI README](../../packages/cli/README.md)); today it is a library call from `@nexus/vault`, and a second process writing the vault does not teach the running daemon's scrubber the new value, so restart vaultd afterwards. Never put a credential in a config file, a manifest or a test.
 
 5. **Run the conformance kit.** Build a harness (a fresh connector per case, one sample input per operation, a way to count a write's effects on the backend, and a `MockSandbox` for HTTP connectors) and feed it to the kit:
 

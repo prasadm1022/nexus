@@ -1,6 +1,6 @@
 /** HV-055: conflicting goals resolve by priority, then deadline; ties go to the user as a card. */
 import fc from "fast-check";
-import type { Charter } from "@hades/schemas";
+import type { Charter } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { CONFLICT_TOOL, DEFAULT_AGING_INTERVAL_MS, describeRank } from "../src/conflicts";
 import { OrgError } from "../src/errors";

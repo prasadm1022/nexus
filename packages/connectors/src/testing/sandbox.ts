@@ -5,7 +5,7 @@
  * error statuses (with `Retry-After`), a dropped connection before or after the request was
  * processed, and answers that are not what the connector expects.
  */
-import type { EgressPort, EgressRequest, EgressResponse } from "@hades/schemas";
+import type { EgressPort, EgressRequest, EgressResponse } from "@nexus/schemas";
 import type { FakeTime } from "./time";
 
 export interface SandboxCall {

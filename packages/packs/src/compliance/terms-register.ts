@@ -1,4 +1,4 @@
-import { IsoTimestamp, type AuditPort } from "@hades/schemas";
+import { IsoTimestamp, type AuditPort } from "@nexus/schemas";
 import { z } from "zod";
 import {
   CLOCK_SKEW_MS,

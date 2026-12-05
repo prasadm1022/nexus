@@ -7,8 +7,8 @@ import type {
   Goal,
   Money,
   Team,
-} from "@hades/schemas";
-import type { LevelRecord, OrgTicket, SopRunState } from "@hades/org";
+} from "@nexus/schemas";
+import type { LevelRecord, OrgTicket, SopRunState } from "@nexus/org";
 import type { OrgTables } from "../src/projection";
 
 export const T0 = "2026-12-03T09:00:00.000Z";

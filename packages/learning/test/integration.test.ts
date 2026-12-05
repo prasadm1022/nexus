@@ -1,8 +1,8 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SopDefinition, SopRegistry } from "@hades/org";
-import { Keyring, SkillLibrary, SkillRegistry } from "@hades/skills";
+import { SopDefinition, SopRegistry } from "@nexus/org";
+import { Keyring, SkillLibrary, SkillRegistry } from "@nexus/skills";
 import { afterEach, describe, expect, it } from "vitest";
 import { AesGcmCipher, TraceArchive } from "../src/archive";
 import { Distiller, candidateFiles } from "../src/distiller";

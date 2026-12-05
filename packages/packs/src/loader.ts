@@ -1,33 +1,33 @@
 import { lstat, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEPARTMENTS, SopDefinition, SopRegistry } from "@hades/org";
-import { RoleTemplate, SkillLevel, type Grant, type ScanFinding } from "@hades/schemas";
+import { DEPARTMENTS, SopDefinition, SopRegistry } from "@nexus/org";
+import { RoleTemplate, SkillLevel, type Grant, type ScanFinding } from "@nexus/schemas";
 import {
   ScanPolicy,
   frontMatterLineCount,
   loadSkillDir,
   scanSkill,
   type LoadedSkill,
-} from "@hades/skills";
+} from "@nexus/skills";
 import { grantViolation, requiresViolation } from "./ceiling";
 import { fail } from "./errors";
 import { sopProblems } from "./evidence";
 import { PERMISSIVE_LICENSES, PackManifest } from "./schema";
 
-/** Set by the build (`scripts/build.mjs`) and by nothing else: this code is running from `dist/hades.mjs`. */
-declare const __HADES_BUNDLED__: boolean | undefined;
+/** Set by the build (`scripts/build.mjs`) and by nothing else: this code is running from `dist/nexus.mjs`. */
+declare const __NEXUS_BUNDLED__: boolean | undefined;
 
 /**
- * Where the packs that ship with hades live. From source that is `packages/packs/packs`, next to `src`.
- * In the bundle every module is `hades.mjs`, so `../packs` would be a folder above `dist/` that this
+ * Where the packs that ship with nexus live. From source that is `packages/packs/packs`, next to `src`.
+ * In the bundle every module is `nexus.mjs`, so `../packs` would be a folder above `dist/` that this
  * code did not put there (and would then try to load as packs): the build copies the packs to
- * `dist/packs`, and the bundle looks only beside itself. A `hades.mjs` copied away alone has no packs,
- * and `hades packs` says so instead of reaching for another folder.
+ * `dist/packs`, and the bundle looks only beside itself. A `nexus.mjs` copied away alone has no packs,
+ * and `nexus packs` says so instead of reaching for another folder.
  */
 export const PACKS_ROOT = fileURLToPath(
   new URL(
-    typeof __HADES_BUNDLED__ === "boolean" && __HADES_BUNDLED__ ? "./packs" : "../packs",
+    typeof __NEXUS_BUNDLED__ === "boolean" && __NEXUS_BUNDLED__ ? "./packs" : "../packs",
     import.meta.url,
   ),
 );
@@ -275,7 +275,7 @@ export function assertPacksConsistent(packs: readonly LoadedPack[]): void {
   }
 }
 
-/** Load every pack under `root` (default: the packs that ship with hades). */
+/** Load every pack under `root` (default: the packs that ship with nexus). */
 export async function loadAllPacks(
   root: string = PACKS_ROOT,
   opts: LoadOptions = {},

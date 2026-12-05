@@ -4,7 +4,7 @@
  * involved). Sending mail and creating an event are class `publish`.
  */
 import { describe, expect, it } from "vitest";
-import { isReserved } from "@hades/schemas";
+import { isReserved } from "@nexus/schemas";
 import {
   CalendarConnector,
   ConnectorError,

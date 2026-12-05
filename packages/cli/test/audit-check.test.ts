@@ -1,27 +1,27 @@
 /**
- * `hades audit check` against a real vault made with the test KDF: an honest log passes, and each
+ * `nexus audit check` against a real vault made with the test KDF: an honest log passes, and each
  * way the log, the budgets or the books can be wrong gives the exit code the README promises.
  * No vaultd is needed: the check opens the vault itself, read-only, like `audit verify`.
  */
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { join } from "node:path";
-import { buildSampleLedger } from "@hades/finance";
-import { SqliteOrgStore, usd } from "@hades/org";
-import type { AuditReport } from "@hades/packs";
-import { hashArgs } from "@hades/schemas";
-import { unsafeTestKdfParams, Vault } from "@hades/vault";
+import { buildSampleLedger } from "@nexus/finance";
+import { SqliteOrgStore, usd } from "@nexus/org";
+import type { AuditReport } from "@nexus/packs";
+import { hashArgs } from "@nexus/schemas";
+import { unsafeTestKdfParams, Vault } from "@nexus/vault";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { auditCheckExit } from "../src/auditcheck";
-import { ExitCode, HadesConfig } from "../src";
-import { PASS, hades, initHome, makeHome, type Home } from "./helpers";
+import { ExitCode, NexusConfig } from "../src";
+import { PASS, nexus, initHome, makeHome, type Home } from "./helpers";
 
 let h: Home;
 let vaultDir: string;
 beforeEach(async () => {
   h = makeHome();
   await initHome(h);
-  vaultDir = HadesConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir;
+  vaultDir = NexusConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir;
 });
 afterEach(() => h.cleanup());
 
@@ -66,7 +66,7 @@ async function approvedDeploy(v: Vault, id: string): Promise<void> {
 }
 
 const check = (extra: string[] = []) =>
-  hades(h.home, ["audit", "check", "--passphrase-stdin", "--json", ...extra], {
+  nexus(h.home, ["audit", "check", "--passphrase-stdin", "--json", ...extra], {
     io: { stdin: [PASS] },
   });
 
@@ -87,7 +87,7 @@ function tamper(sql: string): void {
   }
 }
 
-describe("hades audit check", () => {
+describe("nexus audit check", () => {
   it("passes on an honest vault, with the four checks in order, and exits 0", async () => {
     await withVault((v) => approvedDeploy(v, "r1"));
     const r = await check();
@@ -106,7 +106,7 @@ describe("hades audit check", () => {
     // a check never creates a company or a ledger
     expect(existsSync(h.paths.orgDb)).toBe(false);
     // the human form says what it covered
-    const human = await hades(h.home, ["audit", "check", "--passphrase-stdin"], {
+    const human = await nexus(h.home, ["audit", "check", "--passphrase-stdin"], {
       io: { stdin: [PASS] },
     });
     expect(human.code).toBe(0);
@@ -129,7 +129,7 @@ describe("hades audit check", () => {
     expect(statusOf(res, "audit-chain")).toBe("fail");
     expect(res.checks[0]?.problems.join(" ")).toContain(`broken at entry ${seq}`);
     // the same home through the older command: the documented "tampered" code
-    const verify = await hades(h.home, ["audit", "verify", "--passphrase-stdin"], {
+    const verify = await nexus(h.home, ["audit", "verify", "--passphrase-stdin"], {
       io: { stdin: [PASS] },
     });
     expect(verify.code).toBe(ExitCode.tampered);
@@ -255,7 +255,7 @@ describe("hades audit check", () => {
 
   it("is `denied` for a wrong passphrase (never echoed) and `could not run` for a missing vault", async () => {
     const wrong = "a different passphrase";
-    const bad = await hades(h.home, ["audit", "check", "--passphrase-stdin", "--json"], {
+    const bad = await nexus(h.home, ["audit", "check", "--passphrase-stdin", "--json"], {
       io: { stdin: [wrong] },
     });
     expect(bad.code).toBe(ExitCode.denied);
@@ -268,12 +268,12 @@ describe("hades audit check", () => {
 
   it("has no way to skip, select or reconfigure a check, and needs a set-up home", async () => {
     for (const extra of [["--only", "receipts"], ["--skip", "ledger-balance"], ["--no-chain"]]) {
-      const r = await hades(h.home, ["audit", "check", ...extra], { io: { stdin: [PASS] } });
+      const r = await nexus(h.home, ["audit", "check", ...extra], { io: { stdin: [PASS] } });
       expect(r.code, extra.join(" ")).toBe(ExitCode.usage);
     }
     const other = makeHome();
     try {
-      const r = await hades(other.home, ["audit", "check", "--json"]);
+      const r = await nexus(other.home, ["audit", "check", "--json"]);
       expect(r.code).toBe(ExitCode.notInitialised);
     } finally {
       other.cleanup();

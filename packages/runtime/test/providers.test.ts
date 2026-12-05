@@ -6,7 +6,7 @@
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
-import type { EgressPort, EgressRequest, EgressResponse, ProviderRequest } from "@hades/schemas";
+import type { EgressPort, EgressRequest, EgressResponse, ProviderRequest } from "@nexus/schemas";
 import {
   AbortError,
   AnthropicProvider,

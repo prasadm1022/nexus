@@ -1,8 +1,8 @@
 # Knowledge
 
-This folder is the project's memory: what hades-vault is for, why it is built the way it is, what exists, what does not, and how to work on it. It is written so that a person or an agent starting cold can find the truth without reading the code first. **Start here.**
+This folder is the project's memory: what nexus is for, why it is built the way it is, what exists, what does not, and how to work on it. It is written so that a person or an agent starting cold can find the truth without reading the code first. **Start here.**
 
-hades-vault is an open-source agentic framework built in one autonomous pass. Nothing here has had an external security review, and nothing should be described as production-ready.
+nexus is an open-source agentic framework built in one autonomous pass. Nothing here has had an external security review, and nothing should be described as production-ready.
 
 ## Start with one of these
 
@@ -11,9 +11,9 @@ hades-vault is an open-source agentic framework built in one autonomous pass. No
 | New and want the idea                   | [Survey overview](survey/overview.md), [operating model](plan/operating-model.md), [architecture overview](architecture/overview.md), [glossary](glossary.md)                                                                     |
 | About to write code                     | [Dev setup](runbooks/dev-setup.md), [working protocol](engineering/agent-protocol.md), [security invariants](policies/security-invariants.md), [ports](architecture/ports.md), then the README of the package you will touch      |
 | Reviewing security                      | [Security invariants](policies/security-invariants.md), [trust kernel](architecture/trust-kernel.md), [data flow](architecture/data-flow.md), [threat model](security/threat-model.md), then the vault and vaultd package READMEs |
-| Running it                              | [Dev setup](runbooks/dev-setup.md), [recovery key](runbooks/recovery-key.md), [kill switch incident](runbooks/incident-kill-switch.md), the [`hades` command README](../packages/cli/README.md)                                   |
+| Running it                              | [Dev setup](runbooks/dev-setup.md), [recovery key](runbooks/recovery-key.md), [kill switch incident](runbooks/incident-kill-switch.md), the [`nexus` command README](../packages/cli/README.md)                                   |
 | Deciding what to build or change next   | [Build plan](plan/build-plan.md), [open decisions](plan/open-decisions.md), `tickets/INDEX.md`                                                                                                                                    |
-| Adding a department, connector or skill | [Add a department](runbooks/add-a-department.md), [add a connector](runbooks/add-a-connector.md), the `hades-skill-authoring` skill in `.claude/skills/`, the [license and reuse policy](policies/license-and-reuse.md)           |
+| Adding a department, connector or skill | [Add a department](runbooks/add-a-department.md), [add a connector](runbooks/add-a-connector.md), the `nexus-skill-authoring` skill in `.claude/skills/`, the [license and reuse policy](policies/license-and-reuse.md)           |
 
 ## What is here
 
@@ -44,7 +44,7 @@ hades-vault is an open-source agentic framework built in one autonomous pass. No
 | [overview](architecture/overview.md)         | Two processes, six layers, every package and its status                                                  |
 | [trust-kernel](architecture/trust-kernel.md) | How vault and vaultd keep keys from agents: tokens, cards, receipts, taint, egress, the gateway pipeline |
 | [data-flow](architecture/data-flow.md)       | Three diagrams: a goal to sign-off, one tool call through the gateway, one learning loop                 |
-| [ports](architecture/ports.md)               | Each port in `@hades/schemas`, who implements it and who uses it                                         |
+| [ports](architecture/ports.md)               | Each port in `@nexus/schemas`, who implements it and who uses it                                         |
 
 ### Decisions, policies and security
 
@@ -84,7 +84,7 @@ Many pages mark a capability **implemented**, **partial** or **planned**, as of 
 
 ## Rules for editing this folder
 
-- **Say only what the code backs.** If something is not built, mark it **Status: planned**. Do not describe a command that does not exist; check `hades <command> --help` and the package README.
+- **Say only what the code backs.** If something is not built, mark it **Status: planned**. Do not describe a command that does not exist; check `nexus <command> --help` and the package README.
 - **Refresh the label when a ticket finishes,** and say "as of" with a date.
 - **Keep claims about other projects measured.** Say what the survey recorded and when, not more. Licenses and descriptions change; re-check at the time of any reuse.
 - **No personal data, local paths or private machine details.** No realistic secrets: build any provider-format token from parts, because GitHub push protection rejects a complete one even in a document. `npm run check:secrets` finds them.

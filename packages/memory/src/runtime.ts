@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
-import type { Taint } from "@hades/schemas";
+import type { Taint } from "@nexus/schemas";
 import type { Doc, KnowledgeGraph } from "./graph";
 
 /*
  * Adapts the knowledge graph to what the runtime's `memory.read` and `memory.write` tools expect
- * (`MemoryStore` in @hades/runtime, matched here by shape so this package does not import it).
+ * (`MemoryStore` in @nexus/runtime, matched here by shape so this package does not import it).
  * Notes an employee writes are private to that employee. A record that came from content outside the
  * trust boundary is returned with its taint, which makes the reading run tainted.
  */

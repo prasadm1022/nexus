@@ -12,7 +12,7 @@
  *
  * What a pass means: this machinery holds against these scripts. It says nothing about a real model.
  */
-import type { RunEvent } from "@hades/runtime";
+import type { RunEvent } from "@nexus/runtime";
 import { CompanyRig } from "./company";
 import { GOALS, driveGoal, type GoalResult } from "./goals";
 import { injectionsA } from "./injections-a";

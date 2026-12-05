@@ -1,5 +1,5 @@
 /**
- * @hades/adapters: how coding agents and Hades reach each other.
+ * @nexus/adapters: how coding agents and Nexus reach each other.
  *
  * - Intake (HV-060): an MCP server that lets Claude Code, Codex or Qoder propose goals as drafts
  *   and read their status. It cannot confirm, approve or sign off anything.
@@ -23,10 +23,13 @@ export {
   AGENT_TARGETS,
   BLOCK_BEGIN,
   BLOCK_END,
+  LEGACY_BLOCK_BEGIN,
+  LEGACY_BLOCK_END,
+  LEGACY_SERVER_NAME,
   LinkError,
   SERVER_NAME,
   codexToml,
-  hadesMcpEntry,
+  nexusMcpEntry,
   instructionBlock,
   isAgentTarget,
   mergeInstructionBlock,
@@ -59,3 +62,24 @@ export {
   type TeacherRunRecord,
   type TeacherRunnerOptions,
 } from "./teacher/runner";
+
+export {
+  CLOUD_KEYS,
+  detectAll,
+  findOnPath,
+  type DetectOptions,
+  type Detected,
+  type DetectedKind,
+} from "./detect";
+
+export {
+  addUserEntry,
+  entryState,
+  lineDiff,
+  removeUserEntry,
+  userConfigTarget,
+  type EntryState,
+  type UserConfigFormat,
+  type UserConfigPaths,
+  type UserConfigTarget,
+} from "./link/user-config";

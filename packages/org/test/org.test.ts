@@ -139,8 +139,8 @@ describe("dependencies", () => {
   it("imports no other package but the shared contracts, and no network or process APIs", () => {
     for (const f of files) {
       const text = readFileSync(f, "utf8");
-      for (const m of text.matchAll(/from\s+"(@hades\/[^"]+)"/g))
-        expect(m[1], f).toBe("@hades/schemas");
+      for (const m of text.matchAll(/from\s+"(@nexus\/[^"]+)"/g))
+        expect(m[1], f).toBe("@nexus/schemas");
       expect(text, f).not.toMatch(
         /from\s+"node:(net|http|https|dgram|child_process|worker_threads)"/,
       );

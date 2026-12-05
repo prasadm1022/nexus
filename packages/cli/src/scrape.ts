@@ -1,7 +1,7 @@
 /**
  * The site-terms gate for runs: a skill that declares scraping may read a host only when a person
  * recorded a review of that host's terms. The register is a file people write
- * (`<home>/site-terms.json`, a list of `TermsEntry`); the gate is `ScrapeGate` from `@hades/packs`;
+ * (`<home>/site-terms.json`, a list of `TermsEntry`); the gate is `ScrapeGate` from `@nexus/packs`;
  * the runtime only offers the hook (`scrapePreflight`) and holds no policy. Every decision for a
  * scraping skill is audited through vaultd, and a decision that cannot be recorded is a refusal.
  *
@@ -10,10 +10,10 @@
  * A fetch or browser call by a run with no scraping skill is not touched.
  */
 import { existsSync, lstatSync, readFileSync } from "node:fs";
-import { ScrapeGate, TermsRegister } from "@hades/packs";
-import type { ScrapePreflight } from "@hades/runtime";
-import type { AuditPort } from "@hades/schemas";
-import { Keyring, SkillRegistry } from "@hades/skills";
+import { ScrapeGate, TermsRegister } from "@nexus/packs";
+import type { ScrapePreflight } from "@nexus/runtime";
+import type { AuditPort } from "@nexus/schemas";
+import { Keyring, SkillRegistry } from "@nexus/skills";
 import type { Paths } from "./config";
 import { CliError, ExitCode } from "./exit";
 import { clean } from "./io";
@@ -65,7 +65,7 @@ export const skillsForTask = (
 ): readonly SkillInUse[] =>
   skills.filter((s) => s.taskTypes.includes(taskType) || s.taskTypes.includes("*"));
 
-/** The installed skills that verify. No public key is trusted here, as in `hades skills list`. */
+/** The installed skills that verify. No public key is trusted here, as in `nexus skills list`. */
 export async function installedSkills(paths: Pick<Paths, "skillsDir">): Promise<SkillInUse[]> {
   if (!existsSync(paths.skillsDir)) return [];
   return new SkillRegistry({ root: paths.skillsDir, keyring: new Keyring() }).summaries();

@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { RESERVED_CLASSES, sha256Hex, type RunInput } from "@hades/schemas";
+import { RESERVED_CLASSES, sha256Hex, type RunInput } from "@nexus/schemas";
 import { afterEach, describe, expect, it } from "vitest";
 import { OrgError } from "../src/errors";
 import { SOP_STAGES } from "../src/sop-stages";

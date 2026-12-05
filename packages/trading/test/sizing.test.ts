@@ -142,7 +142,7 @@ describe("provenance", () => {
       .slice(0, 8)
       .join("\n");
     expect(head).toContain("SPDX-License-Identifier: MIT");
-    expect(head).toMatch(/Copyright \(c\) hades-vault contributors/);
+    expect(head).toMatch(/Copyright \(c\) nexus contributors/);
     expect(head).toMatch(/written from scratch/);
   });
 });

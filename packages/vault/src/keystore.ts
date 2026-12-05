@@ -5,7 +5,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { canonicalJson, Domain } from "@hades/schemas";
+import { canonicalJson, Domain } from "@nexus/schemas";
 import { z } from "zod";
 import {
   AeadKey,

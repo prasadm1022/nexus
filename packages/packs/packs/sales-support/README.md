@@ -1,7 +1,7 @@
 # Sales and Support pack
 
 For after a product exists. One `support-agent` role covers the support agent, the CRM analyst and
-the account manager (the Sales and Support roster in `@hades/org` is `project-manager`,
+the account manager (the Sales and Support roster in `@nexus/org` is `project-manager`,
 `support-agent`, `reviewer`), and everything it produces is a **draft** or a note. No external
 review.
 
@@ -14,13 +14,13 @@ review.
 ## It waits for a product
 
 The department's `arrivalCondition` is "after a product exists". `departmentsByWeek(week, productExists)`
-in `@hades/org` leaves Sales and Support out until the caller says a product exists, whatever the
+in `@nexus/org` leaves Sales and Support out until the caller says a product exists, whatever the
 week, and a test pins that. Nothing in this pack runs before that.
 
 ## Sends stay drafts
 
 - The ceiling is `docs.*`, `crm.*` and `email.draft`, each read and write-local, with **no send or
-  publish tool and no reserved class**. `email.draft` writes a draft file. A message leaves hades only
+  publish tool and no reserved class**. `email.draft` writes a draft file. A message leaves nexus only
   when the CEO sends it or approves it through the send path, which Sales does not have: sends to
   customers are not built (HV-097), and Marketing's consent and send gate covers marketing sends.
 - A CRM write is a note in the local CRM store (`crm.note.write`), not a change to a deal.
