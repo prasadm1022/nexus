@@ -29,7 +29,7 @@ Record what an invoice says as a draft, and say what is wrong with it. An invoic
 ## Steps
 
 1. Read the document and fill the intake input exactly as printed: supplier, invoice number, issue date, due date, currency, each line with its net amount and tax, and the gross total printed on the document. Name the source as `email` or `upload`, or `manual` only when a person typed it in this ticket.
-2. Create the record with `ledger.invoice.intake` (the `intakeInvoice` check in `@hades/finance`). It refuses a stated total that differs from the lines, amounts with more places than the currency has, and text with hidden characters. If it refuses, report why and stop. Never adjust a figure to make it fit.
+2. Create the record with `ledger.invoice.intake` (the `intakeInvoice` check in `@nexus/finance`). It refuses a stated total that differs from the lines, amounts with more places than the currency has, and text with hidden characters. If it refuses, report why and stop. Never adjust a figure to make it fit.
 3. Search earlier intakes for the same supplier and number (`findDuplicate`). The same amount is a duplicate: report it and draft nothing more. A different amount needs a person to look.
 4. Propose the bill entry with `ledger.entry.propose` (`proposeBillEntry`): expense and tax debited, accounts payable credited. This writes a proposal file and posts nothing.
 5. Post an entry with `ledger.post` only when a person typed the invoice or confirmed it in this ticket and a reviewer has seen the proposal. Use the proposal's id so a repeat is recognised. An intake marked `untrusted` stays a draft until a person confirms it.

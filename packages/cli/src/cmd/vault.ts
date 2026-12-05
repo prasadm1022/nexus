@@ -1,7 +1,7 @@
-/** `hades vault start|stop|status|serve` and `hades console`. */
+/** `nexus vault start|stop|status|serve` and `nexus console`. */
 import { resolve } from "node:path";
-import { listenConsole } from "@hades/console";
-import { scrub } from "@hades/vault";
+import { listenConsole } from "@nexus/console";
+import { scrub } from "@nexus/vault";
 import { argc, flag, str, type CommandSpec, type Outcome } from "../command";
 import { budgetView, openCompany, reconcile, describeApplied } from "../company";
 import { readConfig } from "../config";
@@ -62,7 +62,7 @@ export const vaultCommand: CommandSpec = {
             `  runtime endpoint ${describeEndpoint(state.runtime)} (for agents)`,
             `  console endpoint ${describeEndpoint(state.console)} (for you)`,
             `  file tools may touch: ${workspace ?? "nothing (no workspace set)"}`,
-            'Next: hades demo, or hades goal "..."',
+            'Next: nexus demo, or nexus goal "..."',
           ].join("\n"),
         };
       }
@@ -89,7 +89,7 @@ export const vaultCommand: CommandSpec = {
         const text = st.running
           ? `vaultd is running (pid ${data.pid}, since ${data.startedAt})\n  runtime ${data.runtime}\n  console ${data.console}`
           : st.stale
-            ? "vaultd is not running (a stale state file was found; `hades vault start` replaces it)"
+            ? "vaultd is not running (a stale state file was found; `nexus vault start` replaces it)"
             : "vaultd is not running";
         return { data, text, exit: st.running ? ExitCode.ok : ExitCode.unavailable };
       }

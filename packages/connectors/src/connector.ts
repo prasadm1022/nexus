@@ -1,4 +1,4 @@
-import { CLEAN_TAINT, mergeTaint, type Taint } from "@hades/schemas";
+import { CLEAN_TAINT, mergeTaint, type Taint } from "@nexus/schemas";
 import { ConnectorError } from "./errors";
 import { throwIfAborted } from "./deps";
 import {

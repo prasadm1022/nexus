@@ -18,7 +18,7 @@ change and deploy is a reserved action that stops for the CEO's card.
 ## Sub-teams
 
 The tickets name a release team, a platform team (SRE, cloud) and an incident cell. The Operations
-roster in `@hades/org` has one engineering role, so these are skills of `ops-engineer`.
+roster in `@nexus/org` has one engineering role, so these are skills of `ops-engineer`.
 
 ## Backups and restores are tested
 

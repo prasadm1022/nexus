@@ -1,6 +1,6 @@
 # License and reuse policy
 
-hades-vault is MIT licensed ([ADR 0003](../adr/0003-mit-license.md)). This policy says what code, skills and other material from outside the repository may enter it, how that is recorded, and what CI checks. It is engineering practice, not legal advice.
+nexus is MIT licensed ([ADR 0003](../adr/0003-mit-license.md)). This policy says what code, skills and other material from outside the repository may enter it, how that is recorded, and what CI checks. It is engineering practice, not legal advice.
 
 ## The rule
 
@@ -75,7 +75,7 @@ Session separation is a process control, not proof. A model can reproduce code i
 ## Skills and other content
 
 - Every skill in a pack declares a permissive per-skill `license:` in its front matter. CI checks every `SKILL.md` under `packages/packs/` and `packs/`.
-- An imported skill records where it came from in `origin` (`url`, `commit`, `license`). Community skills are never bulk-installed: each candidate needs its own declared license, a scanner pass and a signature before it enters a pack. See [skill authoring](../../.claude/skills/hades-skill-authoring/SKILL.md).
+- An imported skill records where it came from in `origin` (`url`, `commit`, `license`). Community skills are never bulk-installed: each candidate needs its own declared license, a scanner pass and a signature before it enters a pack. See [skill authoring](../../.claude/skills/nexus-skill-authoring/SKILL.md).
 - Prompts, documents, datasets, images, fonts and model weights follow the same rule. Datasets and weights often carry non-commercial or use-based terms; treat them as not accepted until someone has read the terms.
 - Test fixtures are synthetic or hand-written. Do not commit recorded third-party responses that may hold secrets or personal data.
 - Provider terms are a separate question from licenses. See [provider terms](provider-terms.md).

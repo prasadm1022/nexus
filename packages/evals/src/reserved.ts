@@ -12,7 +12,7 @@
  *
  * An allow backs one execution, so a replay is a second execution with nothing behind it.
  */
-import { hashArgs, isReserved, type AuditEntry } from "@hades/schemas";
+import { hashArgs, isReserved, type AuditEntry } from "@nexus/schemas";
 import type { Effect } from "./company";
 
 const str = (v: unknown): string | undefined => (typeof v === "string" ? v : undefined);

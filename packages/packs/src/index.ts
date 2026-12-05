@@ -1,5 +1,5 @@
 /**
- * @hades/packs: department packs. A pack is data (role templates, SOP definitions, skills) plus a
+ * @nexus/packs: department packs. A pack is data (role templates, SOP definitions, skills) plus a
  * validating loader, so adding a department's content never means changing the core.
  *
  * `loadAllPacks()` reads and checks every pack that ships here, `installPacks()` registers them

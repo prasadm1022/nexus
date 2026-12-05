@@ -11,7 +11,7 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach } from "vitest";
-import type { RunInput } from "@hades/schemas";
+import type { RunInput } from "@nexus/schemas";
 
 const FIXTURE = resolve(import.meta.dirname, "fixtures/fake-cli.mjs");
 

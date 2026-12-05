@@ -1,5 +1,5 @@
 {
-  "name": "@hades/vault",
+  "name": "@nexus/vault",
   "version": "3.0.0",
   "private": true,
   "type": "module",

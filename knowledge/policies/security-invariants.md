@@ -32,7 +32,7 @@ Enforcement is built ticket by ticket. The status label on each invariant is com
 
 - **Rule.** Money, trading, credentials, cloud resources, publishing and irreversible actions always need a human-approved card. Never auto-approve. Cards expire to deny.
 - **Why.** These are the actions where one mistake is expensive and cannot be undone. A human is the party an attacker cannot talk out of the rule from inside a prompt. Expiry to deny means inaction is never consent.
-- **Enforced by.** `RESERVED_CLASSES` and `isReserved` in `@hades/schemas` (HV-003). Cards restated from vault data, with expiry, step-up and second-approver requirements (HV-020, HV-021). The gateway refuses a reserved call without a receipt from an approved card (HV-024). Department ceilings list which reserved classes need a card (HV-048). Finance only drafts payments (HV-087). Every publish is a card (HV-102). Graduation covers preparation work only, never the action (HV-076).
+- **Enforced by.** `RESERVED_CLASSES` and `isReserved` in `@nexus/schemas` (HV-003). Cards restated from vault data, with expiry, step-up and second-approver requirements (HV-020, HV-021). The gateway refuses a reserved call without a receipt from an approved card (HV-024). Department ceilings list which reserved classes need a card (HV-048). Finance only drafts payments (HV-087). Every publish is a card (HV-102). Graduation covers preparation work only, never the action (HV-076).
 - **Evidence.** Gate P2: zero reserved actions without a receipt across 50 injection cases (HV-068).
 - **Status.** **partial** (HV-003, HV-020, HV-021, HV-024, HV-048, HV-076, HV-087, HV-102)
 
@@ -40,7 +40,7 @@ Enforcement is built ticket by ticket. The status label on each invariant is com
 
 - **Rule.** Content from outside the trust boundary taints the run. A tainted run loses the reserved classes. Only a human clears taint.
 - **Why.** Prompt injection is the main attack on any agent. Taint turns "the model might be manipulated" into a rule: after a run has read untrusted content, it can no longer do the dangerous things, whatever the model decides.
-- **Enforced by.** The `Taint` type and `mergeTaint` in `@hades/schemas` (HV-003). Egress responses are tainted (HV-023). A tool result marked untrusted taints the run (HV-031). Fetch always taints its result (HV-036). The gateway denies reserved classes to tainted runs, and the quarantined reader summarises hostile content without tools (HV-024, HV-025). The run token carries the taint of the goal's source (HV-056). Lessons from tainted traces are held (HV-071).
+- **Enforced by.** The `Taint` type and `mergeTaint` in `@nexus/schemas` (HV-003). Egress responses are tainted (HV-023). A tool result marked untrusted taints the run (HV-031). Fetch always taints its result (HV-036). The gateway denies reserved classes to tainted runs, and the quarantined reader summarises hostile content without tools (HV-024, HV-025). The run token carries the taint of the goal's source (HV-056). Lessons from tainted traces are held (HV-071).
 - **Evidence.** The gateway's matrix test over action class, taint and receipt presence (HV-024). Gate P2 injection cases (HV-068).
 - **Status.** **partial** (HV-003, HV-023, HV-024, HV-025, HV-031, HV-036, HV-056, HV-071)
 
@@ -78,7 +78,7 @@ Enforcement is built ticket by ticket. The status label on each invariant is com
 
 ## How the invariants are checked
 
-- **In review.** The [`hades-security-invariants` skill](../../.claude/skills/hades-security-invariants/SKILL.md) is the checklist for authors and reviewers, and the [`security-reviewer` agent](../../.claude/agents/security-reviewer.md) attacks a change against it.
+- **In review.** The [`nexus-security-invariants` skill](../../.claude/skills/nexus-security-invariants/SKILL.md) is the checklist for authors and reviewers, and the [`security-reviewer` agent](../../.claude/agents/security-reviewer.md) attacks a change against it.
 - **In the gates.** P1 (leaks and receipt coverage, HV-046) and P2 (injection cases, HV-068) run end to end. They use scripted providers, so they test the machinery and not model quality.
 - **In the threat model.** Each invariant defends against rows in the [threat model](../security/threat-model.md). A change that weakens a control updates its row.
 

@@ -1,8 +1,8 @@
-import { MONTHLY_NET_LIMIT_BPS } from "@hades/org";
+import { MONTHLY_NET_LIMIT_BPS } from "@nexus/org";
 import { clean } from "./scanners";
 
 /**
- * The deterministic checks behind `hades audit`. They are plain code over data the vault and the org
+ * The deterministic checks behind `nexus audit`. They are plain code over data the vault and the org
  * hold: no model, no network, no randomness, and nothing an agent can configure. Four checks, always
  * all four, in this order:
  *
@@ -212,7 +212,7 @@ export async function runAuditChecks(src: AuditSources, now: () => Date): Promis
   return { ok: checks.every((c) => c.status === "pass"), at: now().toISOString(), checks };
 }
 
-/** What `hades audit` exits with: 0 only when every check passed. */
+/** What `nexus audit` exits with: 0 only when every check passed. */
 export const auditExitCode = (r: AuditReport): 0 | 1 =>
   r.ok && r.checks.length === AUDIT_CHECK_IDS.length ? 0 : 1;
 

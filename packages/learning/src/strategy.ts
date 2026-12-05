@@ -1,5 +1,5 @@
-import { sha256Hex, type AuditPort, type ClockPort, type IdPort, type Taint } from "@hades/schemas";
-import type { CompleteFn } from "@hades/skills";
+import { sha256Hex, type AuditPort, type ClockPort, type IdPort, type Taint } from "@nexus/schemas";
+import type { CompleteFn } from "@nexus/skills";
 import type { EvalBoard } from "./evalboard";
 import { noteSubject } from "./evalboard";
 import { fail } from "./errors";

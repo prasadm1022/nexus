@@ -1,5 +1,5 @@
 {
-  "name": "@hades/trace",
+  "name": "@nexus/trace",
   "version": "3.0.0",
   "private": true,
   "type": "module",
@@ -8,8 +8,8 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@hades/org": "*",
-    "@hades/runtime": "*",
-    "@hades/schemas": "*"
+    "@nexus/org": "*",
+    "@nexus/runtime": "*",
+    "@nexus/schemas": "*"
   }
 }

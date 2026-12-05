@@ -1,4 +1,4 @@
-import type { ModelPort, ProviderRequest, ProviderResponse } from "@hades/schemas";
+import type { ModelPort, ProviderRequest, ProviderResponse } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { findFreeText, QuarantinedReader, QuarantineError } from "../src/index";

@@ -12,8 +12,8 @@ import type {
   RunResult,
   TokenIssuerPort,
   TokenRequest,
-} from "@hades/schemas";
-import { CLEAN_TAINT } from "@hades/schemas";
+} from "@nexus/schemas";
+import { CLEAN_TAINT } from "@nexus/schemas";
 import type { OrgDeps } from "../src/context";
 import { MemoryOrgStore } from "../src/store/memory";
 import type { OrgStore } from "../src/store/types";

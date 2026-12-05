@@ -1,4 +1,4 @@
-import type { AuditPort } from "@hades/schemas";
+import type { AuditPort } from "@nexus/schemas";
 
 /** An in-memory audit log. `failing` makes every append throw, to prove the gates fail closed. */
 export class FakeAudit implements AuditPort {

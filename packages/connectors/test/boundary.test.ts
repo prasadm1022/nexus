@@ -66,6 +66,6 @@ describe("the network boundary of the connectors package", () => {
     const pkg = JSON.parse(readFileSync(resolve(SRC, "../package.json"), "utf8")) as {
       dependencies: Record<string, string>;
     };
-    expect(Object.keys(pkg.dependencies).sort()).toEqual(["@hades/schemas", "zod"]);
+    expect(Object.keys(pkg.dependencies).sort()).toEqual(["@nexus/schemas", "zod"]);
   });
 });

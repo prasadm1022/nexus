@@ -1,4 +1,4 @@
-# @hades/vault
+# @nexus/vault
 
 Storage and crypto half of the trust kernel: keystore, encrypted blobs, SQLite with field
 encryption, secret store, scrubber and a hash-chained audit log. It runs inside `vaultd`; the
@@ -9,7 +9,7 @@ Status: first public release (v3.0.0), no external security review. Do not descr
 ## Public API
 
 ```ts
-import { Vault } from "@hades/vault";
+import { Vault } from "@nexus/vault";
 
 const { vault, recoveryKey } = await Vault.create({ dir, passphrase }); // recoveryKey is shown once
 const again = await Vault.open({ dir, unlock: { passphrase } }); // or { recoveryKey } or { wrapper }
@@ -139,7 +139,7 @@ simulated, but several things are not built (see below).
   reports. **A coordinated rollback of the secrets row AND the audit entries, or of the whole
   database file to an older snapshot, gives a consistent older vault. Nothing in the file alone
   shows it; only an audit anchor pinned outside the vault directory does**
-  (`AuditLog.verifyChain({ anchor })`, `latestAnchor()`, `hades audit verify --anchor <seq>:<hash>`).
+  (`AuditLog.verifyChain({ anchor })`, `latestAnchor()`, `nexus audit verify --anchor <seq>:<hash>`).
   Nothing pins an anchor automatically in v0.1. `test/secrets.test.ts` pins this limit with a test
   that rolls back both and shows the anchor catching it.
 - **Secret payload format 2 only, no migration.** Format 2 (the version in the AAD) replaced

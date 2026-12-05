@@ -7,7 +7,7 @@
  *   POST   /v1/items {name, note?}    -> 201 item        (Idempotency-Key honoured)
  *   DELETE /v1/items/:id              -> {deleted: true}  (Idempotency-Key honoured)
  */
-import { sha256Hex } from "@hades/schemas";
+import { sha256Hex } from "@nexus/schemas";
 import type { MockSandbox, RouteReply, RouteRequest } from "./sandbox";
 
 export interface StoredItem {

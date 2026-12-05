@@ -1,5 +1,5 @@
 /**
- * The persistent `Store`, on top of the vault's SQLite layer (`@hades/vault`'s `Db`).
+ * The persistent `Store`, on top of the vault's SQLite layer (`@nexus/vault`'s `Db`).
  *
  * One table, `vaultd_kv(key, value, updated_at)`, with JSON values: cards, receipts, taint,
  * run counters, revocations, the kill switch. It lives in the vault's own `vault.sqlite` (same
@@ -11,8 +11,8 @@
  * and facts, receipt ids and signatures, taint source labels and counters; never a secret value,
  * a signing key or a token (those are not stored at all).
  */
-import type { Db, Migration } from "@hades/vault";
-import type { ClockPort } from "@hades/schemas";
+import type { Db, Migration } from "@nexus/vault";
+import type { ClockPort } from "@nexus/schemas";
 import type { Store } from "./store";
 
 export const VAULTD_MIGRATIONS: readonly Migration[] = [

@@ -6,7 +6,7 @@ import {
   type AuditPort,
   type Grant,
   type NewApprovalCard,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import {
   DEPARTMENT_IDS,
   MemoryOrgStore,
@@ -24,7 +24,7 @@ import {
   type StageExecution,
   type StageExecutor,
   type StageRequest,
-} from "@hades/org";
+} from "@nexus/org";
 import { installPacks, type LoadedPack } from "../src/index";
 
 /**

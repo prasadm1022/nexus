@@ -4,7 +4,7 @@ import type {
   RunEvent,
   RunEventSink,
   RunStartEvent,
-} from "@hades/runtime";
+} from "@nexus/runtime";
 import {
   Trace,
   mergeTaint,
@@ -14,7 +14,7 @@ import {
   type IdPort,
   type Taint,
   type TraceStep,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { ZodError } from "zod";
 import type { TraceArchive } from "./archive";
 import { DEFAULT_TERMS, type TermsTable } from "./terms";

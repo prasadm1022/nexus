@@ -53,7 +53,7 @@ describe("the runtime-side client", () => {
   });
 
   it("imports only http, zod and the shared schemas: no crypto, no storage, no vault", () => {
-    expect([...g.external].sort()).toEqual(["@hades/schemas", "node:http", "zod"]);
+    expect([...g.external].sort()).toEqual(["@nexus/schemas", "node:http", "zod"]);
   });
 
   it("holds an endpoint and nothing like a key", () => {
@@ -74,13 +74,13 @@ describe("the runtime-side client", () => {
 });
 
 describe("the package index", () => {
-  it("never loads @hades/vault when it is imported (only startVaultd and the verifier do, lazily)", () => {
+  it("never loads @nexus/vault when it is imported (only startVaultd and the verifier do, lazily)", () => {
     // Everything reachable from index.ts by a value import. main.ts, the process entry, is
     // not exported and may import the vault directly.
     const g = graph(join(SRC, "index.ts"));
     expect(g.files.size).toBeGreaterThan(20);
     expect([...g.files].some((f) => f.endsWith("main.ts"))).toBe(false);
-    expect(g.external.has("@hades/vault")).toBe(false);
+    expect(g.external.has("@nexus/vault")).toBe(false);
     expect(g.external.has("node:sqlite")).toBe(false);
   });
 });

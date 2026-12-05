@@ -1,20 +1,20 @@
 /**
- * `hades run --teacher`: the stages done by a coding agent's CLI behind the terms gate. The CLIs
+ * `nexus run --teacher`: the stages done by a coding agent's CLI behind the terms gate. The CLIs
  * are the adapters' fake fixtures (real child processes, no network, no model), found on a PATH
  * that holds nothing else, so no real `claude`, `codex` or `qodercli` can be started.
  */
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { TeacherRunRecord } from "@hades/adapters";
-import { DEFAULT_TERMS, TermsTable } from "@hades/learning";
-import { SqliteOrgStore } from "@hades/org";
+import type { TeacherRunRecord } from "@nexus/adapters";
+import { DEFAULT_TERMS, TermsTable } from "@nexus/learning";
+import { SqliteOrgStore } from "@nexus/org";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { installFakeClis } from "../../adapters/test/teacher-helpers";
-import { ExitCode, HadesConfig, demoRoles, demoTools, type CliContext } from "../src";
+import { ExitCode, NexusConfig, demoRoles, demoTools, type CliContext } from "../src";
 import {
   PASS,
-  hades,
+  nexus,
   initHome,
   makeHome,
   startInProcessDaemon,
@@ -27,11 +27,11 @@ let d: Daemon;
 let scratch: string;
 beforeEach(async () => {
   h = makeHome();
-  scratch = mkdtempSync(join(tmpdir(), "hades-teacher-"));
+  scratch = mkdtempSync(join(tmpdir(), "nexus-teacher-"));
   await initHome(h);
   d = await startInProcessDaemon(
     h,
-    HadesConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
+    NexusConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
   );
 });
 afterEach(async () => {
@@ -41,14 +41,14 @@ afterEach(async () => {
 });
 
 async function ticket(): Promise<string> {
-  const g = await hades(h.home, ["goal", "Fix the lint errors in the sample project", "--json"], {
+  const g = await nexus(h.home, ["goal", "Fix the lint errors in the sample project", "--json"], {
     io: { interactive: true },
   });
-  const ok = await hades(h.home, ["approve", String(g.json().result?.cardId)], {
+  const ok = await nexus(h.home, ["approve", String(g.json().result?.cardId)], {
     io: { interactive: true, secrets: [PASS] },
   });
   expect(ok.code).toBe(0);
-  const set = await hades(h.home, ["budget", "set", "software-development", "25"], {
+  const set = await nexus(h.home, ["budget", "set", "software-development", "25"], {
     io: { interactive: true },
   });
   expect(set.code).toBe(0);
@@ -64,7 +64,7 @@ async function ticket(): Promise<string> {
 function ctxWith(over: Partial<CliContext> = {}, names?: string[]): Partial<CliContext> {
   const bin = installFakeClis(scratch, names);
   return {
-    env: { HADES_HOME: h.home, PATH: bin },
+    env: { NEXUS_HOME: h.home, PATH: bin },
     makeRoles: demoRoles,
     makeTools: demoTools,
     ...over,
@@ -72,7 +72,7 @@ function ctxWith(over: Partial<CliContext> = {}, names?: string[]): Partial<CliC
 }
 
 const teach = (id: string, ctx: Partial<CliContext>, extra: string[] = []) =>
-  hades(
+  nexus(
     h.home,
     [
       "run",
@@ -88,7 +88,7 @@ const teach = (id: string, ctx: Partial<CliContext>, extra: string[] = []) =>
     { ctx },
   );
 
-describe("hades run --teacher", () => {
+describe("nexus run --teacher", () => {
   it("runs the stages with the CLI and records nothing for learning while no row is approved", async () => {
     const id = await ticket();
     const kept: TeacherRunRecord[] = [];
@@ -130,7 +130,7 @@ describe("hades run --teacher", () => {
       approvedAt: "2026-12-01T00:00:00.000Z",
       ref: "counsel-memo-2026-12",
     });
-    const r = await hades(
+    const r = await nexus(
       h.home,
       ["run", id, "--max-steps", "1", "--teacher", "claude-code", "--teacher-plan", "api"],
       { ctx: ctxWith({ terms, recordTeacherRun: (rec) => void kept.push(rec) }) },
@@ -169,7 +169,7 @@ describe("hades run --teacher", () => {
     ]);
     // no `codex` on the PATH at all: a refusal for the terms comes before anything is looked for
     const ctx = ctxWith({ terms }, ["claude"]);
-    const r = await hades(
+    const r = await nexus(
       h.home,
       ["run", id, "--teacher", "codex", "--teacher-plan", "api", "--json"],
       { ctx },
@@ -190,7 +190,7 @@ describe("hades run --teacher", () => {
       ["--teacher-model", "some-model"],
     ];
     for (const extra of bad) {
-      const r = await hades(h.home, ["run", id, ...extra, "--json"], { ctx });
+      const r = await nexus(h.home, ["run", id, ...extra, "--json"], { ctx });
       expect(r.code, extra.join(" ")).toBe(ExitCode.usage);
     }
   });

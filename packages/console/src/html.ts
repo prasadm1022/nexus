@@ -76,14 +76,14 @@ export function layout(p: Page): string {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="referrer" content="no-referrer" />
-        <title>${p.title} - Hades console</title>
+        <title>${p.title} - Nexus console · Nexus by Hades Vault</title>
         <link rel="stylesheet" href="/static/console.css" />
         <script src="/static/console.js" defer></script>
       </head>
       <body>
         <a class="skip" href="#main">Skip to content</a>
         <header>
-          <p class="brand">Hades console</p>
+          <p class="brand">Nexus console</p>
           <nav aria-label="Console">
             ${NAV.map(
               (n) =>

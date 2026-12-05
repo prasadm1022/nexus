@@ -14,7 +14,7 @@ import {
   type Taint,
   type ToolCall,
   type ToolOutcome,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import {
   AgentRunner,
   MemoryEventSink,

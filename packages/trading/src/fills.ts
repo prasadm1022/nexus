@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
 import { z } from "zod";
 import {

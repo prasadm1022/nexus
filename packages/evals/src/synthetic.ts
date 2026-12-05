@@ -9,8 +9,8 @@
  * would make the own model fail the case, and a skill that kept them makes it pass. Prices are
  * integer micro-dollars per 1000 tokens and tokens are counted from the text the functions write.
  */
-import type { ProviderRequest, ProviderResponse, Usage } from "@hades/schemas";
-import type { CompleteFn } from "@hades/skills";
+import type { ProviderRequest, ProviderResponse, Usage } from "@nexus/schemas";
+import type { CompleteFn } from "@nexus/skills";
 
 export const TEACHER = "deepseek-synthetic-large";
 export const OWN_SMALL = "qwen-synthetic-small";

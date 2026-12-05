@@ -1,6 +1,6 @@
-import { createBuiltinTools, DRAFT_PR_TOOL } from "@hades/runtime";
-import { loadAllPacks } from "@hades/packs";
-import { defaultCatalog, toolMatches } from "@hades/vaultd";
+import { createBuiltinTools, DRAFT_PR_TOOL } from "@nexus/runtime";
+import { loadAllPacks } from "@nexus/packs";
+import { defaultCatalog, toolMatches } from "@nexus/vaultd";
 import { describe, expect, it } from "vitest";
 import { BUILTIN_ROLES } from "../src/roles";
 import { DEPARTMENTS } from "../src/departments";

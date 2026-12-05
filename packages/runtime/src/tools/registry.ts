@@ -5,7 +5,7 @@ import {
   type ToolCall,
   ToolSpec as ToolSpecSchema,
   type ToolSpec,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import type { ContextArchive } from "../compaction";
 
 /** What a locally executed tool gets besides its arguments. */

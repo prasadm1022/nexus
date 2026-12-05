@@ -1,6 +1,6 @@
 import http, { type IncomingHttpHeaders } from "node:http";
-import type { ApprovalCard } from "@hades/schemas";
-import type { ConsoleApi } from "@hades/vaultd";
+import type { ApprovalCard } from "@nexus/schemas";
+import type { ConsoleApi } from "@nexus/vaultd";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { CONSOLE_CSP, listenConsole, type ConsoleBackend, type ListeningConsole } from "../src";
 
@@ -179,7 +179,7 @@ async function login(): Promise<string> {
   const r = await request(con.port, "GET", u.pathname + u.search);
   expect(r.status).toBe(303);
   const cookie = String(r.headers["set-cookie"]?.[0] ?? "").split(";")[0] ?? "";
-  expect(cookie).toMatch(/^hades_console=/);
+  expect(cookie).toMatch(/^nexus_console=/);
   return cookie;
 }
 
@@ -311,8 +311,8 @@ describe("launch, session and host checks", () => {
       expect(r.status).toBe(401);
       expect(r.text).not.toContain("Publish the release notes");
     }
-    expect((await get("/", "hades_console=" + "A".repeat(43))).status).toBe(401);
-    expect((await get("/", "hades_console=short")).status).toBe(401);
+    expect((await get("/", "nexus_console=" + "A".repeat(43))).status).toBe(401);
+    expect((await get("/", "nexus_console=short")).status).toBe(401);
   });
 
   it("refuses an unknown Host header, which is what DNS rebinding sends", async () => {
@@ -417,7 +417,7 @@ describe("CSRF", () => {
 
   it("refuses a POST without a session even with a token from another one", async () => {
     const { csrf } = await session();
-    const r = await post("/cards/card_1/decide", "hades_console=" + "B".repeat(43), {
+    const r = await post("/cards/card_1/decide", "nexus_console=" + "B".repeat(43), {
       ...approve,
       csrf,
     });
@@ -456,7 +456,7 @@ describe("approving", () => {
     expect(r.status).toBeLessThan(400);
     const proof = backend.decideCalls.at(-1)?.stepUp as { session?: string } | undefined;
     expect(proof?.session).toMatch(/^s-[0-9a-f]{32}$/);
-    const raw = /hades_console=([A-Za-z0-9_-]+)/.exec(cookie)?.[1] ?? "";
+    const raw = /nexus_console=([A-Za-z0-9_-]+)/.exec(cookie)?.[1] ?? "";
     expect(raw.length).toBeGreaterThan(10);
     expect(proof?.session).not.toContain(raw);
   });
@@ -734,7 +734,7 @@ describe("kill switch and budget", () => {
 describe("failures say little", () => {
   it("answers an unexpected backend error with a fixed message", async () => {
     const cookie = await login();
-    backend.throwOnList = new Error("ENOENT /home/user/.hades/vault/keystore.json");
+    backend.throwOnList = new Error("ENOENT /home/user/.nexus/vault/keystore.json");
     const r = await get("/", cookie);
     expect(r.status).toBe(500);
     expect(r.text).toContain("internal error");

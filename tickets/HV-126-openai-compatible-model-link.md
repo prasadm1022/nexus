@@ -23,7 +23,7 @@ self-hosted model cannot be the company's brain.
 
 - [ ] `config.model` becomes a discriminated union of `anthropic` and `openai-compatible` (with
       `baseUrl`), validated with zod; the default is unchanged
-- [ ] `hades model show` and `hades model set` write the config (`--provider`, `--base-url`,
+- [ ] `nexus model show` and `nexus model set` write the config (`--provider`, `--base-url`,
       `--model`, `--secret <handle>`); no secret is ever read from argv
 - [ ] A secret can be stored in the vault by handle, through a vaultd route, audited, and the
       daemon's scrubber learns the value (a second process writing the vault does not)

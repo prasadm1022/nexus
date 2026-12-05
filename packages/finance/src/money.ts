@@ -3,7 +3,7 @@
  * shape exist only at the boundary (`toMinor`, `fromMinor`, `formatMoney`, `parseDecimal`).
  * There is no floating point anywhere in this package.
  */
-import { Money } from "@hades/schemas";
+import { Money } from "@nexus/schemas";
 import { LedgerError } from "./errors";
 
 /** Largest absolute amount the ledger accepts on one line: 10^38 minor units. */

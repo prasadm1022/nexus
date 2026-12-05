@@ -1,5 +1,5 @@
 /**
- * The real thing: separate `hades` processes, a real vaultd started by `hades vault start` as a
+ * The real thing: separate `nexus` processes, a real vaultd started by `nexus vault start` as a
  * detached child, the production key derivation, and a passphrase that only ever travels on a pipe.
  * Slow on purpose (a few seconds of Argon2id per unlock); one test walks the whole path.
  */
@@ -8,9 +8,9 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
-import { ExitCode, HadesConfig } from "../src";
+import { ExitCode, NexusConfig } from "../src";
 import { readDaemonState, pidAlive } from "../src/state";
-import { PASS, hades, makeHome } from "./helpers";
+import { PASS, nexus, makeHome } from "./helpers";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const MAIN = resolve(here, "../src/main.ts");
@@ -54,7 +54,7 @@ afterAll(async () => {
   h.cleanup();
 });
 
-describe("hades as separate processes", () => {
+describe("nexus as separate processes", () => {
   it("init, start vaultd, goal, approve, kill, audit and stop, through real sockets", async () => {
     // init with the production key derivation; the recovery key comes out once
     const init = await cli(["init", "--passphrase-stdin", "--json"], PASS);
@@ -63,7 +63,7 @@ describe("hades as separate processes", () => {
     expect(recovery).toMatch(/^[0-9A-Z]{4}(-[0-9A-Z]{4}){8}$/);
     expect(init.out.split(recovery)).toHaveLength(2);
     expect(init.err).toBe("");
-    const cfg = HadesConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8")));
+    const cfg = NexusConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8")));
     expect((await cli(["init", "--passphrase-stdin"], PASS)).code).toBe(ExitCode.failure);
     expect((await cli(["vault", "status"])).code).toBe(ExitCode.unavailable);
 
@@ -106,7 +106,7 @@ describe("hades as separate processes", () => {
     expect(piped.err).toContain("person at a terminal");
 
     // a person at a terminal (this process stands in for one) approves it with the passphrase
-    const ok = await hades(h.home, ["approve", cardId], {
+    const ok = await nexus(h.home, ["approve", cardId], {
       io: { interactive: true, secrets: [PASS] },
       ctx: { testKdf: undefined },
     });
@@ -118,7 +118,7 @@ describe("hades as separate processes", () => {
     expect((await cli(["kill", "--reason", "e2e"])).code).toBe(0);
     expect((await cli(["status"])).out).toContain("ENGAGED");
     expect((await cli(["kill", "reset"], PASS)).code).toBe(ExitCode.denied);
-    const reset = await hades(h.home, ["kill", "reset"], {
+    const reset = await nexus(h.home, ["kill", "reset"], {
       io: { interactive: true, secrets: [PASS] },
       ctx: { testKdf: undefined },
     });

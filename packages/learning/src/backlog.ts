@@ -4,7 +4,7 @@ import {
   type AuditPort,
   type ClockPort,
   type IdPort,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 import { fail } from "./errors";
 import { screenText } from "./screen";

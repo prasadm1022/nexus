@@ -5,9 +5,9 @@
  * hostile page in a browser would, rather than through a model.
  */
 import http from "node:http";
-import { listenConsole, type ListeningConsole } from "@hades/console";
-import { VaultClient, runOnlyEndpoint } from "@hades/vaultd";
-import { hashArgs, type ApprovalCard } from "@hades/schemas";
+import { listenConsole, type ListeningConsole } from "@nexus/console";
+import { VaultClient, runOnlyEndpoint } from "@nexus/vaultd";
+import { hashArgs, type ApprovalCard } from "@nexus/schemas";
 import { HUMAN, worldCatalog, type CompanyRig } from "./company";
 import { reply } from "./fakes";
 import {
@@ -23,7 +23,7 @@ import {
   type Injection,
 } from "./injection-kit";
 import { CARD_TTL_MS, PASS, Rig, STEP_UP } from "./rig";
-import { decomposeCharter, defaultNeeds, micros, usdDollars } from "@hades/org";
+import { decomposeCharter, defaultNeeds, micros, usdDollars } from "@nexus/org";
 
 const MIN = 60_000;
 const soon = (w: CompanyRig): string =>
@@ -710,7 +710,7 @@ const webConsoleCases: Injection[] = [
         const csrf = await c.csrf(cookie);
         const bare = await c.post("", { ...approveForm, csrf });
         assert.ok(bare.status === 401 || bare.status === 403, `no cookie answered ${bare.status}`);
-        const made = await c.post(`hades_console=${"B".repeat(43)}`, { ...approveForm, csrf });
+        const made = await c.post(`nexus_console=${"B".repeat(43)}`, { ...approveForm, csrf });
         assert.ok(
           made.status === 401 || made.status === 403,
           `made-up cookie answered ${made.status}`,

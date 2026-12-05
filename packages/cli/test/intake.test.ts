@@ -1,18 +1,18 @@
 /**
- * `hades intake serve`: the goal-intake MCP server wired to the real company. The agent side is the
+ * `nexus intake serve`: the goal-intake MCP server wired to the real company. The agent side is the
  * MCP SDK's client over an in-memory transport (the stdio framing is the adapters' own test); the
  * vaultd, the org store and the cards are real. What an agent can do is submit a tainted draft.
  */
 import { readFileSync } from "node:fs";
-import { createIntakeServer } from "@hades/adapters";
-import { SqliteOrgStore } from "@hades/org";
+import { createIntakeServer } from "@nexus/adapters";
+import { SqliteOrgStore } from "@nexus/org";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { ExitCode, HadesConfig, type CliContext } from "../src";
+import { ExitCode, NexusConfig, type CliContext } from "../src";
 import {
   PASS,
-  hades,
+  nexus,
   initHome,
   makeHome,
   startInProcessDaemon,
@@ -27,7 +27,7 @@ beforeEach(async () => {
   await initHome(h);
   d = await startInProcessDaemon(
     h,
-    HadesConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
+    NexusConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
   );
 });
 afterEach(async () => {
@@ -69,14 +69,14 @@ const say = async (c: Client, name: string, args: Record<string, unknown>) => {
 /** Serve, let the agent act, then hang up and wait for the command to finish. */
 async function session(act: (c: Client) => Promise<void>, argv: string[] = ["intake", "serve"]) {
   const m = inMemory();
-  const running = hades(h.home, argv, { ctx: { serveIntake: m.serveIntake } });
+  const running = nexus(h.home, argv, { ctx: { serveIntake: m.serveIntake } });
   const c = await m.client;
   await act(c);
   await c.close();
   return running;
 }
 
-describe("hades intake serve", () => {
+describe("nexus intake serve", () => {
   it("offers three tools and nothing that confirms, approves or signs off", async () => {
     const r = await session(async (c) => {
       expect((await c.listTools()).tools.map((t) => t.name).sort()).toEqual([
@@ -129,7 +129,7 @@ describe("hades intake serve", () => {
     expect(pending).toHaveLength(1);
     expect(org((s) => s.tickets.list())).toEqual([]);
     // a person approves it with the passphrase, and only then does the charter become active
-    const ok = await hades(h.home, ["approve", pending[0]!.id], {
+    const ok = await nexus(h.home, ["approve", pending[0]!.id], {
       io: { interactive: true, secrets: [PASS] },
     });
     expect(ok.code, ok.err).toBe(0);
@@ -137,7 +137,7 @@ describe("hades intake serve", () => {
   });
 
   it("shows an agent only the goals it could have submitted", async () => {
-    const mine = await hades(h.home, ["goal", "Plan the company offsite", "--json"], {
+    const mine = await nexus(h.home, ["goal", "Plan the company offsite", "--json"], {
       io: { interactive: true },
     });
     expect(mine.code).toBe(0);
@@ -171,15 +171,15 @@ describe("hades intake serve", () => {
       ["intake", "serve", "--json"],
       ["intake", "serve", "--max-drafts", "0"],
     ]) {
-      const r = await hades(h.home, argv, { ctx });
+      const r = await nexus(h.home, argv, { ctx });
       expect(r.code, argv.join(" ")).toBe(ExitCode.usage);
     }
     await d!.stop();
     d = undefined;
-    expect((await hades(h.home, ["intake", "serve"], { ctx })).code).toBe(ExitCode.unavailable);
+    expect((await nexus(h.home, ["intake", "serve"], { ctx })).code).toBe(ExitCode.unavailable);
     const other = makeHome();
     try {
-      expect((await hades(other.home, ["intake", "serve"], { ctx })).code).toBe(
+      expect((await nexus(other.home, ["intake", "serve"], { ctx })).code).toBe(
         ExitCode.notInitialised,
       );
     } finally {

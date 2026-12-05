@@ -1,14 +1,14 @@
 /**
- * `hades audit check`: the QA pack's deterministic checks, run against the real vault and the real
- * company in this home. The checks themselves are `@hades/packs` (`runAuditChecks`): plain code,
+ * `nexus audit check`: the QA pack's deterministic checks, run against the real vault and the real
+ * company in this home. The checks themselves are `@nexus/packs` (`runAuditChecks`): plain code,
  * no model, no network, no option to skip or reconfigure one. This file only builds their sources
  * from the vault's audit log, the org store and the ledger snapshot, read-only, and adds vaultd's
  * own `receiptCoverage` on top of the receipts check. It can make a check stricter and never
  * weaker: a coverage problem fails the receipts check, and nothing here removes a problem.
  */
 import { existsSync, lstatSync, readFileSync } from "node:fs";
-import { Ledger, trialBalance } from "@hades/finance";
-import { SqliteOrgStore } from "@hades/org";
+import { Ledger, trialBalance } from "@nexus/finance";
+import { SqliteOrgStore } from "@nexus/org";
 import {
   auditExitCode,
   runAuditChecks,
@@ -19,10 +19,10 @@ import {
   type ExternalWrite,
   type ReceiptRecord,
   type TrialBalanceRow,
-} from "@hades/packs";
-import { ActionClass, isReserved, type AuditEntry } from "@hades/schemas";
-import type { Vault } from "@hades/vault";
-import { receiptCoverage, type CoverageReport } from "@hades/vaultd";
+} from "@nexus/packs";
+import { ActionClass, isReserved, type AuditEntry } from "@nexus/schemas";
+import type { Vault } from "@nexus/vault";
+import { receiptCoverage, type CoverageReport } from "@nexus/vaultd";
 import { ExitCode } from "./exit";
 import { clean } from "./io";
 

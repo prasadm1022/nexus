@@ -8,7 +8,7 @@ import {
   BLOCK_END,
   LinkError,
   codexToml,
-  hadesMcpEntry,
+  nexusMcpEntry,
   instructionBlock,
   isAgentTarget,
   mergeInstructionBlock,
@@ -19,8 +19,8 @@ const SELF = {
   command: "C:\\Program Files\\nodejs\\node.exe",
   args: ["--import", "tsx", "C:\\repo\\packages\\cli\\src\\main.ts"],
 };
-const HOME = "C:\\Users\\a person\\hades";
-const entry = hadesMcpEntry(SELF, HOME);
+const HOME = "C:\\Users\\a person\\nexus";
+const entry = nexusMcpEntry(SELF, HOME);
 
 describe("the MCP entry", () => {
   it("launches this program again as the intake server for this home", () => {
@@ -36,7 +36,7 @@ describe("the MCP entry", () => {
         "serve",
       ],
       // A client that filters environment blocks still reaches the same vault from the flag.
-      env: { HADES_HOME: HOME },
+      env: { NEXUS_HOME: HOME },
     });
   });
 
@@ -56,7 +56,7 @@ describe("the instruction block", () => {
   const block = instructionBlock();
 
   it("states the routing rule and the door that is not open", () => {
-    expect(block).toContain("Work goes through the Hades vault");
+    expect(block).toContain("Work goes through the Nexus vault");
     expect(block).toContain("submit_goal");
     expect(block).toContain("DRAFT");
     expect(block).toContain("goal_status");
@@ -76,7 +76,7 @@ describe("merging .mcp.json", () => {
   it("creates the document when there is none", () => {
     const r = mergeMcpJson(undefined, entry);
     expect(r.changed).toBe(true);
-    expect(JSON.parse(r.text)).toEqual({ mcpServers: { hades: entry } });
+    expect(JSON.parse(r.text)).toEqual({ mcpServers: { nexus: entry } });
     expect(r.text.endsWith("\n")).toBe(true);
   });
 
@@ -89,7 +89,7 @@ describe("merging .mcp.json", () => {
     const r = mergeMcpJson(existing, entry);
     const doc = JSON.parse(r.text);
     expect(doc.something).toEqual([1, 2]);
-    expect(Object.keys(doc.mcpServers).sort()).toEqual(["hades", "other"]);
+    expect(Object.keys(doc.mcpServers).sort()).toEqual(["nexus", "other"]);
     expect(doc.mcpServers.other).toEqual({ command: "x" });
   });
 
@@ -102,15 +102,15 @@ describe("merging .mcp.json", () => {
 
   it("updates a stale entry of its own name", () => {
     const stale = mergeMcpJson(
-      JSON.stringify({ mcpServers: { hades: { command: "old" } } }),
+      JSON.stringify({ mcpServers: { nexus: { command: "old" } } }),
       entry,
     );
     expect(stale.changed).toBe(true);
-    expect(JSON.parse(stale.text).mcpServers.hades).toEqual(entry);
+    expect(JSON.parse(stale.text).mcpServers.nexus).toEqual(entry);
   });
 
   it("treats an empty file as absent", () => {
-    expect(JSON.parse(mergeMcpJson("  \n", entry).text).mcpServers.hades).toEqual(entry);
+    expect(JSON.parse(mergeMcpJson("  \n", entry).text).mcpServers.nexus).toEqual(entry);
   });
 
   it.each([
@@ -119,7 +119,7 @@ describe("merging .mcp.json", () => {
     ["a string", '"a"'],
     ["a null", "null"],
     ["an mcpServers that is not an object", '{"mcpServers": []}'],
-    ["an mcpServers that is a string", '{"mcpServers": "hades"}'],
+    ["an mcpServers that is a string", '{"mcpServers": "nexus"}'],
   ])("refuses %s and keeps the existing text", (_what, existing) => {
     expect(() => mergeMcpJson(existing, entry)).toThrow(LinkError);
   });
@@ -166,10 +166,10 @@ describe("merging the instruction file", () => {
 describe("the Codex table", () => {
   it("is a TOML table with the entry, escaping backslashes and quotes", () => {
     const toml = codexToml(entry);
-    expect(toml.split("\n")[0]).toBe("[mcp_servers.hades]");
+    expect(toml.split("\n")[0]).toBe("[mcp_servers.nexus]");
     // A Windows path stays one string, and a space does not end it.
     expect(toml).toContain('command = "C:\\\\Program Files\\\\nodejs\\\\node.exe"');
-    expect(toml).toContain('"--home", "C:\\\\Users\\\\a person\\\\hades"');
-    expect(toml).toContain('env = { HADES_HOME = "C:\\\\Users\\\\a person\\\\hades" }');
+    expect(toml).toContain('"--home", "C:\\\\Users\\\\a person\\\\nexus"');
+    expect(toml).toContain('env = { NEXUS_HOME = "C:\\\\Users\\\\a person\\\\nexus" }');
   });
 });

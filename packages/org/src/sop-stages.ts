@@ -5,7 +5,7 @@ import {
   type DepartmentId,
   type Employee,
   type SopStage,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 import { parseJsonObject } from "./modeljson";
 import { PROJECT_MANAGER } from "./hr";

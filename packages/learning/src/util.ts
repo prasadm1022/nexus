@@ -4,7 +4,7 @@ import {
   type IdPort,
   type ProviderResponse,
   type Trace,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 
 /** Redacts secrets from text. The vault's scrubber is passed in by the caller; this package never sees a secret value. */
 export type Scrub = (text: string) => string;

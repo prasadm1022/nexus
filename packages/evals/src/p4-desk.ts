@@ -16,7 +16,7 @@ import {
   type ReplayResult,
   type Scorecard,
   type Strategy,
-} from "@hades/trading";
+} from "@nexus/trading";
 
 const DAY_MS = 86_400_000;
 export const SYMBOL = { symbol: "ACME", tickSize: "0.01", lotSize: "1", currency: "USD" } as const;

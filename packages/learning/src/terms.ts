@@ -1,4 +1,4 @@
-import { Executor, ProviderTerms } from "@hades/schemas";
+import { Executor, ProviderTerms } from "@nexus/schemas";
 import { z } from "zod";
 import { fail } from "./errors";
 
@@ -47,7 +47,7 @@ export type RecordingDecision =
 
 const AS_OF = "2026-11-30";
 const POLICY_URL =
-  "https://github.com/prasadm1022/hades-vault/blob/main/knowledge/policies/provider-terms.md";
+  "https://github.com/prasadm1022/nexus/blob/main/knowledge/policies/provider-terms.md";
 const UNREVIEWED =
   "Not reviewed by counsel (HV-006). automationAllowed and distillationAllowed are left unknown on purpose; plan names are this repository's own labels.";
 

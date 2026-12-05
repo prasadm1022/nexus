@@ -1,7 +1,7 @@
 /**
  * The console's recording format (`hades-vault-dashboard/src/data/log.ts`), writer and reader.
  *
- * The dashboard replays a recording with `VITE_HADES_SOURCE=log` through this codec, not through
+ * The dashboard replays a recording with `VITE_NEXUS_SOURCE=log` through this codec, not through
  * raw event objects: a header line, then one compact delta line per event. It drops `id`
  * (regenerated on read), stores `ts` as a delta, elides a repeated type, aliases the common keys
  * and back-references repeated strings. The format is deliberately duplicated here rather than

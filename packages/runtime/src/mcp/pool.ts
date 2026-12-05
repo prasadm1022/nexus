@@ -21,7 +21,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
-import { ActionClass, ToolSpec as ToolSpecSchema, type Taint, type ToolSpec } from "@hades/schemas";
+import { ActionClass, ToolSpec as ToolSpecSchema, type Taint, type ToolSpec } from "@nexus/schemas";
 import { AbortError, clip } from "../errors";
 import type { LocalTool, RegisteredTool, ToolExecResult } from "../tools/registry";
 
@@ -204,7 +204,7 @@ export class McpPool {
       stderr: "ignore",
     });
     const client = new Client(
-      { name: this.o.clientName ?? "hades-runtime", version: this.o.clientVersion ?? "0.0.0" },
+      { name: this.o.clientName ?? "nexus-runtime", version: this.o.clientVersion ?? "0.0.0" },
       { capabilities: {} },
     );
     const conn: Conn = { cfg, client, transport, closed: false };

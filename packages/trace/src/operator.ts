@@ -5,7 +5,7 @@
  * its own action arrive as data. `pause` and `speed` do not exist here on purpose: a real company
  * runs at its own pace, and HALT is the only stop.
  */
-import type { ApprovalCard } from "@hades/schemas";
+import type { ApprovalCard } from "@nexus/schemas";
 import type { TraceBus } from "./bus";
 import { roomCentre } from "./departments";
 import type { CompanyWatcher } from "./watch";
@@ -24,7 +24,7 @@ export interface OperatorDeps {
   /** Apply the decided org cards, so an approval changes the company, not only the vault. */
   reconcile?: (() => Promise<void>) | undefined;
   approver: string;
-  /** The vault passphrase, kept only while `hades trace` runs. */
+  /** The vault passphrase, kept only while `nexus trace` runs. */
   passphrase?: (() => string | undefined) | undefined;
   /** A seat's console department, for placing an effect. */
   deptOfSeat?: ((seatId: string) => string | undefined) | undefined;
@@ -129,15 +129,15 @@ export class Operator {
     let stepUp: unknown;
     if (state === "approved") {
       // Approving is a presence check. The passphrase never comes from the browser; it is the one
-      // `hades trace --passphrase-stdin` read when the person started the runtime.
+      // `nexus trace --passphrase-stdin` read when the person started the runtime.
       const passphrase = this.deps.passphrase?.();
       if (!passphrase) {
         return bad(
-          "approving from the dashboard needs the vault passphrase: start `hades trace --passphrase-stdin`",
+          "approving from the dashboard needs the vault passphrase: start `nexus trace --passphrase-stdin`",
           403,
         );
       }
-      stepUp = { method: "passphrase", passphrase, session: "hades-dashboard" };
+      stepUp = { method: "passphrase", passphrase, session: "nexus-dashboard" };
     }
 
     let card: ApprovalCard;

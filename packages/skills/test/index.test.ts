@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import * as api from "../src";
 
 /*
- * The public surface of @hades/skills. Other packages import only from the package root, so a
+ * The public surface of @nexus/skills. Other packages import only from the package root, so a
  * change here is a contract change: update this list on purpose, and the README with it.
  */
 const PUBLIC_VALUES = [

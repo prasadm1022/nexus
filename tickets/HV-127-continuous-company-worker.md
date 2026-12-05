@@ -14,7 +14,7 @@ depends_on:
 
 ## Goal
 
-A person confirms a charter and the company advances the work without them typing `hades run` for
+A person confirms a charter and the company advances the work without them typing `nexus run` for
 every ticket: a worker picks the ready tickets, runs each through the same gated loop, stops for a
 card or a veto, keeps going after a ticket that failed, and streams every stage to the console. That
 is the "work and learn continuously" half of the dashboard complement; today a confirmed charter's
@@ -22,7 +22,7 @@ tickets wait for a person, and `schedule run-due --run` only moves the SOP slots
 
 ## Acceptance criteria
 
-- [ ] `hades work [--max <n>] [--interval <s>]` selects ready tickets in dependency order and runs
+- [ ] `nexus work [--max <n>] [--interval <s>]` selects ready tickets in dependency order and runs
       them one at a time until none are ready, a limit is reached, the kill switch is engaged, or a
       card is waiting
 - [ ] A card or a veto parks the worker with exit 7 instead of spinning on the same ticket; a failed
@@ -42,7 +42,7 @@ tickets wait for a person, and `schedule run-due --run` only moves the SOP slots
 
 - Today: `run` runs one ticket; `schedule run-due --run` opens and runs the due SOP slots on a timer;
   a confirmed charter is broken into tickets by `reconcile` and then waits.
-- `hades trace` already streams the events (HV-070); the console re-boots on a reconnect but a seat
+- `nexus trace` already streams the events (HV-070); the console re-boots on a reconnect but a seat
   hired while a page is open is not drawn until a reload (a client-side limit recorded with the
   trace integration), so this ticket does not promise live staffing changes.
 - The worker must not become a way to approve: it can wait for a card and report it, never decide

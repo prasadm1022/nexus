@@ -17,7 +17,7 @@ Department-pack skills install in quarantine (no tools, no network) because only
 
 ## Acceptance criteria
 
-- [ ] `hades skills sign` signs a pack or skill directory with a key file the user supplies; the CLI never generates, stores or prints a signing key
+- [ ] `nexus skills sign` signs a pack or skill directory with a key file the user supplies; the CLI never generates, stores or prints a signing key
 - [ ] Signed pack skills install at team level after the scanner and signature checks, and a run's token gains the skill's grant layer, narrowed by the department ceiling
 - [ ] An unsigned or revoked skill stays in quarantine and yields no grants (test)
 - [ ] The CLI README documents the workflow and the risk of a leaked signing key

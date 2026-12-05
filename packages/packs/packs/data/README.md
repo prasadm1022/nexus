@@ -17,7 +17,7 @@ aggregates and report on how fit a dataset is. They change nothing and show no o
 
 ## The ceiling still has write classes
 
-The Data ceiling in `@hades/org` is `fs.*` and `data.*` with `read` and `write-local`, plus `net.fetch`.
+The Data ceiling in `@nexus/org` is `fs.*` and `data.*` with `read` and `write-local`, plus `net.fetch`.
 The pack never uses the write classes, but the ticket asks for a ceiling with no write classes, and
 that is a change to `packages/org/src/departments.ts`, which this package does not own. Until it is
 made, read-only holds because of the role template and the skills, which a test checks, and not
@@ -25,7 +25,7 @@ because the ceiling forbids more.
 
 ## Sub-teams
 
-The tickets name an analytics engineer and a data-quality analyst. The Data roster in `@hades/org`
+The tickets name an analytics engineer and a data-quality analyst. The Data roster in `@nexus/org`
 has one analyst role, so they are two skills of `data-analyst`.
 
 ## Tools the pack assumes

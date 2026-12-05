@@ -9,8 +9,8 @@ import {
   Sha256Hex,
   SkillLevel,
   SkillManifest,
-} from "@hades/schemas";
-import { EvalCheck, SkillSignature } from "@hades/skills";
+} from "@nexus/schemas";
+import { EvalCheck, SkillSignature } from "@nexus/skills";
 import { z } from "zod";
 
 /*

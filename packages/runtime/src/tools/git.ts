@@ -356,7 +356,7 @@ export interface GitToolOptions {
 export function createGitTool(o: GitToolOptions = {}): LocalTool {
   const run = o.run ?? nodeCommandRunner;
   let guardOk = false; // the version check passes once per tool; a failure is asked again next call
-  const identity = o.identity ?? { name: "Hades Agent", email: "agent@hades.invalid" };
+  const identity = o.identity ?? { name: "Nexus Agent", email: "agent@nexus.invalid" };
   const timeoutMs = o.timeoutMs ?? 60_000;
   const maxChars = o.maxOutputChars ?? 100_000;
 

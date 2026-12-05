@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { Lesson } from "@hades/schemas";
+import { Lesson } from "@nexus/schemas";
 import {
   ManualClock,
   PaperBroker,
@@ -140,7 +140,7 @@ describe("paper only: nothing here can route a live order", () => {
       for (const spec of specs) {
         expect(
           spec !== undefined &&
-            (spec.startsWith("./") || spec === "zod" || spec === "@hades/schemas"),
+            (spec.startsWith("./") || spec === "zod" || spec === "@nexus/schemas"),
           `${f} imports ${spec}`,
         ).toBe(true);
       }

@@ -5,7 +5,7 @@ import {
   type Charter,
   type Evidence,
   type Id,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { OrgCards } from "./cards";
 import { audit, logDecision, nowIso, type OrgDeps } from "./context";
 import { DEPARTMENTS } from "./departments";

@@ -1,19 +1,19 @@
-# @hades/org
+# @nexus/org
 
 The company: departments, employees and teams, goal intake and charters, routing, ticket
 decomposition, HR, the SOP engine, budgets, conflicts, vetoes and sign-off. It decides who does
 what and under which limits; it never executes a tool, holds a secret, or approves anything for the
-user. Everything outside the package is a port from `@hades/schemas` (approvals, tokens, the agent
+user. Everything outside the package is a port from `@nexus/schemas` (approvals, tokens, the agent
 runner, audit, clock, ids, an optional model), so the package imports no other implementation.
 
 Status: first public release (v3.0.0), no external security review. Do not describe it as production-ready.
 
 ## Public API
 
-Import only from `@hades/org`.
+Import only from `@nexus/org`.
 
 ```ts
-import { createOrg, MemoryOrgStore, SqliteOrgStore, RoleRegistry, SopRegistry } from "@hades/org";
+import { createOrg, MemoryOrgStore, SqliteOrgStore, RoleRegistry, SopRegistry } from "@nexus/org";
 
 const org = createOrg(
   { store: new SqliteOrgStore(path), clock, ids, approvals, audit, tokens, runner, model, lessons },
@@ -107,7 +107,7 @@ Simulated or not exercised here:
 - Charter drafting and routing assistance use a scripted `ModelPort`; with a real model the text
   quality is unmeasured. The deterministic fallbacks are what the tests cover most.
 - The built-in role templates are a small set so the loop runs end to end. Rich templates, skills
-  and department-specific SOP definitions come from `@hades/packs`.
+  and department-specific SOP definitions come from `@nexus/packs`.
 - Only wave-1 departments (week 14) are available by default; later departments exist as data and
   their rosters need templates from packs before HR can staff them.
 

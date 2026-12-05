@@ -1,7 +1,7 @@
 # Treasury and Trading pack (paper only)
 
 A research desk, a paper execution desk with a risk officer, a quant cell and a treasury cash view,
-as two roles: `trader` and `risk-analyst` (the Treasury roster in `@hades/org` is `project-manager`,
+as two roles: `trader` and `risk-analyst` (the Treasury roster in `@nexus/org` is `project-manager`,
 `trader`, `risk-analyst`). **Nothing here routes a live order** (security invariant 9). Not financial
 advice; no external review. Scripted tests show the machinery runs and say nothing
 about whether any strategy works.
@@ -74,13 +74,13 @@ Nothing here changes a mode.
 `market.bars`, `market.quality`, `paper.portfolio`, `paper.scorecard`, `paper.risk.check`,
 `paper.reconcile`, `paper.clock`, `paper.live-gates` (read); `paper.replay` (read, write-local);
 `paper.order.place`, `paper.order.cancel` (write-local); `fs.*` as listed in the role files. None
-exists in the runtime yet; `@hades/trading` is the engine they would call. An absent tool is
+exists in the runtime yet; `@nexus/trading` is the engine they would call. An absent tool is
 unavailable, never a wider grant.
 
 ## Real and simulated
 
 Real: the data, the loader checks, SOPs through the real SOP engine, the real `LessonBook` and the
-`@hades/trading` settlement helpers and live-gate ids in the tests. Simulated or absent: the tools,
+`@nexus/trading` settlement helpers and live-gate ids in the tests. Simulated or absent: the tools,
 any model, market data, and fills (modelled, with slippage and fees as assumptions).
 
 ## Known gaps

@@ -4,7 +4,7 @@
  * Two files are written from the same tail of the bus:
  *
  *   <to>            the dashboard's NDJSON: one header line, then one compact delta per event,
- *                   read by `VITE_HADES_SOURCE=log` and `VITE_LOG_URL=<to>`
+ *                   read by `VITE_NEXUS_SOURCE=log` and `VITE_LOG_URL=<to>`
  *   <to minus .jsonl>.events.jsonl
  *                   plain JSONL, one `TraceEvent` per line, for inspecting or diffing a recording
  *

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { RunEvent } from "@hades/runtime";
-import type { Taint } from "@hades/schemas";
+import type { RunEvent } from "@nexus/runtime";
+import type { Taint } from "@nexus/schemas";
 import { TraceBus } from "../src/bus";
 import { createRunTraceSink, type SeatRef } from "../src/runsink";
 import type { TraceEvent } from "../src/events";

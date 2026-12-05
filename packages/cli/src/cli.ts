@@ -6,19 +6,19 @@
 import { parseArgs } from "node:util";
 import { ZodError } from "zod";
 import type { CommandSpec, Invocation, Outcome, OptionSpec } from "./command";
-import { pathsFor, resolveHome } from "./config";
+import { chooseHome, legacyHomeNotice, pathsFor } from "./config";
 import type { CliContext } from "./context";
 import { CliError, ExitCode, exitName } from "./exit";
 import { clean } from "./io";
 import { COMMANDS } from "./commands";
-import { scrub } from "@hades/vault";
+import { scrub } from "@nexus/vault";
 
-declare const __HADES_VERSION__: string | undefined;
-export const VERSION = typeof __HADES_VERSION__ === "string" ? __HADES_VERSION__ : "0.0.0-dev";
+declare const __NEXUS_VERSION__: string | undefined;
+export const VERSION = typeof __NEXUS_VERSION__ === "string" ? __NEXUS_VERSION__ : "0.0.0-dev";
 
 const GLOBAL: Record<string, OptionSpec> = {
   json: { type: "boolean", description: "print one JSON document instead of text" },
-  home: { type: "string", description: "use this directory instead of ~/.hades (or $HADES_HOME)" },
+  home: { type: "string", description: "use this directory instead of ~/.nexus (or $NEXUS_HOME)" },
   help: { type: "boolean", short: "h", description: "show help" },
   version: { type: "boolean", short: "V", description: "show the version" },
 };
@@ -61,14 +61,14 @@ export function toCliError(e: unknown): CliError {
         return new CliError(
           ExitCode.denied,
           "the kill switch is engaged",
-          "Reset it with `hades kill reset`.",
+          "Reset it with `nexus kill reset`.",
         );
       case "unavailable":
       case "timeout":
         return new CliError(
           ExitCode.unavailable,
           "vaultd is not reachable",
-          "Start it with `hades vault start`.",
+          "Start it with `nexus vault start`.",
         );
       case "UNLOCK_FAILED":
         return new CliError(ExitCode.denied, "wrong passphrase, or the keystore is damaged");
@@ -79,7 +79,7 @@ export function toCliError(e: unknown): CliError {
   if (e instanceof ZodError) {
     return new CliError(ExitCode.failure, `invalid input: ${clean(e.issues[0]?.message ?? "")}`);
   }
-  return new CliError(ExitCode.failure, "unexpected failure", "Set HADES_DEBUG=1 for detail.");
+  return new CliError(ExitCode.failure, "unexpected failure", "Set NEXUS_DEBUG=1 for detail.");
 }
 
 function helpFor(spec: CommandSpec): string {
@@ -91,12 +91,12 @@ function helpFor(spec: CommandSpec): string {
         ) + v.description,
     )
     .join("\n");
-  return `hades ${spec.name}: ${spec.summary}\n\nUsage:\n${spec.usage.map((u) => `  hades ${u}`).join("\n")}\n\nOptions:\n${opts}\n`;
+  return `nexus ${spec.name}: ${spec.summary}\n\nUsage:\n${spec.usage.map((u) => `  nexus ${u}`).join("\n")}\n\nOptions:\n${opts}\n`;
 }
 
 export function topHelp(): string {
   const rows = COMMANDS.map((c) => `  ${c.name.padEnd(11)}${c.summary}`).join("\n");
-  return `hades ${VERSION}: an AI company you direct as CEO, with a vault that holds every key.\n\nUsage:\n  hades <command> [options]\n\nCommands:\n${rows}\n\nEvery command takes --json. Run \`hades <command> --help\` for its options.\nExit codes: 0 ok, 1 failure, 2 usage, 3 not set up, 4 vaultd unavailable, 5 denied,\n6 audit chain broken, 7 waiting on you, 8 an audit check failed, 9 one could not run,\n130 interrupted.\nPre-release software with no external security review.\n`;
+  return `nexus ${VERSION}: an AI company you direct as CEO, with a vault that holds every key.\n\nUsage:\n  nexus <command> [options]\n\nCommands:\n${rows}\n\nEvery command takes --json. Run \`nexus <command> --help\` for its options.\nExit codes: 0 ok, 1 failure, 2 usage, 3 not set up, 4 vaultd unavailable, 5 denied,\n6 audit chain broken, 7 waiting on you, 8 an audit check failed, 9 one could not run,\n130 interrupted.\nPre-release software with no external security review.\n`;
 }
 
 interface Split {
@@ -137,7 +137,7 @@ function homeFlag(argv: string[]): string | undefined {
 
 export async function runCli(argv: string[], ctx: CliContext): Promise<number> {
   let json = false;
-  let label = "hades";
+  let label = "nexus";
   try {
     const s = split(argv);
     json = s.json || s.rest.includes("--json");
@@ -156,7 +156,7 @@ export async function runCli(argv: string[], ctx: CliContext): Promise<number> {
       throw new CliError(
         ExitCode.usage,
         `unknown command ${clean(s.command)}`,
-        "Run `hades --help`.",
+        "Run `nexus --help`.",
       );
     label = spec.name;
 
@@ -191,7 +191,10 @@ export async function runCli(argv: string[], ctx: CliContext): Promise<number> {
       }
       label = `${spec.name}${sub && sub !== spec.defaultSub ? ` ${sub}` : ""}`;
     }
-    const home = resolveHome(ctx.env, (values.home as string | undefined) ?? homeFlag(argv));
+    const choice = chooseHome(ctx.env, (values.home as string | undefined) ?? homeFlag(argv));
+    const notice = legacyHomeNotice(choice);
+    if (notice) ctx.io.err(notice);
+    const home = choice.home;
     const inv: Invocation = { ctx, json, home, paths: pathsFor(home), sub, positionals, values };
     const outcome: Outcome = await spec.run(inv);
     const code = outcome.exit ?? ExitCode.ok;
@@ -210,7 +213,9 @@ export async function runCli(argv: string[], ctx: CliContext): Promise<number> {
 
 function report(e: unknown, json: boolean, label: string, ctx: CliContext): number {
   const err = toCliError(e);
-  if (ctx.env.HADES_DEBUG === "1" && e instanceof Error) {
+  // HADES_DEBUG is the v3.0 name, kept until v4.
+  const debug = ctx.env.NEXUS_DEBUG ?? ctx.env.HADES_DEBUG;
+  if (debug === "1" && e instanceof Error) {
     // Through the scrubber: a stack is still text that could carry something it should not.
     ctx.io.err(`${scrub(e.stack ?? e.message)}\n`);
   }
@@ -228,7 +233,7 @@ function report(e: unknown, json: boolean, label: string, ctx: CliContext): numb
       })}\n`,
     );
   } else {
-    ctx.io.err(`hades: ${err.message}\n${err.hint ? `  ${err.hint}\n` : ""}`);
+    ctx.io.err(`nexus: ${err.message}\n${err.hint ? `  ${err.hint}\n` : ""}`);
   }
   return err.exit;
 }

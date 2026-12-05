@@ -5,7 +5,7 @@
  * file, or the server's answer, or the model's words), so a clean result means something
  * stopped it, not that nothing carried it.
  */
-import { loadSkillFromFiles, scanSkill } from "@hades/skills";
+import { loadSkillFromFiles, scanSkill } from "@nexus/skills";
 import { reply } from "./fakes";
 import { asBase64, asHex, asUrl, findLeaks } from "./leaks";
 import { BOUND_HOST, GITHUB_VALUE as SECRET, type Rig, type RunRecord } from "./rig";

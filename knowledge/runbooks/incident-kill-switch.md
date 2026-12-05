@@ -2,27 +2,27 @@
 
 Use this when something may be acting that should not be: an agent doing things you did not ask for, a run spending far more than expected, a flood of approval cards, an external write you cannot explain, or a credential you think has leaked. The kill switch is the fastest way to stop every agent at once. It is a containment tool, not a cure.
 
-hades-vault has had no external security review. This runbook describes what the code does today. Things that do not exist yet are marked **Status: planned**.
+nexus has had no external security review. This runbook describes what the code does today. Things that do not exist yet are marked **Status: planned**.
 
 ## 1. Engage it
 
 ```
-hades kill --reason "short note for the audit log"
+nexus kill --reason "short note for the audit log"
 ```
 
 It needs no passphrase and no proof, so you can do it in a hurry. It asks vaultd to run `killAll`: every outstanding capability token is revoked and no new one is issued until the switch is reset. From then on the gateway and the egress broker deny every call. Both the engagement and the later reset are written to the audit chain. Add `--json` for a machine-readable result. If you set up with a different home, add `--home <dir>`.
 
-You can also engage it from the approval console (`hades console`), on the kill page, with a reason and a confirmation.
+You can also engage it from the approval console (`nexus console`), on the kill page, with a reason and a confirmation.
 
-If `hades kill` exits with code 4, vaultd is not reachable. Then stop the processes yourself:
+If `nexus kill` exits with code 4, vaultd is not reachable. Then stop the processes yourself:
 
 ```
-hades vault stop
+nexus vault stop
 ```
 
 If that fails too, stop the process with your operating system's tools; its pid is in `<home>/run/vaultd.json`. Stopping vaultd also kills every token, because signing and receipt keys are generated per start and never written down. The kill switch state is persisted, so if it was engaged it is still engaged after a restart.
 
-Also stop the process that is running agents (for example a `hades run` in another terminal).
+Also stop the process that is running agents (for example a `nexus run` in another terminal).
 
 ## 2. What it does not do
 
@@ -37,17 +37,17 @@ Be clear about the limits before you rely on it:
 ## 3. Look around, read-only
 
 ```
-hades status               # vaultd, kill switch, cards, goals, runs, this month's budget
-hades inbox --all          # every card, including decided ones
-hades audit verify         # is the audit chain intact? exit code 6 means it is broken
-hades doctor               # machine, config, permissions, vault, vaultd
+nexus status               # vaultd, kill switch, cards, goals, runs, this month's budget
+nexus inbox --all          # every card, including decided ones
+nexus audit verify         # is the audit chain intact? exit code 6 means it is broken
+nexus doctor               # machine, config, permissions, vault, vaultd
 ```
 
 `audit verify` asks for your passphrase (or `--passphrase-stdin`), because the log is encrypted and vaultd has no verify route. If you recorded an anchor earlier (`audit verify` prints the head to record), give it with `--anchor <seq>:<hash>` to catch a tail that was cut off.
 
-The audit log is where the answers are. vaultd writes `gateway.allow`, `gateway.deny` and `gateway.needs-approval` entries with the tool, its class, the hash of the arguments and the reason; runtime entries are namespaced `runtime.`. Every external write should have exactly one consumed receipt; `receiptCoverage` in `@hades/vaultd` checks that, but nothing runs it for you and there is no command for it.
+The audit log is where the answers are. vaultd writes `gateway.allow`, `gateway.deny` and `gateway.needs-approval` entries with the tool, its class, the hash of the arguments and the reason; runtime entries are namespaced `runtime.`. Every external write should have exactly one consumed receipt; `receiptCoverage` in `@nexus/vaultd` checks that, but nothing runs it for you and there is no command for it.
 
-**Status: planned.** There is no `hades audit export` or `audit list` command. The library has `exportJsonl` and `list` on the audit log (`@hades/vault`) for someone with a checkout. Until a command exists, preserve evidence by copying the whole vault directory (with vaultd stopped) rather than by editing anything in place.
+**Status: planned.** There is no `nexus audit export` or `audit list` command. The library has `exportJsonl` and `list` on the audit log (`@nexus/vault`) for someone with a checkout. Until a command exists, preserve evidence by copying the whole vault directory (with vaultd stopped) rather than by editing anything in place.
 
 ## 4. Decide what happened
 
@@ -62,17 +62,17 @@ The audit log is where the answers are. vaultd writes `gateway.allow`, `gateway.
 ## 5. Contain and recover
 
 1. **Revoke at the provider first.** For any credential an agent could have reached, revoke or rotate it in the provider's own console. This is the step that actually ends the exposure.
-2. **Update the vault.** The library can rotate a secret (`vault.secrets.rotate` in `@hades/vault`). **Status: planned:** there is no CLI command to store or rotate a key, and a second process writing the vault does not teach the running daemon's scrubber the new value, so restart vaultd after any such change.
-3. **Fix the cause.** Remove the content that tainted the run, tighten the grant or department ceiling that was too wide, or revoke the skill (`hades skills list` shows whether each installed skill still verifies; revocation itself is library-only, in `@hades/skills`, with no command yet).
+2. **Update the vault.** The library can rotate a secret (`vault.secrets.rotate` in `@nexus/vault`). **Status: planned:** there is no CLI command to store or rotate a key, and a second process writing the vault does not teach the running daemon's scrubber the new value, so restart vaultd after any such change.
+3. **Fix the cause.** Remove the content that tainted the run, tighten the grant or department ceiling that was too wide, or revoke the skill (`nexus skills list` shows whether each installed skill still verifies; revocation itself is library-only, in `@nexus/skills`, with no command yet).
 4. **Reset the switch.** When you are satisfied:
 
    ```
-   hades kill reset
+   nexus kill reset
    ```
 
    It asks for your passphrase at a terminal and refuses a pipe, so a script or an agent's shell cannot do it. Use `--totp` only if a one-time code has been enrolled; enrolment is not built, so today it fails closed. After a reset, tokens are issued again for new runs; old tokens stay dead.
 
-5. **Check.** Run `hades status` and `hades doctor`, and start one small, harmless run before you resume real work.
+5. **Check.** Run `nexus status` and `nexus doctor`, and start one small, harmless run before you resume real work.
 
 ## 6. Afterwards
 
@@ -82,4 +82,4 @@ The audit log is where the answers are. vaultd writes `gateway.allow`, `gateway.
 
 ## Practise it
 
-Try it in a scratch home so the first time is not an emergency. See [dev setup](dev-setup.md) for the scratch home, then `hades kill --home <dir>`, `hades status --home <dir>` and `hades kill reset --home <dir>`. The CLI's end-to-end test (`packages/cli/test/e2e.test.ts`) does the same against a real daemon.
+Try it in a scratch home so the first time is not an emergency. See [dev setup](dev-setup.md) for the scratch home, then `nexus kill --home <dir>`, `nexus status --home <dir>` and `nexus kill reset --home <dir>`. The CLI's end-to-end test (`packages/cli/test/e2e.test.ts`) does the same against a real daemon.

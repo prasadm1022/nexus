@@ -1,4 +1,4 @@
-import { DepartmentId, Id, SemVer, SkillName } from "@hades/schemas";
+import { DepartmentId, Id, SemVer, SkillName } from "@nexus/schemas";
 import { z } from "zod";
 
 /**

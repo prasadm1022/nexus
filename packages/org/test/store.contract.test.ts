@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { BudgetEnvelope, Charter, Employee, Goal, Team } from "@hades/schemas";
+import type { BudgetEnvelope, Charter, Employee, Goal, Team } from "@nexus/schemas";
 import { afterEach, describe, expect, it } from "vitest";
 import { OrgError } from "../src/errors";
 import type { OrgTicket } from "../src/model";

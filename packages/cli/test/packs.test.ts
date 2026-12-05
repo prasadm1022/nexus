@@ -7,10 +7,10 @@
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SqliteOrgStore } from "@hades/org";
-import { PACKS_ROOT } from "@hades/packs";
+import { SqliteOrgStore } from "@nexus/org";
+import { PACKS_ROOT } from "@nexus/packs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { ExitCode, HadesConfig, type CliContext } from "../src";
+import { ExitCode, NexusConfig, type CliContext } from "../src";
 import {
   SOP,
   marketingPacksRoot,
@@ -18,18 +18,18 @@ import {
   openMarketingTicket,
   prepareMarketing,
 } from "./pack-helpers";
-import { hades, initHome, makeHome, startInProcessDaemon, type Daemon, type Home } from "./helpers";
+import { nexus, initHome, makeHome, startInProcessDaemon, type Daemon, type Home } from "./helpers";
 
 let h: Home;
 let d: Daemon;
 let scratch: string;
 beforeEach(async () => {
   h = makeHome();
-  scratch = mkdtempSync(join(tmpdir(), "hades-packs-"));
+  scratch = mkdtempSync(join(tmpdir(), "nexus-packs-"));
   await initHome(h);
   d = await startInProcessDaemon(
     h,
-    HadesConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
+    NexusConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8"))).vaultDir,
   );
 });
 afterEach(async () => {
@@ -57,9 +57,9 @@ interface PackRow {
 const packsOf = (r: { json: () => { result?: Record<string, unknown> } }): PackRow[] =>
   r.json().result?.packs as PackRow[];
 
-describe("hades packs list", () => {
+describe("nexus packs list", () => {
   it("lists every shipped pack with its roles, SOPs and skills, and installs nothing by looking", async () => {
-    const r = await hades(h.home, ["packs", "--json"]);
+    const r = await nexus(h.home, ["packs", "--json"]);
     expect(r.code, r.out + r.err).toBe(0);
     const packs = packsOf(r);
     expect(packs.map((p) => p.id).sort()).toEqual(readdirSync(PACKS_ROOT).sort());
@@ -77,19 +77,19 @@ describe("hades packs list", () => {
     expect(packs.every((p) => p.skills.every((s) => s.level === null))).toBe(true);
     expect(readdirSync(h.paths.skillsDir)).toEqual([]);
 
-    const human = await hades(h.home, ["packs", "list"]);
+    const human = await nexus(h.home, ["packs", "list"]);
     expect(human.out).toMatch(/pack\s+department\s+version\s+roles\s+SOPs/);
     expect(human.out).toContain("marketing");
     expect(human.out).toContain("quarantine");
   });
 
   it("answers from a packs directory it was given, and says plainly when there is none", async () => {
-    const only = await hades(h.home, ["packs", "--json"], {
+    const only = await nexus(h.home, ["packs", "--json"], {
       ctx: { packsRoot: marketingPacksRoot(scratch) },
     });
     expect(packsOf(only).map((p) => p.id)).toEqual(["marketing"]);
-    // a bundled hades.mjs has no packs beside it: an error that says so, not an empty list
-    const none = await hades(h.home, ["packs", "--json"], {
+    // a bundled nexus.mjs has no packs beside it: an error that says so, not an empty list
+    const none = await nexus(h.home, ["packs", "--json"], {
       ctx: { packsRoot: join(scratch, "nowhere") },
     });
     expect(none.code).toBe(ExitCode.failure);
@@ -104,7 +104,7 @@ describe("a scheduled marketing ticket in the CLI", () => {
     expect(ticket).toMatch(/^tk_sched_social-listening-digest_/);
 
     const seen = { systems: [] as string[], tasks: [] as string[] };
-    const ran = await hades(h.home, ["run", ticket, "--json"], {
+    const ran = await nexus(h.home, ["run", ticket, "--json"], {
       ctx: { ...base, makeProvider: marketingProvider(seen), makeTools: () => [] },
     });
     expect(ran.code, ran.out + ran.err).toBe(0);
@@ -131,7 +131,7 @@ describe("a scheduled marketing ticket in the CLI", () => {
     ).toBe(true);
 
     // the pack's skills are in the home, in quarantine, and still verify
-    const listed = await hades(h.home, ["packs", "--json"], { ctx: base });
+    const listed = await nexus(h.home, ["packs", "--json"], { ctx: base });
     const marketing = packsOf(listed).find((p) => p.id === "marketing");
     expect(marketing?.skills.map((s) => s.level)).toEqual([
       "quarantine",
@@ -139,7 +139,7 @@ describe("a scheduled marketing ticket in the CLI", () => {
       "quarantine",
       "quarantine",
     ]);
-    const skills = await hades(h.home, ["skills", "--json"]);
+    const skills = await nexus(h.home, ["skills", "--json"]);
     expect(skills.json().result?.skipped).toEqual([]);
     expect((skills.json().result?.skills as { level: string }[]).map((s) => s.level)).toEqual([
       "quarantine",
@@ -158,7 +158,7 @@ describe("a scheduled marketing ticket in the CLI", () => {
       makeProvider: marketingProvider({ systems: [], tasks: [] }),
       makeTools: () => [],
     };
-    const r = await hades(h.home, ["run", ticket], { ctx: gone });
+    const r = await nexus(h.home, ["run", ticket], { ctx: gone });
     expect(r.code).toBe(ExitCode.failure);
     // it told the person why the company has only the built-in roles, then HR said which role is missing
     expect(r.err).toContain("no packs directory beside this program");
@@ -169,7 +169,7 @@ describe("a scheduled marketing ticket in the CLI", () => {
   it("applying a decision with a pack that fails its checks is a warning, not a refusal to decide", async () => {
     const good: Partial<CliContext> = { packsRoot: marketingPacksRoot(scratch) };
     const ticket = await openMarketingTicket(h, good);
-    const ran = await hades(h.home, ["run", ticket], {
+    const ran = await nexus(h.home, ["run", ticket], {
       ctx: {
         ...good,
         makeProvider: marketingProvider({ systems: [], tasks: [] }),
@@ -181,11 +181,11 @@ describe("a scheduled marketing ticket in the CLI", () => {
     const bad = marketingPacksRoot(mkdtempSync(join(scratch, "bad-")));
     writeFileSync(join(bad, "marketing", "roles", "stray.json"), "{}");
     // a run exists under the pack's SOP, so `status` needs the definition: it warns and carries on
-    const status = await hades(h.home, ["status"], { ctx: { packsRoot: bad } });
+    const status = await nexus(h.home, ["status"], { ctx: { packsRoot: bad } });
     expect(status.code).toBe(0);
     expect(status.err).toContain("warning: a department pack is refused (unlisted-file)");
     // with --json the warning is not mixed into stderr, and the answer is still one document
-    const json = await hades(h.home, ["status", "--json"], { ctx: { packsRoot: bad } });
+    const json = await nexus(h.home, ["status", "--json"], { ctx: { packsRoot: bad } });
     expect(json.err).toBe("");
     expect(json.json().ok).toBe(true);
   });
@@ -209,7 +209,7 @@ describe("the digest from one timer entry", () => {
       makeTools: () => [],
     });
     const tick = async (iso: string) => {
-      const r = await hades(h.home, ["schedule", "run-due", "--run", "--json"], { ctx: at(iso) });
+      const r = await nexus(h.home, ["schedule", "run-due", "--run", "--json"], { ctx: at(iso) });
       return { r, res: r.json().result as unknown as Tick };
     };
     await prepareMarketing(h, at("2026-11-28T12:00:00Z"));
@@ -269,7 +269,7 @@ describe("the digest from one timer entry", () => {
     });
     await prepareMarketing(h, at("2026-11-28T12:00:00Z"));
     // no budget for the month the timer fires in: the slot opens, the run waits for a person
-    const r = await hades(h.home, ["schedule", "run-due", "--run", "--json"], {
+    const r = await nexus(h.home, ["schedule", "run-due", "--run", "--json"], {
       ctx: at("2026-12-02T12:00:00Z"),
     });
     expect(r.code).toBe(ExitCode.waiting);
@@ -283,7 +283,7 @@ describe("the digest from one timer entry", () => {
       }),
     ]);
     // --run belongs to run-due
-    const bad = await hades(h.home, ["schedule", "list", "--run"], {
+    const bad = await nexus(h.home, ["schedule", "list", "--run"], {
       ctx: at("2026-12-02T12:00:00Z"),
     });
     expect(bad.code).toBe(ExitCode.usage);
@@ -315,7 +315,7 @@ describe("a pack that fails the loader stops startup", () => {
     };
     const auditBefore = d.vault.audit.list({ limit: 1000 }).length;
 
-    const run = await hades(h.home, ["run", ticket, "--json"], { ctx: bad });
+    const run = await nexus(h.home, ["run", ticket, "--json"], { ctx: bad });
     expect(run.code).toBe(ExitCode.failure);
     const message = JSON.stringify(run.json().error);
     expect(message).toContain(`a department pack is refused (${code})`);
@@ -332,7 +332,7 @@ describe("a pack that fails the loader stops startup", () => {
 
     // the same refusal wherever the packs are read
     for (const argv of [["packs"], ["schedule", "list"]]) {
-      const r = await hades(h.home, [...argv, "--json"], { ctx: { packsRoot: badRoot } });
+      const r = await nexus(h.home, [...argv, "--json"], { ctx: { packsRoot: badRoot } });
       expect(r.code, argv.join(" ")).toBe(ExitCode.failure);
       expect(JSON.stringify(r.json().error), argv.join(" ")).toContain(
         `a department pack is refused (${code})`,
@@ -349,10 +349,10 @@ describe("a pack that fails the loader stops startup", () => {
       makeTools: () => [],
     };
     stray(root);
-    expect((await hades(h.home, ["run", ticket], { ctx })).code).toBe(ExitCode.failure);
+    expect((await nexus(h.home, ["run", ticket], { ctx })).code).toBe(ExitCode.failure);
     rmSync(join(root, "marketing", "roles", "stray.json"));
     mkdirSync(join(root, "marketing", "roles"), { recursive: true });
-    const fixed = await hades(h.home, ["run", ticket], { ctx });
+    const fixed = await nexus(h.home, ["run", ticket], { ctx });
     expect(fixed.code, fixed.err).toBe(0);
   });
 });

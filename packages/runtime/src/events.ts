@@ -9,7 +9,7 @@
  * - Each `tool-call` is followed (not necessarily immediately, calls can run in parallel) by exactly
  *   one `tool-result` with the same `callId`.
  */
-import type { ModelTier, RunResult, StopReason, Taint, Usage } from "@hades/schemas";
+import type { ModelTier, RunResult, StopReason, Taint, Usage } from "@nexus/schemas";
 
 interface Base {
   runId: string;

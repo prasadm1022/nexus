@@ -1,4 +1,4 @@
-import { ScanFinding } from "@hades/schemas";
+import { ScanFinding } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import {
   frontMatterLineCount,

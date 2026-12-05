@@ -1,6 +1,6 @@
 /** The grant the CLI hands vaultd as the user's own: always rooted, never a reserved class by default. */
 import { resolve } from "node:path";
-import { isReserved } from "@hades/schemas";
+import { isReserved } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { operatorCeiling } from "../src/ceiling";
 

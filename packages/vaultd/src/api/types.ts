@@ -5,7 +5,7 @@ import type {
   EgressPort,
   GatewayPort,
   TokenIssuerPort,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import type { ApprovalDecider, Digest } from "../approvals";
 import type { KillState } from "../killswitch";
 

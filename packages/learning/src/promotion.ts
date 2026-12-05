@@ -6,14 +6,14 @@ import type {
   ClockPort,
   IdPort,
   SkillLevel,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import {
   signSkill,
   verifySkill,
   LEVEL_ORDER,
   type Keyring,
   type SkillSignature,
-} from "@hades/skills";
+} from "@nexus/skills";
 import type { TraceArchive } from "./archive";
 import { LearningError, fail } from "./errors";
 import { ConfirmationRecord, PromotionRecord, type CandidateRecord } from "./records";

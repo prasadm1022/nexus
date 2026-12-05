@@ -38,8 +38,8 @@ import {
   sequenceSimilarity,
   Distiller,
   type LevelPort,
-} from "@hades/learning";
-import { createOrg, SqliteOrgStore } from "@hades/org";
+} from "@nexus/learning";
+import { createOrg, SqliteOrgStore } from "@nexus/org";
 import {
   AgentRunner,
   ModelRouter,
@@ -48,9 +48,9 @@ import {
   ToolRegistry,
   type LocalTool,
   type ScriptStep,
-} from "@hades/runtime";
-import type { GatewayPort, GraduationLevel, ModelTier, SkillLevel } from "@hades/schemas";
-import { Keyring, SkillRegistry, loadSkillFromFiles } from "@hades/skills";
+} from "@nexus/runtime";
+import type { GatewayPort, GraduationLevel, ModelTier, SkillLevel } from "@nexus/schemas";
+import { Keyring, SkillRegistry, loadSkillFromFiles } from "@nexus/skills";
 import { SeqIds } from "./fakes";
 import { Rig } from "./rig";
 import {

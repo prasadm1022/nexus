@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { SemVer, SkillName } from "@hades/schemas";
+import { SemVer, SkillName } from "@nexus/schemas";
 import semver from "semver";
 import { z } from "zod";
 import { SkillError } from "./errors";

@@ -23,7 +23,7 @@ import {
   TraceRecorder,
   createMemoryStore,
   type TraceCipher,
-} from "@hades/learning";
+} from "@nexus/learning";
 import {
   AgentRunner,
   AnthropicProvider,
@@ -41,7 +41,7 @@ import {
   type RegisteredTool,
   type RunEvent,
   type ScriptStep,
-} from "@hades/runtime";
+} from "@nexus/runtime";
 import {
   ActionClass,
   CLEAN_TAINT,
@@ -55,8 +55,8 @@ import {
   type ProviderRequest,
   type Taint,
   type ToolOutcome,
-} from "@hades/schemas";
-import { unsafeTestKdfParams, Vault } from "@hades/vault";
+} from "@nexus/schemas";
+import { unsafeTestKdfParams, Vault } from "@nexus/vault";
 import {
   ConsoleClient,
   VaultClient,
@@ -65,7 +65,7 @@ import {
   type CoverageReport,
   type RunningVaultd,
   type ToolCatalog,
-} from "@hades/vaultd";
+} from "@nexus/vaultd";
 import { FakeClock, FakeDns, ScriptedTransport, SeqIds, wireText } from "./fakes";
 import { findLeaks, type Planted } from "./leaks";
 

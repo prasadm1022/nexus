@@ -13,7 +13,7 @@
  *   `irreversible`; without it a run can still read, write locally and write externally (with a
  *   policy receipt), but it can never even ask a human for a reserved action.
  */
-import { ActionClass, isReserved, type Grant } from "@hades/schemas";
+import { ActionClass, isReserved, type Grant } from "@nexus/schemas";
 import type { ToolCatalog } from "./catalog";
 import { GrantError } from "./errors";
 import { normaliseRoot, parseToolPattern } from "./grants";

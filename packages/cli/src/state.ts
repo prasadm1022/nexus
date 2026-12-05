@@ -1,5 +1,5 @@
 /**
- * What `hades vault start` records about the daemon it started: the pid and the two endpoints.
+ * What `nexus vault start` records about the daemon it started: the pid and the two endpoints.
  * The file can hold the loopback bearer secrets (TCP mode), so it is 0600 in a 0700 directory,
  * and `vault status` never prints an endpoint's secret.
  */

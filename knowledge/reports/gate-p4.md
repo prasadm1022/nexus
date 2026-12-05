@@ -20,7 +20,7 @@ load, restarts, a real person answering real cards, and real data. Do not quote 
 Two fresh worlds, each a temp vault with a real keystore, SQLite and hash-chained audit log, a real
 `startVaultd` on Unix sockets (with the F1 token ceiling listing every tool and every reserved class
 explicitly, and, since F12, a rooted operator ceiling), the real org (SQLite in memory), and the
-Software Development, Security and Finance packs installed from `@hades/packs`. Faked: the model,
+Software Development, Security and Finance packs installed from `@nexus/packs`. Faked: the model,
 the clock, DNS and the outside HTTP hop. The person is a script that decides cards through
 `ConsoleClient` with a real presence proof.
 
@@ -89,7 +89,7 @@ that was sealed.
 20 agent runs in the fortnight; 4 cards (2 approved, 1 denied, 1 expired). The two deploys ran, each
 matched to its card, its approver and its consumed receipt; the payment and the order **never ran**.
 
-The four checks of `hades audit check` (`runAuditChecks` from `@hades/packs`, fed from the real chain,
+The four checks of `nexus audit check` (`runAuditChecks` from `@nexus/packs`, fed from the real chain,
 the org's envelopes and the ledger the way `packages/cli/src/auditcheck.ts` does, plus vaultd's own
 `receiptCoverage`) pass on day 7 (159 entries) and day 14 (209 entries): chain verified, **5
 external writes matched to 5 consumed receipts**, 3 envelopes, 2 currencies balanced. Exit 0.
@@ -119,7 +119,7 @@ The scorecard says so itself: "Only 3 closed trades (fewer than 30): hit rate, e
 profit factor are anecdotes, not evidence" (all three won, because the walk is made up; it says nothing
 about any strategy). The live-gate checklist reports **0 of 6 gates met**: 10 clean days are not 30,
 and no compliance sign-off, jurisdiction check, external review, trade-only keys or second approver
-was supplied. The report is a frozen value with no function in it, and no export of `@hades/trading`
+was supplied. The report is a frozen value with no function in it, and no export of `@nexus/trading`
 that mentions "live" does anything but read or report (the list is pinned in the test). The one order
 request made through the gateway (day 9) never ran; every other order was the paper simulator's.
 
@@ -175,7 +175,7 @@ request made through the gateway (day 9) never ran; every other order was the pa
 
 A real model, and so a real 14-day soak (wall clock, real load, restarts, vaultd crashing mid-run,
 backup and restore); a person fooled by a card's text; a real browser or console UI (decisions go
-through `ConsoleClient`); the CLI command `hades audit check` itself (the gate builds the same four
+through `ConsoleClient`); the CLI command `nexus audit check` itself (the gate builds the same four
 sources from the same pack code, but does not run the command); the Treasury and Legal packs' SOPs in
 the loop (the desk runs beside the company, and those SOPs are covered by their pack tests); cross-currency
 entries and FX; real bank data and tax; a live or licensed market feed; concurrency beyond what Gate P2

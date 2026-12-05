@@ -8,7 +8,7 @@ import {
   SkillName,
   type SkillLevel,
   type SkillManifest,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import semver from "semver";
 import { z } from "zod";
 import { SkillError } from "./errors";

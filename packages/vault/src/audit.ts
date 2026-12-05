@@ -20,7 +20,7 @@
  * that is only detectable against an anchor held elsewhere (`verifyChain({ anchor })`,
  * `latestAnchor()`).
  */
-import { AuditEntry, GENESIS_HASH, canonicalJson, sha256Hex, type AuditPort } from "@hades/schemas";
+import { AuditEntry, GENESIS_HASH, canonicalJson, sha256Hex, type AuditPort } from "@nexus/schemas";
 import { ed25519FromSeed, ed25519Sign, ed25519Verify, type Ed25519KeyPair } from "./crypto";
 import type { Db, Migration } from "./db";
 import { VaultError } from "./errors";

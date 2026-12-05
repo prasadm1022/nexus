@@ -1,5 +1,5 @@
 {
-  "name": "hades-vault",
+  "name": "nexus",
   "version": "3.0.0",
   "private": true,
   "description": "Open-source agentic framework: an AI company you direct as CEO, with a private vault that holds every key.",
@@ -13,12 +13,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/prasadm1022/hades-vault.git"
+    "url": "git+https://github.com/prasadm1022/nexus.git"
   },
   "bugs": {
-    "url": "https://github.com/prasadm1022/hades-vault/issues"
+    "url": "https://github.com/prasadm1022/nexus/issues"
   },
-  "homepage": "https://github.com/prasadm1022/hades-vault#readme",
+  "homepage": "https://github.com/prasadm1022/nexus#readme",
   "scripts": {
     "typecheck": "node scripts/typecheck.mjs",
     "lint": "eslint .",

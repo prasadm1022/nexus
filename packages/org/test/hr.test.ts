@@ -1,4 +1,4 @@
-import type { ActionClass, Employee } from "@hades/schemas";
+import type { ActionClass, Employee } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { DEPARTMENTS } from "../src/departments";
 import { intersectGrants, grantClasses } from "../src/grants";

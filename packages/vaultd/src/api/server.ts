@@ -24,7 +24,7 @@ import type {
   NewApprovalCard,
   TokenRequest,
   ToolCall,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 import type { DecideInput } from "../approvals";
 import { VaultdError } from "../errors";

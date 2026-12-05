@@ -9,7 +9,7 @@
  * approval.redeemed that links that card to this receipt. A receipt id may back only one allow.
  * Every `gateway.executed` entry of an external class must follow its allow entry.
  */
-import { isReserved, type ActionClass, type AuditEntry } from "@hades/schemas";
+import { isReserved, type ActionClass, type AuditEntry } from "@nexus/schemas";
 
 export interface CoverageProblem {
   seq: number;

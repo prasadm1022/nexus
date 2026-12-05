@@ -1,4 +1,4 @@
-import { ActionClass, type SkillManifest } from "@hades/schemas";
+import { ActionClass, type SkillManifest } from "@nexus/schemas";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

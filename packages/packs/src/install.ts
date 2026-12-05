@@ -1,6 +1,6 @@
-import { SopRegistry, type RoleRegistry } from "@hades/org";
-import type { SkillLevel } from "@hades/schemas";
-import { contentHashOfDir, type SkillRegistry } from "@hades/skills";
+import { SopRegistry, type RoleRegistry } from "@nexus/org";
+import type { SkillLevel } from "@nexus/schemas";
+import { contentHashOfDir, type SkillRegistry } from "@nexus/skills";
 import { fail } from "./errors";
 import { assertPacksConsistent, type LoadedPack } from "./loader";
 

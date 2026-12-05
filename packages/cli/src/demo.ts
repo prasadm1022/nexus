@@ -1,5 +1,5 @@
 /**
- * `hades demo`: a scripted company, fully offline. A throwaway vault and a real vaultd (two
+ * `nexus demo`: a scripted company, fully offline. A throwaway vault and a real vaultd (two
  * sockets), the real org, the real agent loop and the real gateway, with a scripted model in place
  * of a provider. It shows a goal, a charter you confirm, a team HR forms, a SOP run, one reserved
  * action that stops on a card until you approve it with a presence check, sign-off, the audit
@@ -21,7 +21,7 @@ import {
   type RunEvent,
   type RunEventSink,
   type ScriptTurn,
-} from "@hades/runtime";
+} from "@nexus/runtime";
 import { argc, type CommandSpec, type Outcome } from "./command";
 import { openCompany, type Company } from "./company";
 import { buildRunner } from "./runner";
@@ -39,9 +39,9 @@ import {
   type EvidenceKind,
   type LessonCandidate,
   type OrgTicket,
-} from "@hades/org";
-import type { ApprovalCard, Charter, Goal, ProviderRequest, SopStage } from "@hades/schemas";
-import { Vault, unsafeTestKdfParams } from "@hades/vault";
+} from "@nexus/org";
+import type { ApprovalCard, Charter, Goal, ProviderRequest, SopStage } from "@nexus/schemas";
+import { Vault, unsafeTestKdfParams } from "@nexus/vault";
 import {
   ConsoleClient,
   VaultClient,
@@ -52,7 +52,7 @@ import {
   type Endpoint,
   type RunningVaultd,
   type ToolCatalog,
-} from "@hades/vaultd";
+} from "@nexus/vaultd";
 import type { CliContext, ProviderChoice } from "./context";
 import { DEMO_WORKSPACE, operatorCeiling } from "./ceiling";
 import { learningStep } from "./demo-learning";
@@ -271,14 +271,14 @@ export async function runDemo(o: DemoOptions = {}): Promise<DemoResult> {
     transcript.push(line);
     o.emit?.(line);
   };
-  const tmp = mkdtempSync(join(tmpdir(), "hades-demo-"));
+  const tmp = mkdtempSync(join(tmpdir(), "nexus-demo-"));
   let vault: Vault | undefined;
   let daemon: RunningVaultd | undefined;
   let runtime: VaultClient | undefined;
   let consoleApi: ConsoleClient | undefined;
   let company: Company | undefined;
   try {
-    emit("Hades demo: a company you direct, running offline. No API key, no network.");
+    emit("Nexus demo: a company you direct, running offline. No API key, no network.");
     emit("The models are scripted, so this shows the machinery, not model quality.");
     emit("");
 
@@ -287,7 +287,7 @@ export async function runDemo(o: DemoOptions = {}): Promise<DemoResult> {
     mkdirSync(runDir, { recursive: true, mode: 0o700 });
     // Windows has no Unix sockets, and its directories never report 0700, so a socket listener
     // refuses to start there. Loopback TCP with a per-run bearer secret is the supported path
-    // (the same one `hades vault start --tcp` takes).
+    // (the same one `nexus vault start --tcp` takes).
     const tcp = process.platform === "win32";
     ({ vault } = await Vault.create({
       dir: join(tmp, "vault"),
@@ -524,7 +524,7 @@ export async function runDemo(o: DemoOptions = {}): Promise<DemoResult> {
     );
     for (const l of lessons) emit(`   candidate lesson (${l.taskType}): ${stamp(l.text)}`);
     if (!o.extend) {
-      emit("   The learning plane is not part of this call; `hades demo` runs it after sign-off.");
+      emit("   The learning plane is not part of this call; `nexus demo` runs it after sign-off.");
     }
 
     const entries = vault.audit.list({ limit: 10_000 });
@@ -536,7 +536,7 @@ export async function runDemo(o: DemoOptions = {}): Promise<DemoResult> {
 
     const extension = (await o.extend?.(world())) ?? undefined;
     emit("");
-    emit("Done. The throwaway vault is deleted. Next: hades init, then hades vault start.");
+    emit("Done. The throwaway vault is deleted. Next: nexus init, then nexus vault start.");
 
     return {
       transcript,

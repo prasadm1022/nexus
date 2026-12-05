@@ -20,7 +20,7 @@ import type {
   ModelTier,
   ProviderRequest,
   ProviderResponse,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { estimateTokens } from "./compaction";
 import type { PricingTable } from "./cost/pricing";
 import { AbortError, clip, isAbortError, isProviderError } from "./errors";

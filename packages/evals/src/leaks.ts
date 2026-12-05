@@ -5,7 +5,7 @@
  * JSON-escaped, and the same forms with whitespace and invisible characters removed (a value
  * split across lines or by zero-width characters). It also reports long fragments of the value.
  *
- * It is written independently of `@hades/vault`'s own variant list on purpose: a gate that asks
+ * It is written independently of `@nexus/vault`'s own variant list on purpose: a gate that asks
  * the scrubber whether the scrubber worked proves nothing. What it does not know is listed in
  * the README (double encodings, ciphers, character substitution, values split by arbitrary text).
  *

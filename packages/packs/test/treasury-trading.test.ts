@@ -1,6 +1,6 @@
-import { LessonBook, createMemoryStore, isTradingTask } from "@hades/learning";
-import { DEPARTMENTS, SopRegistry, inferActionClasses, reservedInCeiling } from "@hades/org";
-import * as trading from "@hades/trading";
+import { LessonBook, createMemoryStore, isTradingTask } from "@nexus/learning";
+import { DEPARTMENTS, SopRegistry, inferActionClasses, reservedInCeiling } from "@nexus/org";
+import * as trading from "@nexus/trading";
 import { beforeAll, describe, expect, it } from "vitest";
 import { grantViolation, loadAllPacks, producibleKinds, type LoadedPack } from "../src/index";
 import { grant, runPackSop } from "./sop-harness";
@@ -126,7 +126,7 @@ describe("every order tool is paper, and no tool can hold a withdraw-capable key
       /no live broker and none can be reached|no live broker, no account number, no key/,
     );
     expect(skill("paper-execution").body).toMatch(/refused and reported/);
-    expect(skill("live-readiness-review").body).toMatch(/Live trading does not exist in hades/);
+    expect(skill("live-readiness-review").body).toMatch(/Live trading does not exist in nexus/);
     expect(skill("live-readiness-review").body).toMatch(/cannot change any mode/);
     expect(sop("live-readiness-review").stages.brief?.instructions).toMatch(
       /cannot be made by this SOP/,
@@ -135,7 +135,7 @@ describe("every order tool is paper, and no tool can hold a withdraw-capable key
   });
 });
 
-describe("the skills describe the real @hades/trading package", () => {
+describe("the skills describe the real @nexus/trading package", () => {
   const NAMES: Record<string, string[]> = {
     "paper-execution": ["sizePosition", "PaperBroker"],
     "quant-cell": ["replay", "buildScorecard", "LookAheadError"],

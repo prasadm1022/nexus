@@ -1,8 +1,8 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CLEAN_TAINT } from "@hades/schemas";
-import { unsafeTestKdfParams, Vault } from "@hades/vault";
+import { CLEAN_TAINT } from "@nexus/schemas";
+import { unsafeTestKdfParams, Vault } from "@nexus/vault";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   ConsoleClient,
@@ -273,7 +273,7 @@ describe("vaultd on a real vault", () => {
   });
 });
 
-describe("runVaultd (the start-up sequence behind main.ts and `hades vault serve`)", () => {
+describe("runVaultd (the start-up sequence behind main.ts and `nexus vault serve`)", () => {
   const runOnce = (over: Partial<Parameters<typeof runVaultd>[0]> = {}) => {
     const stop = new AbortController();
     const lines: string[] = [];

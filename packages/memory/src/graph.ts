@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { CLEAN_TAINT, mergeTaint, type ClockPort, type IdPort, type Taint } from "@hades/schemas";
+import { CLEAN_TAINT, mergeTaint, type ClockPort, type IdPort, type Taint } from "@nexus/schemas";
 import { z } from "zod";
 import { bruteForceTopK, tokenize, type EmbeddingProvider } from "./embedding";
 import { fail } from "./errors";

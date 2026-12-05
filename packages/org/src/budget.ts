@@ -1,4 +1,4 @@
-import type { ApprovalCard, BudgetEnvelope } from "@hades/schemas";
+import type { ApprovalCard, BudgetEnvelope } from "@nexus/schemas";
 import { OrgCards } from "./cards";
 import { audit, logDecision, type OrgDeps } from "./context";
 import { fail } from "./errors";

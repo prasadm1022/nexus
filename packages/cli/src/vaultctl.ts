@@ -1,13 +1,13 @@
 /**
  * Starting, finding, talking to and stopping vaultd. The daemon is this same program run as
- * `hades vault serve`: one bundled file is all that is installed, and the passphrase reaches it
+ * `nexus vault serve`: one bundled file is all that is installed, and the passphrase reaches it
  * on stdin (never argv or the environment). Nothing here holds a secret after the call returns.
  */
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
-import { ConsoleClient, VaultClient, VaultdStartError, runVaultd } from "@hades/vaultd";
+import { ConsoleClient, VaultClient, VaultdStartError, runVaultd } from "@nexus/vaultd";
 import { operatorCeiling } from "./ceiling";
-import type { HadesConfig, Paths } from "./config";
+import type { NexusConfig, Paths } from "./config";
 import type { CliContext } from "./context";
 import { CliError, ExitCode } from "./exit";
 import { clean } from "./io";
@@ -49,7 +49,7 @@ export async function connect(paths: Paths, want: { console: boolean }): Promise
     throw new CliError(
       ExitCode.unavailable,
       "vaultd is not running",
-      "Start it with `hades vault start`.",
+      "Start it with `nexus vault start`.",
     );
   }
   const runtime = new VaultClient(st.state.runtime);
@@ -76,7 +76,7 @@ function daemonCommand(ctx: CliContext): { command: string; args: string[] } {
 export async function startDaemon(
   ctx: CliContext,
   paths: Paths,
-  cfg: HadesConfig,
+  cfg: NexusConfig,
   passphrase: string,
   opts: { tcp: boolean; workspace?: string | undefined },
 ): Promise<DaemonState> {
@@ -133,9 +133,9 @@ export async function startDaemon(
     });
     child.once("error", () => fail(new CliError(ExitCode.unavailable, "could not start vaultd")));
     child.once("exit", (code) => {
-      // The daemon is this program: a failure is one line, `hades: <message>`, and an exit code.
+      // The daemon is this program: a failure is one line, `nexus: <message>`, and an exit code.
       const line = err.trim().split("\n").pop() ?? "";
-      const message = line.startsWith("hades: ") ? clean(line.slice(7)).slice(0, 200) : undefined;
+      const message = line.startsWith("nexus: ") ? clean(line.slice(7)).slice(0, 200) : undefined;
       fail(
         code === ExitCode.denied
           ? new CliError(ExitCode.denied, "wrong passphrase, or the keystore is damaged")
@@ -183,7 +183,7 @@ export async function stopDaemon(
 }
 
 /**
- * The daemon itself (`hades vault serve`, started by `vault start`). The passphrase is the first
+ * The daemon itself (`nexus vault serve`, started by `vault start`). The passphrase is the first
  * line of stdin; one JSON line goes to stdout when both listeners are up; a signal stops it. The
  * workspace, if any, becomes the user's own grant: one more layer in every token, so the file
  * tools can never reach outside it whatever a role or skill asks for.
@@ -195,7 +195,7 @@ export async function serveDaemon(
   if (ctx.io.interactive) {
     throw new CliError(
       ExitCode.usage,
-      "vault serve is started by `hades vault start`; it reads the passphrase from a pipe",
+      "vault serve is started by `nexus vault start`; it reads the passphrase from a pipe",
     );
   }
   const passphrase = await ctx.io.readStdinLine();

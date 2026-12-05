@@ -1,4 +1,4 @@
-import { hashArgs, ToolSpec } from "@hades/schemas";
+import { hashArgs, ToolSpec } from "@nexus/schemas";
 import { z } from "zod";
 import type { ConnectorManifest } from "./types";
 

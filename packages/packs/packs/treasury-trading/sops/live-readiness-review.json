@@ -6,7 +6,7 @@
   "taskTypes": ["treasury-trading.live-readiness"],
   "stages": {
     "brief": {
-      "instructions": "Name the strategy and the paper account. Live trading does not exist in hades: this is a proposal to the CEO, whose decision needs a human-approved card and cannot be made by this SOP."
+      "instructions": "Name the strategy and the paper account. Live trading does not exist in nexus: this is a proposal to the CEO, whose decision needs a human-approved card and cannot be made by this SOP."
     },
     "plan": {
       "roles": ["risk-analyst"],

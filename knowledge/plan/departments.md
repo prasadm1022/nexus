@@ -1,12 +1,12 @@
 # Departments
 
-hades-vault has thirteen departments. They exist as data in [`packages/org/src/departments.ts`](../../packages/org/src/departments.ts), validated against `DepartmentSpec` when the module loads. This page mirrors that file as of 2026-12-01 (commit `9c217a6` and later). If the two disagree, the code is right and this page is stale.
+nexus has thirteen departments. They exist as data in [`packages/org/src/departments.ts`](../../packages/org/src/departments.ts), validated against `DepartmentSpec` when the module loads. This page mirrors that file as of 2026-12-01 (commit `9c217a6` and later). If the two disagree, the code is right and this page is stale.
 
 A department is a name, a wave, the teams it can form, the roles on each team, guardrails written as plain sentences, whether it holds a veto, and a **hands ceiling**: the most any employee in it can ever be granted. Nothing a role template, a skill or a lesson asks for can go above the ceiling ([invariant 2](../policies/security-invariants.md)).
 
 ## Teams, waves and vetoes
 
-Waves are the order in which departments become available (see the [build plan](build-plan.md)). `arrivesWeek` is the week of the original plan, and `departmentsByWeek(week)` filters on it. `@hades/org` offers only wave 1 by default.
+Waves are the order in which departments become available (see the [build plan](build-plan.md)). `arrivesWeek` is the week of the original plan, and `departmentsByWeek(week)` filters on it. `@nexus/org` offers only wave 1 by default.
 
 | Department           | Id                     | Wave | Week | Team and roles                                                             | Veto |
 | -------------------- | ---------------------- | ---- | ---- | -------------------------------------------------------------------------- | ---- |
@@ -24,7 +24,7 @@ Waves are the order in which departments become available (see the [build plan](
 | Treasury & Trading   | `treasury-trading`     | 3    | 38   | trading: project-manager, trader, risk-analyst                             | no   |
 | Sales & Support      | `sales-support`        | 3    | 38   | support: project-manager, support-agent, reviewer (after a product exists) | no   |
 
-Three departments hold a veto: Security, QA & Audit, and Legal & Compliance. A veto blocks a ticket from reaching `deliver`. Only the human CEO can override it, through a card that names who vetoed and why (`VetoDesk` in `@hades/org`).
+Three departments hold a veto: Security, QA & Audit, and Legal & Compliance. A veto blocks a ticket from reaching `deliver`. Only the human CEO can override it, through a card that names who vetoed and why (`VetoDesk` in `@nexus/org`).
 
 ## Ceilings, approvals and guardrails
 
@@ -38,7 +38,7 @@ A ceiling entry is a tool pattern and the action classes allowed on it. A reserv
 | HR                   | `org.*` read and write-local; `fs.read` read                                                                                  | none             | Hires from role templates within the ceiling and cannot widen anyone's hands. Retires an employee after 2 failed reviews or any guardrail breach. |
 | Operations           | `fs.*`, `exec.*` read and write-local; `infra.*` read and cloud-resource                                                      | `cloud-resource` | Infrastructure changes need your approval. Backups and restores are tested before they are trusted.                                               |
 | Security             | `fs.read` read; `scan.*`, `exec.*` read and write-local                                                                       | none             | Can veto releases; only you can override. Never holds or reads secret values; scans run read-only.                                                |
-| Finance              | `ledger.*`, `payments.draft`, `fs.*` read and write-local                                                                     | none             | Drafts payments; you execute at the bank. Keeps a double-entry ledger; no money moves from inside hades.                                          |
+| Finance              | `ledger.*`, `payments.draft`, `fs.*` read and write-local                                                                     | none             | Drafts payments; you execute at the bank. Keeps a double-entry ledger; no money moves from inside nexus.                                          |
 | QA & Audit           | `fs.read` read; `audit.*`, `exec.test` read and write-local                                                                   | none             | Can veto releases that fail its checks. Independent of the teams it audits: read-only on their work.                                              |
 | Data & Analytics     | `fs.*`, `data.*`, `net.fetch` read only                                                                                       | none             | Works on copies and aggregates; no personal data leaves the vault. External data is read-only and taints the run.                                 |
 | Legal & Compliance   | `docs.*` read and write-local; `fs.read` read                                                                                 | none             | Must approve before any marketing send or live trade. Can veto. Drafts documents; never signs on your behalf.                                     |
@@ -74,8 +74,8 @@ Status is computed from tickets as of 2026-12-01 (`tickets/INDEX.md` is live). *
 | Treasury & Trading pack                               | **planned** (HV-095)                                                                                                     |
 | Sales & Support pack                                  | **planned**, deferred (HV-106)                                                                                           |
 
-Until a pack supplies role templates, HR cannot staff a department. `@hades/org` ships a small set of built-in roles so the loop runs end to end, and a goal whose best match is a department that has not arrived is not routed to it.
+Until a pack supplies role templates, HR cannot staff a department. `@nexus/org` ships a small set of built-in roles so the loop runs end to end, and a goal whose best match is a department that has not arrived is not routed to it.
 
 ## Changing a department
 
-See the [add a department runbook](../runbooks/add-a-department.md) and the `hades-add-department` skill in `.claude/skills/`. Whoever changes a definition updates this page in the same change.
+See the [add a department runbook](../runbooks/add-a-department.md) and the `nexus-add-department` skill in `.claude/skills/`. Whoever changes a definition updates this page in the same change.

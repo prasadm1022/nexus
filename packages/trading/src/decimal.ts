@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
 /**
  * Exact fixed-point helpers. Cash, prices, quantities and P&L are bigint integers in a stated
@@ -96,7 +96,7 @@ export function formatMoney(minor: bigint, scale: number, currency: string): str
   return `${neg ? "-" : ""}${grouped}${frac !== undefined ? `.${frac}` : ""} ${currency}`;
 }
 
-/** A string of integer minor units, as used by Money.amountMinor in @hades/schemas. */
+/** A string of integer minor units, as used by Money.amountMinor in @nexus/schemas. */
 export function parseMinorUnits(input: unknown, what = "amount"): bigint {
   if (typeof input !== "string" || !/^-?(0|[1-9]\d{0,40})$/.test(input)) {
     throw new DecimalError(`${what}: expected a decimal string of integer minor units`);

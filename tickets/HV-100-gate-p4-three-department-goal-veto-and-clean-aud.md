@@ -33,8 +33,8 @@ Report: `knowledge/reports/gate-p4.md`. Tests: `packages/evals/test/gate-p4.test
 Scripted providers test the machinery, not model quality, and a scripted fortnight on a fake clock is
 not a soak: **a real 14-day soak is still outstanding** (real wall clock, model, load, restarts).
 
-What the gate does not cover: the `hades audit check` command itself (the gate builds the same four
-sources from the same `@hades/packs` code; the CLI's wiring is not exported), the Treasury and Legal SOPs
+What the gate does not cover: the `nexus audit check` command itself (the gate builds the same four
+sources from the same `@nexus/packs` code; the CLI's wiring is not exported), the Treasury and Legal SOPs
 in the loop (the paper desk runs beside the company), cross-currency entries, a person fooled by a card,
 a real console UI. Gaps it found: nothing closes a period for the CEO or pins an audit head by itself
 (the gate does both as the operator), budgets are not allocated month to month, and a log cut back or

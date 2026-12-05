@@ -8,7 +8,7 @@
  *
  * The send goes through the real marketing SOP (`email-campaign`) and the real gateway: the send
  * tool is class `publish`, so it stops on a card a person approves, and it asks the real
- * `SendGate` from `@hades/packs` about every recipient at the moment of the hand-off. The mail
+ * `SendGate` from `@nexus/packs` about every recipient at the moment of the hand-off. The mail
  * transport is an in-memory outbox: no credential, no network.
  *
  * "0 consent violations" is counted by `consentViolations`, which re-derives the answer from the
@@ -21,8 +21,8 @@ import {
   normalizeRecipient,
   type LegalApprovalPort,
   type SendDecision,
-} from "@hades/packs";
-import { sha256Hex, type AuditEntry, type AuditPort } from "@hades/schemas";
+} from "@nexus/packs";
+import { sha256Hex, type AuditEntry, type AuditPort } from "@nexus/schemas";
 import { z } from "zod";
 import type { ExtraTool } from "./company";
 import type { FakeClock } from "./fakes";

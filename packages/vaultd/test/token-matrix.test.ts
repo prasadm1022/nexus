@@ -1,4 +1,4 @@
-import type { EgressRequest } from "@hades/schemas";
+import type { EgressRequest } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { grant, makeEnv, stepUp, type Env } from "./helpers";
 

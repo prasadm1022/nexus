@@ -2,7 +2,7 @@
  * Wiring helper: builds every vaultd service from its injected dependencies so the server
  * (HV-026), the CLI and the tests all assemble the same graph.
  */
-import type { AuditPort, ClockPort, IdPort } from "@hades/schemas";
+import type { AuditPort, ClockPort, IdPort } from "@nexus/schemas";
 import { ApprovalService, type ApprovalServiceOptions } from "./approvals";
 import { defaultCatalog, type ToolCatalog } from "./catalog";
 import { RunCounters } from "./counters";

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
 import { z } from "zod";
-import { CurrencyCode, Id } from "@hades/schemas";
+import { CurrencyCode, Id } from "@nexus/schemas";
 import { DecimalError, parseDecimal, pow10, toUnits, divRound } from "./decimal";
 
 // ---------------------------------------------------------------------------------------------

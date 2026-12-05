@@ -54,7 +54,7 @@ async function write(root: string, path: string, content: string): Promise<void>
   expect(r.isError, `${path}: ${r.content}`).toBeFalsy();
 }
 
-const identity = { name: "Hades Test", email: "test@hades.invalid" };
+const identity = { name: "Nexus Test", email: "test@nexus.invalid" };
 const withReceipt = (root: string): ReturnType<typeof toolCtx> =>
   toolCtx([root], { receiptId: "rcpt_1", constraints: { roots: [root] } });
 

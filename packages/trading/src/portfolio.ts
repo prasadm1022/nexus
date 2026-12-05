@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
 import { absBig, divRound, minBig, pow10 } from "./decimal";
 import { notionalMinor, type ClosedTrade, type Fill, type ResolvedInstrument } from "./types";

@@ -1,4 +1,4 @@
-import { DEPARTMENTS, SopRegistry } from "@hades/org";
+import { DEPARTMENTS, SopRegistry } from "@nexus/org";
 import { beforeAll, describe, expect, it } from "vitest";
 import {
   LEGAL_APPROVAL_REF_PREFIX,

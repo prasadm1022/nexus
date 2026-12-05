@@ -6,7 +6,7 @@
  * Unknown tools classify as `irreversible`, the most restrictive class, so they always need a
  * human-approved card; their output is treated as untrusted.
  */
-import { ActionClass, canonicalJson, type ToolCall } from "@hades/schemas";
+import { ActionClass, canonicalJson, type ToolCall } from "@nexus/schemas";
 import { isValidToolName } from "./grants";
 import { parseRemoteUrl } from "./remote-url";
 
@@ -270,7 +270,7 @@ const count = (v: unknown): number => (Array.isArray(v) ? v.length : 0);
 
 /**
  * Operations of a connector, by class. Tool names are `<connector id>.<operation>`, the same as
- * `connectorCatalogEntries` in @hades/connectors. Connector output is written by strangers (mail
+ * `connectorCatalogEntries` in @nexus/connectors. Connector output is written by strangers (mail
  * bodies, calendar invitations, API answers), so it is always untrusted and taints the run.
  */
 function connectorTools(
@@ -329,7 +329,7 @@ export function defaultCatalog(): ToolCatalog {
     { name: "git.merge_pr", actionClass: "irreversible", untrustedOutput: true },
     { name: "git.mark_ready", actionClass: "publish", untrustedOutput: true },
     { name: "deploy.production", actionClass: "cloud-resource", untrustedOutput: true },
-    // The connectors that ship with @hades/connectors. Others (the reference HTTP connector, a
+    // The connectors that ship with @nexus/connectors. Others (the reference HTTP connector, a
     // company's own) are registered by whoever wires them, with `connectorCatalogEntries`; until
     // then their tools are unknown and so irreversible: a card for every call.
     ...connectorTools("mail-read", {

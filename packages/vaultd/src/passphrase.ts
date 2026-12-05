@@ -5,7 +5,7 @@
  * string comparison to time: a wrong passphrase simply fails to authenticate. The Argon2id cost
  * also slows guessing, on top of the verifier's lockout.
  */
-import type { VaultOpenOptions } from "@hades/vault";
+import type { VaultOpenOptions } from "@nexus/vault";
 
 export function keystorePassphraseVerifier(
   dir: string,
@@ -16,7 +16,7 @@ export function keystorePassphraseVerifier(
       return false;
     try {
       // Loaded on first use: a process that only imports the client never loads the vault.
-      const { PassphraseWrapper, readKeystore } = await import("@hades/vault");
+      const { PassphraseWrapper, readKeystore } = await import("@nexus/vault");
       const ks = readKeystore(dir);
       const record = ks.wrappers.find((w) => w.kind === "passphrase");
       if (!record) return false;

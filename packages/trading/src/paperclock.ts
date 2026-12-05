@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
-import { canonicalJson, sha256Hex } from "@hades/schemas";
+import { canonicalJson, sha256Hex } from "@nexus/schemas";
 import { z } from "zod";
 import type { PaperBroker } from "./broker";
 import type { ReplayResult } from "./replay";

@@ -9,8 +9,8 @@ import { join } from "node:path";
 import http from "node:http";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { createIntakeServer, type IntakeApi } from "@hades/adapters";
-import { hashArgs, SkillManifest, type Grant } from "@hades/schemas";
+import { createIntakeServer, type IntakeApi } from "@nexus/adapters";
+import { hashArgs, SkillManifest, type Grant } from "@nexus/schemas";
 import {
   Keyring,
   ScanPolicy,
@@ -22,7 +22,7 @@ import {
   scanSkill,
   serializeSkillMd,
   signSkill,
-} from "@hades/skills";
+} from "@nexus/skills";
 import { generateKeyPairSync } from "node:crypto";
 import { HUMAN, type CompanyRig } from "./company";
 import { reply } from "./fakes";

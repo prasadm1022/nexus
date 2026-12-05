@@ -1,4 +1,4 @@
-import type { ActionClass, Grant } from "@hades/schemas";
+import type { ActionClass, Grant } from "@nexus/schemas";
 
 /**
  * Conservative grant intersection used inside org (HR hands, skill layers). vaultd does the

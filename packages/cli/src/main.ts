@@ -1,4 +1,4 @@
-/** The bundle entry: `dist/hades.mjs` is this file plus everything it imports. */
+/** The bundle entry: `dist/nexus.mjs` is this file plus everything it imports. */
 import { runCli } from "./cli";
 import { defaultContext } from "./context";
 

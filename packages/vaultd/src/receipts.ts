@@ -12,7 +12,7 @@ import {
   type AuditPort,
   type ClockPort,
   type IdPort,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { ReceiptError } from "./errors";
 import { Mutex, type Store } from "./store";
 

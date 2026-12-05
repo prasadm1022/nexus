@@ -1,4 +1,4 @@
-# @hades/trading
+# @nexus/trading
 
 Deterministic **paper** trading: a simulated broker with a risk gate, a replay simulator with
 strict point-in-time data, a scorecard, and a clean-days counter with a live-trading checklist.
@@ -36,7 +36,7 @@ import {
   PaperClock,
   daysFromReplay,
   evaluateLiveGates,
-} from "@hades/trading";
+} from "@nexus/trading";
 
 const data = new CsvMarketData([{ instrument, csv: csvText, interval: "1d" }]); // text in: no file access here
 const run = await replay({ broker: brokerConfig, data, strategy }); // rejects with ReplayError if invalid
@@ -76,7 +76,7 @@ the same `stateDigest()`.
 
 `ClosedTrade.settledAt` is the time a trade's outcome counts as final: the close plus
 `settlementLagHours` (24 by default). A trading lesson drawn from the trade may not unlock before
-it (`Lesson.unlocksAt` in `@hades/schemas`); `lessonUnlocksAt(trades)` gives the time for a lesson
+it (`Lesson.unlocksAt` in `@nexus/schemas`); `lessonUnlocksAt(trades)` gives the time for a lesson
 that depends on several trades, and `settledTrades(trades, asOf)` filters to what is final.
 
 ## Scorecard (HV-092)

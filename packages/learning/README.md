@@ -1,4 +1,4 @@
-# @hades/learning
+# @nexus/learning
 
 The learning plane: it records every run, turns failures into lessons and repeated successes into candidate skills, tests candidates in quarantine, moves them up a signed ladder, and moves a task type from the external teacher to the employee's own brain only after the employee passes held-out tests.
 
@@ -22,7 +22,7 @@ Status: first public release (v3.0.0), no external security review. The gate sui
 | shared | `store`      | `LearningStore` with an in-memory and a `node:sqlite` implementation, one contract suite, idempotent migrations. `records` holds every persisted shape.                                        |
 | shared | `screen`     | One screen for learned text (lessons, notes, candidate text): the skill scanner plus rules for URLs, hosts, widening hands, skipping a gate and secrets.                                       |
 
-Memory (HV-078) is a separate package: [`@hades/memory`](../memory/README.md).
+Memory (HV-078) is a separate package: [`@nexus/memory`](../memory/README.md).
 
 ## How a run flows through it
 

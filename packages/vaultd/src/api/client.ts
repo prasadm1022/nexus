@@ -18,7 +18,7 @@ import type {
   EgressPort,
   GatewayPort,
   TokenIssuerPort,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 import { ApprovalError } from "../errors";
 import {

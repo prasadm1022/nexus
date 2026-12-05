@@ -1,14 +1,14 @@
 /**
  * Recurring work, the CLI's part: the record of what ran, the lock that keeps two timers from
  * running at once, and the ticket one slot opens. When work is due is decided by `dueRuns` in
- * `@hades/org` (pure); nothing here starts a daemon or a timer: the user's cron or systemd timer
- * calls `hades schedule run-due`.
+ * `@nexus/org` (pure); nothing here starts a daemon or a timer: the user's cron or systemd timer
+ * calls `nexus schedule run-due`.
  *
  * Recurring work is authorized once, by a person, like any goal: `schedule enable` binds a charter
  * a person already confirmed (and that is still active) to a schedule, and every slot's ticket
  * belongs to that charter. Without the binding, or once the charter is no longer active, a due
  * slot opens nothing. A ticket does not run by itself either: it goes through the same gated loop
- * (`hades run`), with the budget, vetoes and cards that apply to any ticket.
+ * (`nexus run`), with the budget, vetoes and cards that apply to any ticket.
  */
 import { createHash } from "node:crypto";
 import {
@@ -23,8 +23,8 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname } from "node:path";
-import { nextSlot, type DueRun, type OrgTicket, type SopDefinition } from "@hades/org";
-import type { Charter } from "@hades/schemas";
+import { nextSlot, type DueRun, type OrgTicket, type SopDefinition } from "@nexus/org";
+import type { Charter } from "@nexus/schemas";
 import { z } from "zod";
 import { CliError, ExitCode } from "./exit";
 

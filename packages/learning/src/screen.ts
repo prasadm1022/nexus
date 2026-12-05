@@ -1,5 +1,5 @@
-import { SkillManifest, type ScanFinding } from "@hades/schemas";
-import { SEVERITIES, scanSkill } from "@hades/skills";
+import { SkillManifest, type ScanFinding } from "@nexus/schemas";
+import { SEVERITIES, scanSkill } from "@nexus/skills";
 import { failsScrubber, type Scrub } from "./util";
 
 /*

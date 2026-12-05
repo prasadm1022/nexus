@@ -7,7 +7,7 @@
  *
  * Where the key comes from. The vault's keys only exist while the vault is unlocked, and vaultd
  * has no route that hands one out, so sealing needs the passphrase in this process, for the length
- * of one run. That is why recording is a switch a person turns on (`hades learn on`) and why a
+ * of one run. That is why recording is a switch a person turns on (`nexus learn on`) and why a
  * run with no terminal and no `--passphrase-stdin` is not recorded: the alternative would be a
  * key lying next to the data. What the process keeps is one purpose key (see `unlockTraceKey`),
  * zeroed when the run ends.
@@ -17,7 +17,7 @@
  * person approved, and no agent or CLI process holds that key.
  */
 import { chmodSync, existsSync } from "node:fs";
-import type { TeacherRunRecord } from "@hades/adapters";
+import type { TeacherRunRecord } from "@nexus/adapters";
 import {
   DEFAULT_TERMS,
   LearningError,
@@ -30,10 +30,10 @@ import {
   type SqliteLearningStore,
   type TermsTable,
   type TraceCipher,
-} from "@hades/learning";
-import type { LessonSink } from "@hades/org";
-import type { RunEventSink } from "@hades/runtime";
-import { Trace, newId, type AuditPort, type RunResult } from "@hades/schemas";
+} from "@nexus/learning";
+import type { LessonSink } from "@nexus/org";
+import type { RunEventSink } from "@nexus/runtime";
+import { Trace, newId, type AuditPort, type RunResult } from "@nexus/schemas";
 import {
   FieldCipher,
   KeyRing,
@@ -41,10 +41,10 @@ import {
   readKeystore,
   scrub,
   type unsafeTestKdfParams,
-} from "@hades/vault";
+} from "@nexus/vault";
 import { flag, type Invocation } from "./command";
 import { passphraseFor } from "./cmd/init";
-import type { HadesConfig, Paths } from "./config";
+import type { NexusConfig, Paths } from "./config";
 import { CliError, ExitCode } from "./exit";
 
 const SEALED = "vf1.";
@@ -89,7 +89,7 @@ const TRACE_PURPOSE = "learning-traces";
  * vault's `UNLOCK_FAILED` (exit 5) and opens nothing.
  */
 export async function unlockTraceKey(
-  cfg: Pick<HadesConfig, "vaultDir">,
+  cfg: Pick<NexusConfig, "vaultDir">,
   passphrase: string,
   testKdf?: typeof unsafeTestKdfParams,
 ): Promise<TraceKey> {
@@ -144,7 +144,7 @@ const clip = (s: string, n: number): string => (s.length > n ? `${s.slice(0, n -
 
 export function openLearning(o: {
   paths: Pick<Paths, "learningDb">;
-  cfg: Pick<HadesConfig, "model">;
+  cfg: Pick<NexusConfig, "model">;
   key: TraceKey;
   audit: AuditPort;
   terms: TermsTable;
@@ -277,7 +277,7 @@ export function openLearning(o: {
  */
 export async function startLearning(
   inv: Invocation,
-  cfg: HadesConfig,
+  cfg: NexusConfig,
   audit: AuditPort,
   progress: (line: string) => void,
 ): Promise<Learning | undefined> {

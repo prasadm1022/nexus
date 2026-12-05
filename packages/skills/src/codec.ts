@@ -1,11 +1,11 @@
-import { SkillManifest } from "@hades/schemas";
+import { SkillManifest } from "@nexus/schemas";
 import semver from "semver";
 import { isMap, isScalar, parseDocument, stringify } from "yaml";
 import { SkillError } from "./errors";
 
 /**
  * SKILL.md codec. The file is YAML front matter between `---` fences followed by a markdown body,
- * as in the Agent Skills layout, with hades fields (`license`, `version`, `requires`,
+ * as in the Agent Skills layout, with nexus fields (`license`, `version`, `requires`,
  * `task-types`, `origin`).
  *
  * strict  : unknown keys anywhere in the front matter are an error. Used for everything we sign.

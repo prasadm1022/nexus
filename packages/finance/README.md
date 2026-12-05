@@ -1,4 +1,4 @@
-# @hades/finance
+# @nexus/finance
 
 A double-entry ledger, the reports built on it, a monthly close pack, and draft-only records for
 invoices and payments. It is a bookkeeping engine. **It never moves money**: nothing in this
@@ -26,7 +26,7 @@ Tickets: HV-085 (ledger engine), HV-086 (reports and close pack).
   person reads. See "Drafts only" below.
 
 ```ts
-import { Ledger, smallBusinessChart, buildClosePack, closePackFiles } from "@hades/finance";
+import { Ledger, smallBusinessChart, buildClosePack, closePackFiles } from "@nexus/finance";
 
 const ledger = new Ledger({ clock });
 for (const a of smallBusinessChart()) ledger.addAccount(a);
@@ -84,7 +84,7 @@ Anything else naming the draft, including two entries, is reported as `mismatch`
 It identifies content; it is not a signature.
 
 `invariants.test.ts` reads the source and fails if the package imports anything beyond `zod`,
-`@hades/schemas` and its own modules, touches the network, files, processes or randomness, or does
+`@nexus/schemas` and its own modules, touches the network, files, processes or randomness, or does
 floating-point arithmetic. `drafts.test.ts` fails if the package exports anything named like
 send, execute, approve, schedule, wire or release.
 

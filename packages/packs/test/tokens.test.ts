@@ -6,15 +6,15 @@ import {
   type Grant,
   type RoleTemplate,
   type Team,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import {
   DEPARTMENTS,
   buildTokenRequest,
   intersectGrants,
   intersectLayers,
   toolCovers,
-} from "@hades/org";
-import { grantLayer } from "@hades/skills";
+} from "@nexus/org";
+import { grantLayer } from "@nexus/skills";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadAllPacks, type LoadedPack } from "../src/index";
 

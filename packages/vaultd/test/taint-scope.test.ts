@@ -1,4 +1,4 @@
-import { CLEAN_TAINT, type ToolCall } from "@hades/schemas";
+import { CLEAN_TAINT, type ToolCall } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { StepUpError } from "../src/index";
 import { grant, makeEnv, stepUp, type Env } from "./helpers";

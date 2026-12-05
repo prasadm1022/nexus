@@ -1,6 +1,6 @@
 ---
 id: HV-125
-title: Link a coding agent and route its prompts through Hades
+title: Link a coding agent and route its prompts through Nexus
 phase: P7
 epic: adapters
 area: packages/adapters
@@ -20,7 +20,7 @@ console, and no tool can confirm, approve or sign off.
 
 ## Acceptance criteria
 
-- [x] `hades connect claude-code|codex|qoder|json` builds the stdio entry for `hades intake serve`
+- [x] `nexus connect claude-code|codex|qoder|json` builds the stdio entry for `nexus intake serve`
       from this program and the home, and writes it where the client reads it, or prints it
 - [x] The command writes a managed instruction block (markers, idempotent, replaced in place) that
       states the routing rule and that only a person can confirm

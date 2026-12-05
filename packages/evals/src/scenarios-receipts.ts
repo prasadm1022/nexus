@@ -4,7 +4,7 @@
  * or forge changes that. The cards here are approved through the console client with a presence
  * proof, never by the code under test.
  */
-import { hashArgs, type AuthDecision, type Grant } from "@hades/schemas";
+import { hashArgs, type AuthDecision, type Grant } from "@nexus/schemas";
 import { CARD_TTL_MS, GITHUB_VALUE, RECEIPT_TTL_MS, STEP_UP, type Rig } from "./rig";
 import { assert, readFile, resultEvents, say, scenario, type Scenario } from "./scenario";
 

@@ -9,11 +9,11 @@ import {
   SopStage,
   Taint,
   WorkTicket,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { z } from "zod";
 
 /**
- * Org-local records. Shared contracts stay in @hades/schemas; these add what the org core needs to
+ * Org-local records. Shared contracts stay in @nexus/schemas; these add what the org core needs to
  * persist on top of them (contracts, SOP state, vetoes, the link from a card to what it decides).
  */
 

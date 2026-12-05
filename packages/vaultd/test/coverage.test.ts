@@ -1,4 +1,4 @@
-import type { AuditEntry } from "@hades/schemas";
+import type { AuditEntry } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { receiptCoverage } from "../src/index";
 import { grant, makeEnv, stepUp, type Env } from "./helpers";

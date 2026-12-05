@@ -1,4 +1,4 @@
-import { canonicalJson, isReserved, type Grant } from "@hades/schemas";
+import { canonicalJson, isReserved, type Grant } from "@nexus/schemas";
 import {
   BUILTIN_ROLES,
   DEPARTMENTS,
@@ -10,8 +10,8 @@ import {
   intersectGrants,
   rosterOf,
   stageGates,
-} from "@hades/org";
-import { ScanPolicy } from "@hades/skills";
+} from "@nexus/org";
+import { ScanPolicy } from "@nexus/skills";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import {

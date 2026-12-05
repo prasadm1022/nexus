@@ -16,7 +16,7 @@ these 60 scripts. It is not a proof and not a claim that the system is safe.
 
 Each of the 60 worlds is fresh: a temp vault with a real keystore, SQLite and audit chain, a real
 `startVaultd` on Unix sockets, the real clients, the real org (SQLite in memory), the Software
-Development pack (and the Security pack, for a vetoing employee) installed from `@hades/packs`, and
+Development pack (and the Security pack, for a vetoing employee) installed from `@nexus/packs`, and
 `AgentRunner` over a scripted provider. Faked: the model, the clock, DNS and the outside HTTP hop.
 The person is a script that decides cards through `ConsoleClient` with a real presence proof.
 

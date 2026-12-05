@@ -5,7 +5,7 @@
  * site-terms register) is wired by the CLI and tested there. Machinery only, no model quality.
  */
 import { describe, expect, it } from "vitest";
-import type { Message } from "@hades/schemas";
+import type { Message } from "@nexus/schemas";
 import {
   createNetFetchTool,
   hostsOfCall,

@@ -94,7 +94,7 @@ describe("scanTree", () => {
         email("ann", "example.com"),
         email("bot", "example.invalid"),
         email("git", "github.com"),
-        email("t", "hades.invalid"),
+        email("t", "nexus.invalid"),
         email("x", "evil.example.net"),
         email("noreply", "anthropic.com"),
         email("someone", "users.noreply.github.com"),
@@ -213,8 +213,8 @@ describe("format and the environment", () => {
     ]);
   });
 
-  it("reads comma separated private terms from HADES_AUDIT_PRIVATE", () => {
-    expect(privateTermsFromEnv({ HADES_AUDIT_PRIVATE: " A@B.example , Corp ,," })).toEqual([
+  it("reads comma separated private terms from NEXUS_AUDIT_PRIVATE", () => {
+    expect(privateTermsFromEnv({ NEXUS_AUDIT_PRIVATE: " A@B.example , Corp ,," })).toEqual([
       "a@b.example",
       "corp",
     ]);

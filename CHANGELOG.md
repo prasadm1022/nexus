@@ -1,8 +1,28 @@
 # Changelog
 
-All notable changes to hades-vault are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project intends to follow [Semantic Versioning](https://semver.org/) from its first release.
+All notable changes to Nexus (named hades-vault until v3.1) are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project intends to follow [Semantic Versioning](https://semver.org/) from its first release.
 
 The first release of this project, v3.0.0, follows the earlier project's 2.0.0: see [RELEASE_NOTES.md](RELEASE_NOTES.md). [`tickets/INDEX.md`](tickets/INDEX.md) says what is done, partial or planned.
+
+## [Unreleased] - planned as 3.1.0 "Nexus"
+
+### Changed
+
+- **Hades is now Nexus.** The command is `nexus` (`dist/nexus.mjs`), the packages are `@nexus/*`, the data folder is `~/.nexus` and the variables are `NEXUS_HOME`, `NEXUS_DEBUG` and `NEXUS_AUDIT_PRIVATE`. The MCP server a coding agent sees is `nexus`, and the managed block in `CLAUDE.md` or `AGENTS.md` uses `nexus:begin`/`nexus:end` markers. The trust kernel is still called the vault, and `vaultd` keeps its name.
+- Node 26 LTS is the target; Node 24.11 or newer works (`engines`, `.nvmrc`, CI and `nexus doctor`).
+- The dashboard is part of this repository (`packages/dashboard`), ported from React to SolidJS: about 201 KB of JavaScript against 394 KB.
+
+### Kept working from 3.0 (removed in 4.0)
+
+- `node hades.mjs ...` runs `nexus.mjs` and says so on stderr.
+- `HADES_HOME`, `HADES_DEBUG` and `HADES_AUDIT_PRIVATE` are still read when the `NEXUS_` name is not set; `HADES_HOME` prints a deprecation line.
+- A v3.0 home in `~/.hades` is still used when `~/.nexus` does not exist, with a line on stderr saying so.
+- `nexus connect` replaces a v3.0 `hades` intake server entry and a `hades-vault` managed block in place, and leaves a server named `hades` that is not the intake server alone.
+- Ticket IDs `HV-…` stay valid; new tickets may use `NX-…`.
+
+### Not renamed, on purpose
+
+- Stored formats and crypto domain labels (`hades-vault/v1/…`, `hades-skill-signature/1`, `hades.ledger.snapshot`, the keystore service name and others), the `x-hades-issuer` header between the CLI and vaultd, and the `hv-secret://` handle scheme. Changing them would make existing vaults, signed skills and stored handles unreadable.
 
 ## [3.0.0] - 2026-12-04
 

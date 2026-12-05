@@ -60,7 +60,7 @@ broker.ts`, `redactFragments`). Limits: secrets shorter than 16 characters are m
   (`vault.sqlite`), through a caller's wording or through the arguments of a reserved call. Card
   text is now redacted before it is clipped; the hash still binds the real arguments, and a
   scrubber that throws withholds the text.
-- **`runVaultd()`** is exported from `@hades/vaultd`; `main.ts` and `hades vault serve` both use it.
+- **`runVaultd()`** is exported from `@nexus/vaultd`; `main.ts` and `nexus vault serve` both use it.
 - **vaultd's catalog** now knows `git.draft_pr` (write-external, a receipt and no card), the
   reserved neighbours its file names (`git.merge_pr`, `git.mark_ready`, `deploy.production`) and
   the operations of the connectors that ship (`mail-read`, `mail-send`, `calendar`). A drift test

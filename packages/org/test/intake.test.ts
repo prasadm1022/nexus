@@ -1,4 +1,4 @@
-import { hashArgs } from "@hades/schemas";
+import { hashArgs } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { DEPARTMENTS } from "../src/departments";
 import {

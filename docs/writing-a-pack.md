@@ -1,8 +1,8 @@
 # Writing a pack
 
-A pack is the content of one department: role templates, SOPs and skills, as data. Adding a pack never means changing the core. This guide covers the layout, the three kinds of file, the limits the loader enforces, and the tests. The [packs README](../packages/packs/README.md) is the reference. The contributor skills [`hades-add-department`](../.claude/skills/hades-add-department/SKILL.md) and [`hades-skill-authoring`](../.claude/skills/hades-skill-authoring/SKILL.md) hold the checklists, and the [add-a-department runbook](../knowledge/runbooks/add-a-department.md) walks the whole change.
+A pack is the content of one department: role templates, SOPs and skills, as data. Adding a pack never means changing the core. This guide covers the layout, the three kinds of file, the limits the loader enforces, and the tests. The [packs README](../packages/packs/README.md) is the reference. The contributor skills [`nexus-add-department`](../.claude/skills/nexus-add-department/SKILL.md) and [`nexus-skill-authoring`](../.claude/skills/nexus-skill-authoring/SKILL.md) hold the checklists, and the [add-a-department runbook](../knowledge/runbooks/add-a-department.md) walks the whole change.
 
-hades-vault has had no external security review. Pack tests use scripted executors and no model. They show the machinery works and the data is consistent. They say nothing about how well a model follows your skill.
+nexus has had no external security review. Pack tests use scripted executors and no model. They show the machinery works and the data is consistent. They say nothing about how well a model follows your skill.
 
 ## What a pack changes today
 
@@ -80,7 +80,7 @@ A SOP says how a department's teams run the fixed loop for some task types. The 
 - `taskTypes` are `*` (the department default) or `<department>.<task>` in the SOP's own department. Two SOPs may not claim one task type.
 - A stage may add `instructions` (appended to the built-in text, up to 2000 characters), `roles` to try first, and `requires`. Each inner list in `requires` is one requirement met by any one of its evidence kinds: test-run, diff, report, citation, scan, approval or log. Every requirement must be met.
 - `maxFixRounds` runs from 0 to 3. A pack can lower the limit and never raise it.
-- `schedule` is optional: `every 6h` or `daily 09:00 UTC`. It opens one ticket per slot under a charter you bind with `hades schedule enable`. It starts nothing by itself.
+- `schedule` is optional: `every 6h` or `daily 09:00 UTC`. It opens one ticket per slot under a charter you bind with `nexus schedule enable`. It starts nothing by itself.
 
 The loader refuses a SOP that asks for evidence no hands in the department can produce, a stage role outside the department roster and a task type outside the department.
 
@@ -129,7 +129,7 @@ The level decides what a finding means. Quarantine never blocks. Personal blocks
 
 `installPacks` puts every skill in quarantine unless you pass a level. A quarantined skill has an empty grant layer: no tools and no network. Pack skills ship unsigned, because the signing key is held by the security lead on hardware and never by an agent. At team level and above the registry refuses an unsigned skill, and nothing from the pack is registered. A skill whose bytes changed since the loader read it is refused too.
 
-The content hash covers every file in the skill folder, so adding or editing any file changes the hash and voids the signature. There is no `hades` command to sign or promote a skill yet. Do not try to sign from a script.
+The content hash covers every file in the skill folder, so adding or editing any file changes the hash and voids the signature. There is no `nexus` command to sign or promote a skill yet. Do not try to sign from a script.
 
 ## Tests
 
@@ -142,11 +142,11 @@ npx eslint packages/packs && npx prettier --check packages/packs
 npm run check:license
 ```
 
-Use scripted providers and fake clocks. No test may use the network. To see what a pack adds, run `hades packs list`, from the built bundle or from source:
+Use scripted providers and fake clocks. No test may use the network. To see what a pack adds, run `nexus packs list`, from the built bundle or from source:
 
 ```
-npm run build && node dist/hades.mjs packs list
+npm run build && node dist/nexus.mjs packs list
 node --import tsx packages/cli/src/main.ts packs list
 ```
 
-A pack the loader refuses stops `run`, `packs list` and `schedule` with its own message, before vaultd is asked anything. The build copies the packs to `dist/packs`, and `dist/hades.mjs` reads them from there; a `hades.mjs` copied away on its own has no packs folder beside it, so it cannot list packs.
+A pack the loader refuses stops `run`, `packs list` and `schedule` with its own message, before vaultd is asked anything. The build copies the packs to `dist/packs`, and `dist/nexus.mjs` reads them from there; a `nexus.mjs` copied away on its own has no packs folder beside it, so it cannot list packs.

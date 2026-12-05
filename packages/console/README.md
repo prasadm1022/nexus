@@ -1,4 +1,4 @@
-# @hades/console
+# @nexus/console
 
 The local approval console: a small web UI where the CEO reads approval cards exactly as the vault
 restated them, approves or denies them with a presence check, confirms charters, signs off work,
@@ -10,7 +10,7 @@ Status: first public release (v3.0.0), no external security review. Do not descr
 ## Public API
 
 ```ts
-import { createConsoleHandler, listenConsole } from "@hades/console";
+import { createConsoleHandler, listenConsole } from "@nexus/console";
 
 // Mount anywhere: a plain node:http request listener.
 const { handler, newLaunchKey } = createConsoleHandler({ backend, allowedHosts, approvers });
@@ -86,7 +86,7 @@ contrast was not measured.
 
 - **Not mounted inside vaultd.** ADR 0002 has vaultd serve the console. vaultd's own entry point is
   outside this package and does not mount it, and the budget and charter views need org's store,
-  which should not be loaded into the key-holding process. Today `hades console` (in the CLI)
+  which should not be loaded into the key-holding process. Today `nexus console` (in the CLI)
   serves it from a keyless process that holds only the console endpoint. The passphrase typed in
   the browser therefore passes through that process's memory on its way to vaultd. The handler takes
   any backend, so vaultd can mount it later.

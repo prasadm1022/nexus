@@ -187,7 +187,7 @@ export class DockerSandbox implements SandboxAdapter {
 
   async run(req: ExecRequest): Promise<ExecResult> {
     const docker = this.o.dockerBinary ?? "docker";
-    const name = `hades-exec-${randomBytes(6).toString("hex")}`;
+    const name = `nexus-exec-${randomBytes(6).toString("hex")}`;
     const args = buildDockerArgs(this.o, req, name);
     const r = await this.cmd(docker, args, {
       cwd: "/",

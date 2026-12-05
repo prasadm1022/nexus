@@ -13,7 +13,7 @@ writes dossiers in which every claim can be checked. Runs no code.
 
 A dossier is `dossier.json` plus one saved snapshot per source (`sources/S<n>.txt`). Each claim has
 one to five citations and each citation is a source id and a verbatim quote. `verifyDossier` in
-`@hades/packs` checks, in plain code with no model and no network, that: the schema holds, every
+`@nexus/packs` checks, in plain code with no model and no network, that: the schema holds, every
 source has a snapshot whose sha256 matches, every quote is in its snapshot (whitespace and
 typographic quotes normalised), and every number in a claim appears in one of its quotes. The
 citation checker then reads each claim beside its quotes for meaning, which code cannot do. The tool

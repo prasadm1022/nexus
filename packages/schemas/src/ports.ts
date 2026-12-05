@@ -136,7 +136,7 @@ export interface RunResult {
   pendingCardId?: string;
 }
 
-/** The agent loop. Implemented by @hades/runtime; org and learning call it through this port. */
+/** The agent loop. Implemented by @nexus/runtime; org and learning call it through this port. */
 export interface AgentRunnerPort {
   run(input: RunInput): Promise<RunResult>;
 }

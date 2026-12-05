@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ProviderRequest } from "@hades/schemas";
+import type { ProviderRequest } from "@nexus/schemas";
 import {
   OWN_HOSTED,
   OWN_SMALL,

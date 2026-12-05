@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { RoleRegistry, SopRegistry } from "@hades/org";
-import { Keyring, SkillError, SkillRegistry } from "@hades/skills";
+import { RoleRegistry, SopRegistry } from "@nexus/org";
+import { Keyring, SkillError, SkillRegistry } from "@nexus/skills";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   PackError,

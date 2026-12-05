@@ -2,7 +2,7 @@
  * In-process implementations of the two API surfaces, built from a vaultd core. The server
  * serves exactly these objects, so what a socket caller can do is what these allow and no more.
  */
-import type { AuditPort, Grant, TokenRequest } from "@hades/schemas";
+import type { AuditPort, Grant, TokenRequest } from "@nexus/schemas";
 import { z } from "zod";
 import { approvalDeciderFacade, approvalPortFacade } from "../approvals";
 import {

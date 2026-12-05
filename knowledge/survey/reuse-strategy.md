@@ -1,14 +1,14 @@
 # Reuse strategy
 
-The survey planned to build hades-vault from the useful parts of other projects. This page records that plan, says plainly what actually happened, and sets the rules for any reuse from now on. The rules themselves are in the [license and reuse policy](../policies/license-and-reuse.md); this page is the story around them.
+The survey planned to build nexus from the useful parts of other projects. This page records that plan, says plainly what actually happened, and sets the rules for any reuse from now on. The rules themselves are in the [license and reuse policy](../policies/license-and-reuse.md); this page is the story around them.
 
 ## What this build did
 
 **This build wrote its code fresh and vendored nothing.** The survey planned to reuse 118 components. The code in this repository did not take them.
 
 - There is no `third_party/` directory, so there is no `ORIGIN.json` and nothing vendored. `npm run check:license` fails on a vendored directory without provenance, and it passes.
-- No tracked code or configuration file carries another project's copyright notice. Where a source file has a header at all, it says `Copyright (c) hades-vault contributors`, usually with `Written from scratch for this repository`.
-- Package READMEs and tickets say so where it mattered: the secret scrubber's rules were written from vendors' public token-format documentation and no scanner's rules or tests were copied (`@hades/vault`, HV-016); the ledger is written from accounting principles with no code copied or ported (`@hades/finance`); position sizing is the standard fixed-fractional rule written from scratch (`@hades/trading`); the egress broker took only the idea of injecting a credential at the last network hop (HV-023); and the software development, R&D, executive and HR packs were written fresh and are recorded as `new` (HV-064, HV-065, HV-066).
+- No tracked code or configuration file carries another project's copyright notice. Where a source file has a header at all, it says `Copyright (c) nexus contributors`, usually with `Written from scratch for this repository`.
+- Package READMEs and tickets say so where it mattered: the secret scrubber's rules were written from vendors' public token-format documentation and no scanner's rules or tests were copied (`@nexus/vault`, HV-016); the ledger is written from accounting principles with no code copied or ported (`@nexus/finance`); position sizing is the standard fixed-fractional rule written from scratch (`@nexus/trading`); the egress broker took only the idea of injecting a credential at the last network hop (HV-023); and the software development, R&D, executive and HR packs were written fresh and are recorded as `new` (HV-064, HV-065, HV-066).
 - The direct npm dependencies are listed with their licenses in [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md), which `scripts/third-party-notices.mjs` generates. That is the only third-party code in the repository.
 - Scanners such as trivy, semgrep, gitleaks and ZAP are `integrate` entries in HV-083: separate, pinned processes an operator installs. The repository holds adapters for their reports and tool specs, not their code, and ships none of them.
 

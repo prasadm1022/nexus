@@ -1,4 +1,4 @@
-import type { ScanFinding, SkillLevel, SkillManifest } from "@hades/schemas";
+import type { ScanFinding, SkillLevel, SkillManifest } from "@nexus/schemas";
 import { SIGNATURE_FILE, SKILL_FILE, type SkillFile } from "./files";
 import {
   ACTION_PATTERNS,

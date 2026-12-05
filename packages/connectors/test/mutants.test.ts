@@ -3,7 +3,7 @@
  * Each mutant is the reference connector with one rule broken; the suite must name the case.
  */
 import { describe, expect, it } from "vitest";
-import { CLEAN_TAINT, type EgressPort, type EgressRequest } from "@hades/schemas";
+import { CLEAN_TAINT, type EgressPort, type EgressRequest } from "@nexus/schemas";
 import { z } from "zod";
 import {
   ConnectorError,

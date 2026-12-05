@@ -4,8 +4,8 @@ import type {
   IdPort,
   ProviderRequest,
   ProviderResponse,
-} from "@hades/schemas";
-import { sha256Hex } from "@hades/schemas";
+} from "@nexus/schemas";
+import { sha256Hex } from "@nexus/schemas";
 import {
   ScanPolicy,
   frontMatterLineCount,
@@ -16,7 +16,7 @@ import {
   type CompleteFn,
   type EvalCheck,
   type PriceFn,
-} from "@hades/skills";
+} from "@nexus/skills";
 import { z } from "zod";
 import { fail } from "./errors";
 import type { EvalBoard } from "./evalboard";

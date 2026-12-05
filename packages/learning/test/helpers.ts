@@ -9,9 +9,9 @@ import {
   type ProviderRequest,
   type Taint,
   type TraceStep,
-} from "@hades/schemas";
-import type { RunEvent } from "@hades/runtime";
-import { computeContentHash, serializeSkillMd } from "@hades/skills";
+} from "@nexus/schemas";
+import type { RunEvent } from "@nexus/runtime";
+import { computeContentHash, serializeSkillMd } from "@nexus/skills";
 import { AesGcmCipher, TraceArchive } from "../src/archive";
 import type { CandidateRecord } from "../src/records";
 import { createMemoryStore, type LearningStore } from "../src/store";
@@ -216,7 +216,7 @@ export function makeTrace(over: Partial<Trace> & { tools?: string[] } = {}): Tra
     runId: "run_x1",
     employeeId: "emp_1",
     taskType: "software-development.lint-fix",
-    executor: { kind: "own", provider: "hades-own", plan: "any", model: "own-1" },
+    executor: { kind: "own", provider: "nexus-own", plan: "any", model: "own-1" },
     steps,
     outcome: "success",
     cost: { inputTokens: 10, outputTokens: 5, usdMicros: 100 },

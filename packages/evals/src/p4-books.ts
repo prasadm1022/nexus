@@ -1,5 +1,5 @@
 /**
- * The books for Gate P4: a real `@hades/finance` ledger behind the Finance pack's tool names, and
+ * The books for Gate P4: a real `@nexus/finance` ledger behind the Finance pack's tool names, and
  * the Security pack's report tool. The accountant's run posts entries through `ledger.post` (a
  * write-local tool, so the gateway authorizes each call), and the close pack is built from the
  * ledger afterwards. Nothing here moves money: entries are bookkeeping.
@@ -15,9 +15,9 @@ import {
   renderCloseMarkdown,
   smallBusinessChart,
   type ClosePack,
-} from "@hades/finance";
-import { renderFact } from "@hades/vaultd";
-import type { ClockPort } from "@hades/schemas";
+} from "@nexus/finance";
+import { renderFact } from "@nexus/vaultd";
+import type { ClockPort } from "@nexus/schemas";
 import type { ExtraTool } from "./company";
 
 const obj = (props: Record<string, unknown>, required: string[] = Object.keys(props)) =>

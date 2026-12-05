@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const pkgsDir = resolve(root, "packages");
 const wanted = process.argv
   .slice(2)
-  .map((a) => a.replace(/^@hades\//, "").replace(/^packages\//, ""));
+  .map((a) => a.replace(/^@nexus\//, "").replace(/^packages\//, ""));
 const all = readdirSync(pkgsDir, { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(resolve(pkgsDir, d.name, "tsconfig.json")))
   .map((d) => d.name);
@@ -46,7 +46,7 @@ const worker = async () => {
     const name = queue.shift();
     const r = await run(name);
     results.push(r);
-    console.log(`${r.code === 0 ? "ok  " : "FAIL"} @hades/${name}`);
+    console.log(`${r.code === 0 ? "ok  " : "FAIL"} @nexus/${name}`);
     if (r.code !== 0) console.log(r.out.trim());
   }
 };

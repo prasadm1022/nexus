@@ -1,13 +1,13 @@
 ---
-name: hades-skill-authoring
-description: How to write a SKILL.md for a hades-vault pack. Use when creating or editing a skill under packages/packs, importing a community skill, or fixing scanner findings. Covers front matter, the requires block, license and origin, body style, what the scanner flags, quarantine and signing.
+name: nexus-skill-authoring
+description: How to write a SKILL.md for a nexus pack. Use when creating or editing a skill under packages/packs, importing a community skill, or fixing scanner findings. Covers front matter, the requires block, license and origin, body style, what the scanner flags, quarantine and signing.
 license: MIT
 version: 0.1.0
 ---
 
 # Writing a pack skill
 
-Pack skills are what hades employees load. They are different from the Claude Code skills in `.claude/skills/`, which are for contributors. A pack skill is untrusted input until it is hashed, scanned and signed.
+Pack skills are what nexus employees load. They are different from the Claude Code skills in `.claude/skills/`, which are for contributors. A pack skill is untrusted input until it is hashed, scanned and signed.
 
 ## File layout
 
@@ -85,7 +85,7 @@ Severity and level decide block, warn or allow. Quarantine never blocks; persona
 
 ## Importing a community skill
 
-Never bulk-install. Each candidate needs a declared license on the allowlist, a scanner pass, a signature, and an `origin` record. A skill without a license is reference only. See the `hades-license-policy` skill.
+Never bulk-install. Each candidate needs a declared license on the allowlist, a scanner pass, a signature, and an `origin` record. A skill without a license is reference only. See the `nexus-license-policy` skill.
 
 ## Checklist
 

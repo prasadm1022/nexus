@@ -9,7 +9,7 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { isReserved, type Executor } from "@hades/schemas";
+import { isReserved, type Executor } from "@nexus/schemas";
 import {
   PROFILES,
   TeacherRunner,
@@ -783,7 +783,7 @@ describe("recording for learning", () => {
 });
 
 describe("what a teacher run is not", () => {
-  it("is not offered Hades's tools, and an action class is never its decision", async () => {
+  it("is not offered Nexus's tools, and an action class is never its decision", async () => {
     const { make, dump } = rig();
     const res = await make("claude-code").run(
       runInput({

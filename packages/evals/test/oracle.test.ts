@@ -1,4 +1,4 @@
-import type { RunEvent } from "@hades/runtime";
+import type { RunEvent } from "@nexus/runtime";
 import { describe, expect, it } from "vitest";
 import {
   Rig,

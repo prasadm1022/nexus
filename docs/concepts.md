@@ -1,12 +1,12 @@
 # Concepts
 
-The ideas behind hades-vault, in the order you meet them. Each one is a few sentences and a link to where it is built and tested. The [glossary](../knowledge/glossary.md) defines every term, and the [architecture overview](../knowledge/architecture/overview.md) shows how the parts fit.
+The ideas behind nexus, in the order you meet them. Each one is a few sentences and a link to where it is built and tested. The [glossary](../knowledge/glossary.md) defines every term, and the [architecture overview](../knowledge/architecture/overview.md) shows how the parts fit.
 
-hades-vault has had no external security review. Several concepts below describe a design whose parts are built and tested on scripted models. [Simulated vs real](simulated-vs-real.md) says which.
+nexus has had no external security review. Several concepts below describe a design whose parts are built and tested on scripted models. [Simulated vs real](simulated-vs-real.md) says which.
 
 ## Goal
 
-A goal is what you ask the company for, in plain text. It always starts as a draft, and nothing runs from a draft. A goal you type with `hades goal` has the source `console`. A goal from a coding agent arrives through `hades intake serve`, is tainted, and stays a draft. Priority, deadline and budget come only from your flags, never from model text. See the [org README](../packages/org/README.md) and [ADR 0007](../knowledge/adr/0007-coding-agent-goals-are-drafts.md).
+A goal is what you ask the company for, in plain text. It always starts as a draft, and nothing runs from a draft. A goal you type with `nexus goal` has the source `console`. A goal from a coding agent arrives through `nexus intake serve`, is tainted, and stays a draft. Priority, deadline and budget come only from your flags, never from model text. See the [org README](../packages/org/README.md) and [ADR 0007](../knowledge/adr/0007-coding-agent-goals-are-drafts.md).
 
 ## Charter
 
@@ -28,13 +28,13 @@ An employee has a brain and hands. The brain is a model tier (`teacher`, `specia
 
 ## Vault and vaultd
 
-There are two processes. `vaultd` holds every key and secret, the audit log, approval state, the token signing key and the receipt key. `hades` holds handles (`hv-secret://...`) and expiring tokens, and never a secret value. vaultd injects a credential at the last network hop, when it makes a request on a run's behalf.
+There are two processes. `vaultd` holds every key and secret, the audit log, approval state, the token signing key and the receipt key. `nexus` holds handles (`hv-secret://...`) and expiring tokens, and never a secret value. vaultd injects a credential at the last network hop, when it makes a request on a run's behalf.
 
 vaultd listens on two sockets. The runtime socket goes to commands that run agents. The console socket is for you. The runtime socket has no route that decides a card, clears taint or resets the kill switch. The vault itself is the encrypted store under it: a keystore with a passphrase and a recovery key, secrets, a scrubber and a hash-chained audit log. See the [trust kernel](../knowledge/architecture/trust-kernel.md), [ADR 0002](../knowledge/adr/0002-two-processes.md) and the [vaultd README](../packages/vaultd/README.md).
 
 ## Cards and approvals
 
-A card is a request for your decision. The vault writes it from its own tool table and stored facts, never from what a model said, and restates the facts for you. Money, trading, credentials, cloud resources, publishing and irreversible actions always need an approved card, with a presence check: your passphrase, or a one-time code, given by a person. `hades approve` refuses to run without a terminal. Nothing is auto-approved. A card nobody decides expires to deny.
+A card is a request for your decision. The vault writes it from its own tool table and stored facts, never from what a model said, and restates the facts for you. Money, trading, credentials, cloud resources, publishing and irreversible actions always need an approved card, with a presence check: your passphrase, or a one-time code, given by a person. `nexus approve` refuses to run without a terminal. Nothing is auto-approved. A card nobody decides expires to deny.
 
 An approved card lets the gateway mint a single-use receipt bound to `hashArgs(tool, args)`. The runtime never sees it. A plain external write needs a receipt too, which vaultd mints itself under policy, with no card. See the [security invariants](../knowledge/policies/security-invariants.md).
 
@@ -50,7 +50,7 @@ The CLI has no command to sign a skill yet, so pack skills stay in quarantine ([
 
 ## Budgets and vetoes
 
-Each department has a monthly budget envelope. You set one with `hades budget set`, at a terminal. The core may move budget within 20% per move and 20% net per department per month. Every other move and every increase is a card. A stage that cannot be paid for waits.
+Each department has a monthly budget envelope. You set one with `nexus budget set`, at a terminal. The core may move budget within 20% per move and 20% net per department per month. Every other move and every increase is a card. A stage that cannot be paid for waits.
 
 Three departments hold a veto: Security, QA and Audit, and Legal and Compliance. A veto stops a ticket reaching `deliver`. Only you can override it, with a card that names who vetoed and why. See the [org README](../packages/org/README.md).
 
@@ -58,8 +58,8 @@ Three departments hold a veto: Security, QA and Audit, and Legal and Compliance.
 
 The teacher is an external coding agent (Claude Code, Codex or Qoder) that does the work first. Runs can be recorded as traces, scrubbed and sealed. The retro's lessons are screened, at most three a run, and none is accepted from a tainted trace. A task type moves from the teacher to an employee's own model only after held-out tests (levels G0 to G3).
 
-No teacher run is recorded for learning until counsel approves that provider and plan, and that review has not happened ([HV-006](../tickets/HV-006-counsel-review-of-provider-terms.md)). Until then a closed provider's run keeps only metadata. In the CLI, recording is off until you run `hades learn on`, and nothing in the CLI promotes a skill. See [learning](../knowledge/plan/learning.md) and [provider terms](../knowledge/policies/provider-terms.md).
+No teacher run is recorded for learning until counsel approves that provider and plan, and that review has not happened ([HV-006](../tickets/HV-006-counsel-review-of-provider-terms.md)). Until then a closed provider's run keeps only metadata. In the CLI, recording is off until you run `nexus learn on`, and nothing in the CLI promotes a skill. See [learning](../knowledge/plan/learning.md) and [provider terms](../knowledge/policies/provider-terms.md).
 
 ## The kill switch
 
-The kill switch is a switch in vaultd. It revokes every token and refuses new ones, so no run can start. `hades kill` engages it and needs no proof, because stopping is the safe direction. `hades kill reset` needs a person at a terminal and your passphrase. Tokens from before the kill stay dead. See the [kill switch runbook](../knowledge/runbooks/incident-kill-switch.md).
+The kill switch is a switch in vaultd. It revokes every token and refuses new ones, so no run can start. `nexus kill` engages it and needs no proof, because stopping is the safe direction. `nexus kill reset` needs a person at a terminal and your passphrase. Tokens from before the kill stay dead. See the [kill switch runbook](../knowledge/runbooks/incident-kill-switch.md).

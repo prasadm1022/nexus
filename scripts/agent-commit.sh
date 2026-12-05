@@ -12,7 +12,7 @@ msg="$1"
 shift
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
-exec 9>"${TMPDIR:-/tmp}/hades-vault-git.lock"
+exec 9>"${TMPDIR:-/tmp}/nexus-git.lock"
 flock 9
 git add -- "$@"
 if git diff --cached --quiet -- "$@"; then

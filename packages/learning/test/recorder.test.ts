@@ -375,7 +375,7 @@ describe("TraceRecorder: the provider-terms gate and taint decide trainingAllowe
       plans: { "claude-code": "api" },
     });
     expect(
-      store.traces.require(recordRun(rec, store, { provider: "hades-own", tier: "own" }))
+      store.traces.require(recordRun(rec, store, { provider: "nexus-own", tier: "own" }))
         .trainingAllowed,
     ).toBe(true);
     expect(

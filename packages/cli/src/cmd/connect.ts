@@ -1,5 +1,5 @@
 /**
- * `hades connect`: put the intake MCP server in front of a coding agent, and write the rule that
+ * `nexus connect`: put the intake MCP server in front of a coding agent, and write the rule that
  * says which prompts belong to the company.
  *
  * Nothing here decides anything: it writes a client's own config (or prints it) and a managed
@@ -7,7 +7,7 @@
  * three-tool intake of HV-060, so the link cannot widen what an agent may do.
  *
  * The registration is built from this program, not from a hard-coded install path, so the same
- * command works from a checkout under tsx, from the bundled `hades.mjs`, and from a linked install.
+ * command works from a checkout under tsx, from the bundled `nexus.mjs`, and from a linked install.
  */
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -16,14 +16,14 @@ import {
   LinkError,
   SERVER_NAME,
   codexToml,
-  hadesMcpEntry,
+  nexusMcpEntry,
   instructionBlock,
   mergeInstructionBlock,
   mergeMcpJson,
   type AgentTarget,
   type McpServerEntry,
   type MergeResult,
-} from "@hades/adapters";
+} from "@nexus/adapters";
 import { argc, flag, str, type CommandSpec, type Invocation, type Outcome } from "../command";
 import { readConfig } from "../config";
 import type { CliContext } from "../context";
@@ -110,16 +110,16 @@ function nextSteps(vaultd: { running: boolean; pid?: number }, target: Target): 
   lines.push(
     vaultd.running
       ? `vaultd is running${vaultd.pid === undefined ? "" : ` (pid ${vaultd.pid})`}.`
-      : "vaultd is not running: start it with `hades vault start` before the agent asks for anything.",
+      : "vaultd is not running: start it with `nexus vault start` before the agent asks for anything.",
   );
   if (target === "qoder")
     lines.push(
-      "Qoder: if it does not read .mcp.json at the folder's root, paste the entry `hades connect" +
+      "Qoder: if it does not read .mcp.json at the folder's root, paste the entry `nexus connect" +
         " json` prints into its MCP settings.",
     );
   lines.push(
     `Restart ${LABEL[target]} in that folder and give it a prompt. Work it starts is a draft until ` +
-      "a person confirms it: the card appears in the Hades console, and `hades trace` shows the " +
+      "a person confirms it: the card appears in the Nexus console, and `nexus trace` shows the " +
       "company.",
   );
   return lines.join("\n");
@@ -128,7 +128,7 @@ function nextSteps(vaultd: { running: boolean; pid?: number }, target: Target): 
 export const connectCommand: CommandSpec = {
   name: "connect",
   summary:
-    "link a coding agent to Hades: register the intake server and the rule that work goes through it",
+    "link a coding agent to Nexus: register the intake server and the rule that work goes through it",
   usage: ["connect claude-code|codex|qoder [--project <dir>] [--print]", "connect json"],
   // No default subcommand: the client decides the file, and guessing one would write the wrong one.
   subcommands: TARGETS,
@@ -149,7 +149,7 @@ export const connectCommand: CommandSpec = {
     const project = resolve(ctx.cwd, str(inv, "project") ?? ".");
     if (!existsSync(project) || !statSync(project).isDirectory())
       throw new CliError(ExitCode.usage, `no folder at ${project}`);
-    const entry = hadesMcpEntry(selfCommand(ctx), paths.home);
+    const entry = nexusMcpEntry(selfCommand(ctx), paths.home);
     const st = await daemonStatus(paths);
 
     if (target === "json" || flag(inv, "print")) {

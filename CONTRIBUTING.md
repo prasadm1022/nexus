@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. hades-vault has not had an external security review, so the most valuable contributions are careful ones: tests that try to break a control, reviews that read the trust kernel as an attacker would, and documentation that says only what is true.
+Thank you for helping. nexus has not had an external security review, so the most valuable contributions are careful ones: tests that try to break a control, reviews that read the trust kernel as an attacker would, and documentation that says only what is true.
 
 By taking part you agree to follow the [code of conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md), and never in a public issue.
 
@@ -41,7 +41,7 @@ npm run tickets -- status HV-012 in-progress
 
 The short version; `CLAUDE.md` has the full list.
 
-- TypeScript strict, ESM only, Node 26 LTS. Import other packages only as `@hades/<name>`. Depend on the port interfaces in `@hades/schemas`, not on another package's implementation.
+- TypeScript strict, ESM only, Node 26 LTS. Import other packages only as `@nexus/<name>`. Depend on the port interfaces in `@nexus/schemas`, not on another package's implementation.
 - Validate every external input with zod: files, sockets, model output, tool output, CLI flags. Fail closed.
 - Money is a decimal string of integer minor units, never a float. Hash structured data with `canonicalJson` and bind receipts with `hashArgs`.
 - Tests live in `packages/<name>/test/*.test.ts`. They are deterministic, use no network and no real sleeps, and cover failure and abuse cases as well as the happy path.
@@ -76,4 +76,4 @@ Docs under `knowledge/` describe the design and mark what is implemented, partia
 
 ## Working with Claude Code
 
-`.claude/skills/` holds skills for contributors: `hades-dev`, `hades-tickets`, `hades-security-invariants`, `hades-skill-authoring`, `hades-add-department` and `hades-license-policy`. `/next-ticket` finds the next unblocked ticket and starts it.
+`.claude/skills/` holds skills for contributors: `nexus-dev`, `nexus-tickets`, `nexus-security-invariants`, `nexus-skill-authoring`, `nexus-add-department` and `nexus-license-policy`. `/next-ticket` finds the next unblocked ticket and starts it.

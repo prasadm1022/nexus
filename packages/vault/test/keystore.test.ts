@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { Domain } from "@hades/schemas";
+import { Domain } from "@nexus/schemas";
 import { aeadDecrypt, aeadEncrypt } from "../src/crypto";
 import { isVaultError } from "../src/errors";
 import { unsafeTestKdfParams } from "../src/kdf";

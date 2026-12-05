@@ -1,6 +1,6 @@
 ---
-name: hades-add-department
-description: How to add or change a department in hades-vault: its definition, role templates, SOPs, guardrails, hands ceiling, skills and tests. Use when editing packages/org/src/departments.ts or roles.ts, building a department pack under packages/packs, or reviewing one.
+name: nexus-add-department
+description: How to add or change a department in nexus: its definition, role templates, SOPs, guardrails, hands ceiling, skills and tests. Use when editing packages/org/src/departments.ts or roles.ts, building a department pack under packages/packs, or reviewing one.
 license: MIT
 version: 0.1.0
 ---
@@ -21,7 +21,7 @@ A department is data plus a pack. The company creates departments only with the 
 
 ## Steps
 
-1. **Propose it.** Write down the department's purpose, wave, teams and why an existing department cannot do it. Open a ticket. If the id is new, the `DepartmentId` enum in `@hades/schemas` must change, which needs the orchestrator.
+1. **Propose it.** Write down the department's purpose, wave, teams and why an existing department cannot do it. Open a ticket. If the id is new, the `DepartmentId` enum in `@nexus/schemas` must change, which needs the orchestrator.
 2. **Define it.** Fill in `title`, `wave`, `arrivesWeek` (and `arrivalCondition` if it depends on something), `teams` (name and role ids), `guardrails` (plain sentences saying what it must not do), `hasVeto`, `ceiling`, `approvalRequired` and `tasks` (the vocabulary for `<department>.<task>` task types).
 3. **Set the ceiling.** Start with the narrowest grants that let the roles work: tool glob plus action classes. Hands never exceed the ceiling whatever a role or skill asks for.
    - A reserved class (money, trading, credential, cloud-resource, publish, irreversible) in a ceiling must also appear in `approvalRequired`. The ceiling only makes the action possible; every use still needs a human-approved card and a receipt.
@@ -30,7 +30,7 @@ A department is data plus a pack. The company creates departments only with the 
    - Only Security, Legal and Compliance, and QA and Internal Audit hold vetoes. A veto can be overridden only by the user, with a card.
 4. **Write role templates.** Each has an id, title, team, description, default skills, default grants and a default tier of `teacher`. Grants are a wish list: HR intersects them with the ceiling. New employees start at G0 for every task type. No role may approve on the user's behalf or widen anyone's hands. Generic roles (project manager, reviewer, tester) can be hired into any department.
 5. **Write the SOPs.** Every team runs brief, plan, build, verify, review, deliver, retro. Each stage names the evidence it needs, and at most 3 fix rounds are allowed before escalation. Pipelines are data the SOP engine can run, not code.
-6. **Write the skills.** Follow `hades-skill-authoring`: permissive per-skill license, a minimal `requires`, scanner clean. Imported material follows `hades-license-policy`.
+6. **Write the skills.** Follow `nexus-skill-authoring`: permissive per-skill license, a minimal `requires`, scanner clean. Imported material follows `nexus-license-policy`.
 7. **Test it** (see below), update `knowledge/plan/departments.md`, and add a row to the threat model if the department introduces a new way to reach money, credentials or publishing.
 
 ## Tests every department needs

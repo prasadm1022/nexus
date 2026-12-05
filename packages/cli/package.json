@@ -1,5 +1,5 @@
 {
-  "name": "@hades/cli",
+  "name": "@nexus/cli",
   "version": "3.0.0",
   "private": true,
   "type": "module",
@@ -8,6 +8,6 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@hades/trace": "*"
+    "@nexus/trace": "*"
   }
 }

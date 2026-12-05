@@ -58,7 +58,7 @@ async function write(root: string, path: string, content: string): Promise<void>
 const withReceipt = (root: string): ReturnType<typeof toolCtx> =>
   toolCtx([root], { receiptId: "rcpt_1", constraints: { roots: [root] } });
 
-const identity = { name: "Hades Test", email: "test@hades.invalid" };
+const identity = { name: "Nexus Test", email: "test@nexus.invalid" };
 
 /** A working repository with one commit on `main`. */
 function workingRepo(dir: string): void {

@@ -12,7 +12,7 @@ depends_on:
 
 ## Goal
 
-`hades init` then `hades demo` runs a scripted company offline end to end.
+`nexus init` then `nexus demo` runs a scripted company offline end to end.
 
 ## Acceptance criteria
 

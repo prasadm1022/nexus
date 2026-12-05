@@ -5,13 +5,13 @@
  * the CLI's `vault serve` both call it, so the sequence and its fixed error texts exist once.
  *
  * It holds the keys, so it belongs in the process that owns them: never call it from the agent
- * runtime's process. The package index loads `@hades/vault` lazily, here, for the same reason it
+ * runtime's process. The package index loads `@nexus/vault` lazily, here, for the same reason it
  * does everywhere else (test/isolation.test.ts pins that a client import never pulls it in).
  */
 import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { Grant } from "@hades/schemas";
-import type { Vault, VaultOpenOptions } from "@hades/vault";
+import type { Grant } from "@nexus/schemas";
+import type { Vault, VaultOpenOptions } from "@nexus/vault";
 import { API_VERSION } from "./api/protocol";
 import type { ListenSpec } from "./api/server";
 import { rootedCeilingProblem, type TokenCeilingOptions } from "./ceiling";
@@ -77,7 +77,7 @@ export async function runVaultd(o: RunVaultdOptions): Promise<void> {
     );
   }
   // Lazy on purpose: see the header.
-  const { Vault: VaultOpener } = await import("@hades/vault");
+  const { Vault: VaultOpener } = await import("@nexus/vault");
   const dir = resolve(o.dir);
   const kdf = o.unsafeTestKdf ? { unsafeTestKdf: o.unsafeTestKdf } : {};
   let vault: Vault;

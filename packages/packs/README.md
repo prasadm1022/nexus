@@ -1,4 +1,4 @@
-# @hades/packs
+# @nexus/packs
 
 Department content as data, and a loader that checks it before anything is registered: role
 templates, SOP definitions and skills. Adding a department's content never means changing the core.
@@ -29,16 +29,16 @@ Each pack is a directory under `packs/<id>/`:
 
 ```
 pack.json              id, department, version, license, description, and the full lists of roles, SOPs, skills
-roles/<role-id>.json   a RoleTemplate from @hades/schemas
-sops/<sop-id>.json     a SopDefinition from @hades/org
-skills/<name>/SKILL.md the Agent Skills layout plus hades fields (see @hades/skills)
+roles/<role-id>.json   a RoleTemplate from @nexus/schemas
+sops/<sop-id>.json     a SopDefinition from @nexus/org
+skills/<name>/SKILL.md the Agent Skills layout plus nexus fields (see @nexus/skills)
 README.md              what the pack does, its guardrails, the tools it assumes
 ```
 
 ## Public API
 
 ```ts
-import { loadAllPacks, installPacks } from "@hades/packs";
+import { loadAllPacks, installPacks } from "@nexus/packs";
 
 const packs = await loadAllPacks(); // reads packages/packs/packs; pass a root to use another folder
 const report = await installPacks(packs, { roles, definitions, skills }, { level: "quarantine" });
@@ -52,7 +52,7 @@ const report = await installPacks(packs, { roles, definitions, skills }, { level
 | `sopProblems`, `producibleKinds`                       | Whether the evidence a SOP asks for can be produced by the department's hands                                   |
 | `verifyDossier`, `Dossier`                             | The citation check for research dossiers (R&D pack)                                                             |
 | `parseScannerOutput`, `SCANNER_TOOLS`, `requirePin`    | Adapters for trivy, semgrep, gitleaks and ZAP reports, the scanner tool specs and the pin check (Security pack) |
-| `runAuditChecks`, `auditExitCode`, `formatAuditReport` | The four deterministic audit checks behind `hades audit` (QA and Audit pack)                                    |
+| `runAuditChecks`, `auditExitCode`, `formatAuditReport` | The four deterministic audit checks behind `nexus audit` (QA and Audit pack)                                    |
 
 ## What the loader refuses
 
@@ -91,7 +91,7 @@ npx eslint packages/packs && npx prettier --check packages/packs
 - `tokens.test.ts`: for every shipped role the layers org builds are intersected: never more than the template, no reserved class on a tainted run or an unplanned ticket, nothing while a skill is quarantined, and a cloud change only when run, ticket and skill all allow it. It also holds one expected failure that records a defect outside this package (see Known gaps).
 - `loader.test.ts`: the refusals above, with a pack built in a temp folder, and `installPacks`.
 - `dossier.test.ts`, `scanners.test.ts`, `audit.test.ts`: the three pieces of code, with hand-written samples and property tests.
-- `finance.test.ts`, `treasury-trading.test.ts`, `legal-compliance.test.ts`, `sales-support.test.ts`, `hr.test.ts`: what each of those packs promises (drafts only and money is a reserved class; every order tool is paper and no tool holds a key; the Legal approval record gates Legal, Treasury and Marketing SOPs; sends stay drafts; graduation numbers equal the learning plane's), tied to `@hades/finance`, `@hades/trading`, `@hades/learning` and the compliance module where the skills name them. `sop-harness.ts` runs one pack SOP through the real SOP engine with a scripted executor.
+- `finance.test.ts`, `treasury-trading.test.ts`, `legal-compliance.test.ts`, `sales-support.test.ts`, `hr.test.ts`: what each of those packs promises (drafts only and money is a reserved class; every order tool is paper and no tool holds a key; the Legal approval record gates Legal, Treasury and Marketing SOPs; sends stay drafts; graduation numbers equal the learning plane's), tied to `@nexus/finance`, `@nexus/trading`, `@nexus/learning` and the compliance module where the skills name them. `sop-harness.ts` runs one pack SOP through the real SOP engine with a scripted executor.
 - `qa-audit.test.ts` runs the audit checks against the real vault chain and the real finance ledger; `ops.test.ts` pins what an imported skill must carry (origin record and upstream notice).
 
 These tests use scripted executors and no model, so they show the machinery works and that the data
@@ -102,19 +102,19 @@ is consistent. They say nothing about how well a model follows a skill.
 Add `packs/<id>/` with the layout above, a `README.md` and tests for its own guardrails. The generic
 tests pick it up on their own. If a role template holds a reserved class, list its tool in
 `RESERVED_ALLOWED` in `test/packs.test.ts`, with the guardrail that allows it. A role id must be in
-the department's roster in `@hades/org`, or HR cannot hire it and a test fails.
+the department's roster in `@nexus/org`, or HR cannot hire it and a test fails.
 
 ## Known gaps
 
 - **Tool names are a contract nobody has fully built.** The packs name tools (`docs.write`, `org.proposal.write`, `git.draft_pr`, ...) inside the department ceilings. A tool the runtime does not offer is unavailable to the run; nothing here widens a ceiling.
 - **Ceilings decide what is possible, and some are narrower than the tickets want.** Operations' deploy tools and Security's active scan are reserved actions, but Security's ceiling lists no reserved class, so an active scan cannot run at all; and the Data ceiling still has write classes, so read-only rests on the role template. Both are changes in `packages/org/src/departments.ts`.
-- **Department rosters are fixed in `@hades/org`.** The tickets name sub-teams (release, platform, incident; AppSec, red team, detection; and so on). A role that is not in `DEPARTMENTS[...].teams` cannot be hired by `HumanResources`, so the packs express a sub-team as skills of the roster role. A test fails if a pack defines a role HR could not hire.
+- **Department rosters are fixed in `@nexus/org`.** The tickets name sub-teams (release, platform, incident; AppSec, red team, detection; and so on). A role that is not in `DEPARTMENTS[...].teams` cannot be hired by `HumanResources`, so the packs express a sub-team as skills of the roster role. A test fails if a pack defines a role HR could not hire.
 - **Hosts are fixed per skill.** The egress broker refuses a `net.fetch` grant with no host list, and permissions only narrow, so research skills carry a default list of public sources. To research other sites, install a personal copy of the skill with the hosts you want.
-- **A skill with no hosts empties a run's tools once the skill layer is wired (not a pack problem).** `grantLayer` in `@hades/skills` puts `hosts: []` on every tool of a skill that declares no hosts, and `intersectGrant` in `@hades/org` drops every grant with an empty host list, so `buildTokenRequest` hands vaultd an empty skill layer and the run has no tools. Nothing wires `skillLayerFor` yet, so nothing is broken today. Either org should drop an empty host list only for tools that use the network, or `grantLayer` should put hosts only on those. `tokens.test.ts` has an expected-failure test (`it.fails`) that turns red when it is fixed.
+- **A skill with no hosts empties a run's tools once the skill layer is wired (not a pack problem).** `grantLayer` in `@nexus/skills` puts `hosts: []` on every tool of a skill that declares no hosts, and `intersectGrant` in `@nexus/org` drops every grant with an empty host list, so `buildTokenRequest` hands vaultd an empty skill layer and the run has no tools. Nothing wires `skillLayerFor` yet, so nothing is broken today. Either org should drop an empty host list only for tools that use the network, or `grantLayer` should put hosts only on those. `tokens.test.ts` has an expected-failure test (`it.fails`) that turns red when it is fixed.
 - **Gates can only ask for an evidence kind.** `Evidence.kind` has no `legal-approval` kind, so SOPs that depend on Legal ask for a `citation` with ref `legal-approval:<id>`; the engine does not look behind a citation, and `src/compliance` checks the record at the send gate.
 - **A test run counts for `ledger` and `paper` tools.** Finance and Treasury have no `exec`, `data` or `audit` tool and a built-in verify gate that is a test run, so `producibleKinds` treats ledger checks and paper-engine checks as deterministic checks.
 - **Pack skills are unsigned.** There is no signing tool here and an agent must not hold the key.
-- **`PACKS_ROOT` is found from `import.meta.url`.** From source it is `../packs`; in the bundle (`__HADES_BUNDLED__`, set by `scripts/build.mjs`) it is `./packs` beside `hades.mjs`, where the build copies the packs, and nowhere else. A `hades.mjs` moved away from that folder has no packs.
+- **`PACKS_ROOT` is found from `import.meta.url`.** From source it is `../packs`; in the bundle (`__NEXUS_BUNDLED__`, set by `scripts/build.mjs`) it is `./packs` beside `nexus.mjs`, where the build copies the packs, and nowhere else. A `nexus.mjs` moved away from that folder has no packs.
 
 ## Decisions
 

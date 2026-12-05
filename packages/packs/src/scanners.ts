@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { canonicalJson, Sha256Hex, ToolSpec, type ActionClass } from "@hades/schemas";
+import { canonicalJson, Sha256Hex, ToolSpec, type ActionClass } from "@nexus/schemas";
 import { z } from "zod";
 
 /**

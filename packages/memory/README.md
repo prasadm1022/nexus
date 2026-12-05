@@ -1,4 +1,4 @@
-# @hades/memory
+# @nexus/memory
 
 What an employee remembers and what the company knows: a working memory that stays inside a token budget, an episodic record of every run, and a shared knowledge graph on SQLite with full-text and vector search.
 
@@ -12,7 +12,7 @@ Status: first public release (v3.0.0), no external security review. Do not descr
 | `EpisodicMemory`    | One record per run, private to the employee (or shared), found by text or vector. `EpisodeRecorder` is a runtime `RunEventSink` that writes an episode for every run that ends.                                             |
 | `KnowledgeGraph`    | Documents (facts, episodes, notes), entities and relations over one SQLite file. `searchText` (FTS5, BM25, or a weighted scan on a build without FTS5), `searchVector` (cosine), `search` (both, fused by reciprocal rank). |
 | `EmbeddingProvider` | The interface a real embedding model plugs into. `HashingEmbedder` is the deterministic default; `bruteForceTopK` is the fallback search over stored vectors.                                                               |
-| `toRuntimeMemory`   | Adapts the graph to the runtime's `memory.read` and `memory.write` tools (matched by shape; checked against `MemoryStore` from `@hades/runtime` at compile time).                                                           |
+| `toRuntimeMemory`   | Adapts the graph to the runtime's `memory.read` and `memory.write` tools (matched by shape; checked against `MemoryStore` from `@nexus/runtime` at compile time).                                                           |
 
 Entities and relations are queryable: `findEntities` (by name, alias or kind), `relations` (any of from, to and type), `neighbors` (direction, type, depth up to 3) and `factsAbout`.
 

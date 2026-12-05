@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { GENESIS_HASH, canonicalJson, sha256Hex } from "@hades/schemas";
+import { GENESIS_HASH, canonicalJson, sha256Hex } from "@nexus/schemas";
 import { AuditLog, subjectLookupSql, verifyAuditJsonl } from "../src/audit";
 import { Db } from "../src/db";
 import { KeyRing } from "../src/keystore";

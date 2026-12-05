@@ -13,16 +13,16 @@ task-types:
 
 # Live readiness review
 
-Live trading does not exist in hades: no tool here reaches a broker, and no key is held. This review produces a proposal for the CEO. Meeting every gate makes live trading eligible for a human decision with an approval card; it does not make that decision, and this review cannot change any mode.
+Live trading does not exist in nexus: no tool here reaches a broker, and no key is held. This review produces a proposal for the CEO. Meeting every gate makes live trading eligible for a human decision with an approval card; it does not make that decision, and this review cannot change any mode.
 
 ## The six gates
 
-`paper.live-gates` (`evaluateLiveGates` in `@hades/trading`) reports each gate with the evidence reference behind it:
+`paper.live-gates` (`evaluateLiveGates` in `@nexus/trading`) reports each gate with the evidence reference behind it:
 
 1. `clean-paper-days`: 30 clean paper days in a row (`paper.clock`), with the days listed.
 2. `compliance-signoff`: the Legal approval record, cited as `legal-approval:<id>`. Read the record yourself. A rejected record, an expired one, or one for different content leaves the gate unmet.
 3. `jurisdiction-check`: a reference to the written check.
-4. `external-review`: a reference to the review by someone outside hades.
+4. `external-review`: a reference to the review by someone outside nexus.
 5. `trade-only-keys`: that the keys are vault handles able to trade and unable to withdraw. You never see a key. Any hint of a key that can withdraw leaves the gate unmet.
 6. `second-approver`: a named person who is not the requester.
 

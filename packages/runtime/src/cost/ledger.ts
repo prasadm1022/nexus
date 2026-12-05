@@ -1,7 +1,7 @@
 /**
  * Spend accumulators and burn-rate projection. All amounts are integer USD micro-dollars.
  * This is an in-memory view for budget checks inside the runtime; the durable ledger is
- * @hades/finance's job.
+ * @nexus/finance's job.
  */
 export interface SpendRecord {
   runId: string;

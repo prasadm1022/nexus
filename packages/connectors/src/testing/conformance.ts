@@ -9,7 +9,7 @@
  * check credentials by handle, the network boundary, backoff, `Retry-After`, rate limiting,
  * idempotency across retries, and refusal of answers the connector cannot understand.
  */
-import { canonicalJson } from "@hades/schemas";
+import { canonicalJson } from "@nexus/schemas";
 import type { ConnectorDeps } from "../deps";
 import { ConnectorError, isConnectorError, type ConnectorErrorCode } from "../errors";
 import { paginate } from "../pagination";

@@ -6,9 +6,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { DEMO_PASSPHRASE, runDemo } from "../src";
 import { learningStep } from "../src/demo-learning";
-import { hades, makeHome } from "./helpers";
+import { nexus, makeHome } from "./helpers";
 
-const demoDirs = (): string[] => readdirSync(tmpdir()).filter((n) => n.startsWith("hades-demo-"));
+const demoDirs = (): string[] => readdirSync(tmpdir()).filter((n) => n.startsWith("nexus-demo-"));
 
 // The demo makes its throwaway vault under the temp directory. Point this file at a private one, so
 // another test file running a demo at the same time (the bundle test does) cannot show up in the listing.
@@ -16,7 +16,7 @@ let realTmp: string | undefined;
 let privateTmp = "";
 beforeAll(() => {
   realTmp = process.env.TMPDIR;
-  privateTmp = mkdtempSync(join(tmpdir(), "hades-demo-test-"));
+  privateTmp = mkdtempSync(join(tmpdir(), "nexus-demo-test-"));
   process.env.TMPDIR = privateTmp;
 });
 afterAll(() => {
@@ -25,7 +25,7 @@ afterAll(() => {
   rmSync(privateTmp, { recursive: true, force: true });
 });
 
-describe("hades demo", () => {
+describe("nexus demo", () => {
   it("runs a company end to end, offline, in under 20 seconds, and deletes its vault", async () => {
     const before = demoDirs();
     // Record every socket the demo opens. A unix socket connect carries a `path`; a network
@@ -196,11 +196,11 @@ describe("hades demo", () => {
   it("prints the transcript as it goes, or one JSON document with --json, and needs no init", async () => {
     const h = makeHome();
     try {
-      const human = await hades(h.home, ["demo"]);
+      const human = await nexus(h.home, ["demo"]);
       expect(human.code).toBe(0);
       expect(human.out).toContain("Signed off.");
       expect(human.out.endsWith("\n")).toBe(true);
-      const json = await hades(h.home, ["demo", "--json"]);
+      const json = await nexus(h.home, ["demo", "--json"]);
       expect(json.code).toBe(0);
       expect(json.out.trim().split("\n")).toHaveLength(1);
       const doc = json.json();

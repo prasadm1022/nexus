@@ -1,5 +1,5 @@
-import type { ProviderRequest, ProviderResponse } from "@hades/schemas";
-import type { CompleteFn } from "@hades/skills";
+import type { ProviderRequest, ProviderResponse } from "@nexus/schemas";
+import type { CompleteFn } from "@nexus/skills";
 import { describe, expect, it } from "vitest";
 import { EvalBoard } from "../src/evalboard";
 import { LearningError } from "../src/errors";

@@ -1,4 +1,4 @@
-import type { SkillManifest } from "@hades/schemas";
+import type { SkillManifest } from "@nexus/schemas";
 import { skillMd, type FileSpec } from "./helpers";
 
 /*

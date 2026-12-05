@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { Grant, type SkillLevel, type SkillManifest } from "@hades/schemas";
+import { Grant, type SkillLevel, type SkillManifest } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import {
   grantLayer,

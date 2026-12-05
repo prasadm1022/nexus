@@ -19,7 +19,7 @@ Some providers' terms restrict using their outputs to build competing models or 
 
 ## The gate
 
-- `ProviderTerms` in `@hades/schemas` holds `provider`, `plan`, `automationAllowed`, `distillationAllowed` (each `yes`, `no` or `unknown`), `counselApproved`, `counselApprovedAt`, `sourceUrl` and `notes`.
+- `ProviderTerms` in `@nexus/schemas` holds `provider`, `plan`, `automationAllowed`, `distillationAllowed` (each `yes`, `no` or `unknown`), `counselApproved`, `counselApprovedAt`, `sourceUrl` and `notes`.
 - `canRecordForLearning(executor)` takes the executor of a run (kind, provider, plan, model) and returns either "allowed" or the reason it is blocked (HV-005).
 - The trace recorder sets `trainingAllowed` and `trainingBlockReason` on every trace from that answer and from the taint of the run (HV-070). The teacher adapters never record a run for learning unless the gate allows it (HV-059).
 - When the gate blocks, the run still executes. Audit and cost records are still written, because they are operational. The learning plane must not receive the run's content as training material; HV-070 and HV-072 define the exact behaviour, and the package READMEs say what shipped.
@@ -37,7 +37,7 @@ Whether the project may use a teacher at all, as opposed to learning from it, is
 1. HV-005 builds the table and the gate in code.
 2. HV-006 is the counsel review. A lawyer signs off per provider and plan, the table gets the approval dates, and closed-provider runs stay unrecorded until then. It is blocked on an outside party, and nothing in this repository can substitute for it.
 3. Terms change. Each row has an as-of date, and a provider that changes its terms, or a new plan, needs a new review.
-4. Anyone who runs hades-vault is responsible for complying with their own providers' terms. The table is a starting point, not a statement about your plan.
+4. Anyone who runs nexus is responsible for complying with their own providers' terms. The table is a starting point, not a statement about your plan.
 
 **Status of the counsel review.** **planned** (HV-006)
 

@@ -1,7 +1,7 @@
 /** HV-038: the failure-loop guard and tool pruning, as units. The loop's use of them is in agent.test.ts. */
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import type { ToolSpec } from "@hades/schemas";
+import type { ToolSpec } from "@nexus/schemas";
 import { FailureGuard, pruneTools } from "../src/index";
 
 const call = (tool: string, args: unknown = {}) => ({ tool, args });

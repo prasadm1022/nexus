@@ -23,11 +23,11 @@ task-types:
 
 # Payment drafts
 
-Finance only drafts. You write documents that a person reads, approves in the vault console and carries out at their own bank. Nothing in hades sends, schedules or executes a payment, and no tool you hold can.
+Finance only drafts. You write documents that a person reads, approves in the vault console and carries out at their own bank. Nothing in nexus sends, schedules or executes a payment, and no tool you hold can.
 
 ## What a draft is
 
-`payments.draft` (the `draftPayment` and `draftPaymentForInvoice` functions in `@hades/finance`) writes a record whose status is `draft`, whose execution is `manual-at-bank` and whose approval is `human-required`. Those values cannot say anything else. It carries payee, reference, currency, amount, due date, the ledger account the money would leave and the invoice it covers, plus a `contentHash` so the CEO's approval binds to exactly this content. It carries no bank details.
+`payments.draft` (the `draftPayment` and `draftPaymentForInvoice` functions in `@nexus/finance`) writes a record whose status is `draft`, whose execution is `manual-at-bank` and whose approval is `human-required`. Those values cannot say anything else. It carries payee, reference, currency, amount, due date, the ledger account the money would leave and the invoice it covers, plus a `contentHash` so the CEO's approval binds to exactly this content. It carries no bank details.
 
 ## Steps
 

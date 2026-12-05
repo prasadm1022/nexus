@@ -1,4 +1,4 @@
-import { RoleTemplate, type ActionClass, type DepartmentId, type Grant } from "@hades/schemas";
+import { RoleTemplate, type ActionClass, type DepartmentId, type Grant } from "@nexus/schemas";
 import { fail } from "./errors";
 
 /**

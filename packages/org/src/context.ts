@@ -7,7 +7,7 @@ import type {
   IdPort,
   ModelPort,
   TokenIssuerPort,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import type { Decision } from "./model";
 import type { OrgStore } from "./store/types";
 
@@ -27,7 +27,7 @@ export interface LessonCandidate {
   taintSources: string[];
 }
 
-/** Where retro lessons go. Implemented by @hades/learning; tests use an array. At least once. */
+/** Where retro lessons go. Implemented by @nexus/learning; tests use an array. At least once. */
 export interface LessonSink {
   queue(lesson: LessonCandidate): Promise<void>;
 }

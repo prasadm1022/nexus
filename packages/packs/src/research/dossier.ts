@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { hostCovers } from "@hades/org";
-import { Sha256Hex } from "@hades/schemas";
+import { hostCovers } from "@nexus/org";
+import { Sha256Hex } from "@nexus/schemas";
 import { z } from "zod";
 
 /**

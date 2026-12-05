@@ -1,5 +1,5 @@
-import type { ActionClass, Charter, DepartmentId, Goal } from "@hades/schemas";
-import { RESERVED_CLASSES } from "@hades/schemas";
+import type { ActionClass, Charter, DepartmentId, Goal } from "@nexus/schemas";
+import { RESERVED_CLASSES } from "@nexus/schemas";
 import { audit, nowIso, type OrgDeps } from "./context";
 import { DEPARTMENTS, VETO_HOLDERS, taskTypeFor } from "./departments";
 import { fail } from "./errors";

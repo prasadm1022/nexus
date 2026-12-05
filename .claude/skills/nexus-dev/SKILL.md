@@ -1,11 +1,11 @@
 ---
-name: hades-dev
-description: Working in the hades-vault monorepo. Use when adding or changing code under packages/ or scripts/, running checks and tests, deciding where code belongs, writing tests, or adding a package. Covers layout, commands, conventions, the pre-commit routine and commits in a shared checkout.
+name: nexus-dev
+description: Working in the nexus monorepo. Use when adding or changing code under packages/ or scripts/, running checks and tests, deciding where code belongs, writing tests, or adding a package. Covers layout, commands, conventions, the pre-commit routine and commits in a shared checkout.
 license: MIT
 version: 0.1.0
 ---
 
-# Developing in hades-vault
+# Developing in nexus
 
 `CLAUDE.md` is the source of truth. Read it first; this is the working checklist.
 
@@ -21,7 +21,7 @@ version: 0.1.0
 | `packages/learning`, `packages/memory`     | Traces, lessons, graduation; memory                                             |
 | `packages/finance`, `packages/trading`     | Double-entry ledger; paper trading (never live)                                 |
 | `packages/connectors`, `packages/adapters` | Connector SDK; coding-agent adapters and intake server                          |
-| `packages/cli`, `packages/console`         | `hades` command; approval console                                               |
+| `packages/cli`, `packages/console`         | `nexus` command; approval console                                               |
 | `packages/evals`                           | Gate suites and the offline demo                                                |
 | `scripts/`, `tickets/`, `knowledge/`       | Tooling, the build plan, documentation                                          |
 
@@ -38,8 +38,8 @@ npm run tickets -- next --area packages/vault
 ## Conventions
 
 - Node 26 LTS (24.11 or newer works), ESM only, TypeScript strict (including `noUncheckedIndexedAccess`).
-- Import other packages only as `@hades/<name>`. Lint rejects `@hades/*/*` and paths into another package's `src`.
-- Depend on port interfaces from `@hades/schemas`, not on another package's implementation. The CLI wires real ones; tests use fakes.
+- Import other packages only as `@nexus/<name>`. Lint rejects `@nexus/*/*` and paths into another package's `src`.
+- Depend on port interfaces from `@nexus/schemas`, not on another package's implementation. The CLI wires real ones; tests use fakes.
 - Validate every external input with zod: files, sockets, model output, tool output, CLI flags. Fail closed.
 - Money is a decimal string of integer minor units. Never floats.
 - Hash structured data with `canonicalJson`; bind receipts with `hashArgs(tool, args)`. Do not write another hasher.
@@ -67,16 +67,16 @@ Errors in other packages while others are mid-edit are not yours.
 
 ## Adding a package
 
-1. Create `packages/<name>/` with `package.json` (copy a sibling: name `@hades/<name>`, `private`, `type: module`, `license: MIT`, `exports: { ".": "./src/index.ts" }`), `tsconfig.json` (extends `../../tsconfig.base.json`, includes `src` and `test`), `src/index.ts`, `test/` and `README.md`.
-2. Tooling finds it by itself: vitest aliases `@hades/<name>` once `src/index.ts` exists, and the typecheck script picks up any package with a `tsconfig.json`.
+1. Create `packages/<name>/` with `package.json` (copy a sibling: name `@nexus/<name>`, `private`, `type: module`, `license: MIT`, `exports: { ".": "./src/index.ts" }`), `tsconfig.json` (extends `../../tsconfig.base.json`, includes `src` and `test`), `src/index.ts`, `test/` and `README.md`.
+2. Tooling finds it by itself: vitest aliases `@nexus/<name>` once `src/index.ts` exists, and the typecheck script picks up any package with a `tsconfig.json`.
 3. Registering a workspace changes the root `package-lock.json`. In a shared checkout, ask the orchestrator.
-4. New dependencies are MIT, Apache-2.0, BSD or ISC only: `flock /tmp/hv-npm.lock npm install <name> -w @hades/<pkg>`. Avoid them where you can.
+4. New dependencies are MIT, Apache-2.0, BSD or ISC only: `flock /tmp/hv-npm.lock npm install <name> -w @nexus/<pkg>`. Avoid them where you can.
 5. Add the package to the table in `CLAUDE.md` and `knowledge/architecture/overview.md`, and open a ticket for it.
 
 ## When something you need is not built yet
 
-Code against the port in `packages/schemas/src/ports.ts` with a local fake, and note the gap in your report. Do not change `@hades/schemas` from a work package: define a local type and report the need.
+Code against the port in `packages/schemas/src/ports.ts` with a local fake, and note the gap in your report. Do not change `@nexus/schemas` from a work package: define a local type and report the need.
 
 ## Related skills
 
-`hades-tickets` for the ticket workflow, `hades-security-invariants` before touching anything in the trust kernel, `hades-license-policy` before reusing outside code.
+`nexus-tickets` for the ticket workflow, `nexus-security-invariants` before touching anything in the trust kernel, `nexus-license-policy` before reusing outside code.

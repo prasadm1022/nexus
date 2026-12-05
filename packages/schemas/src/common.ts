@@ -24,7 +24,7 @@ export const Json: z.ZodType<unknown> = z.unknown();
 /**
  * Money is an arbitrary-precision integer in minor units, carried as a decimal string
  * (JSON has no bigint, and 1 ETH is 1e18 wei). Never use floats for money.
- * Arithmetic lives in @hades/finance.
+ * Arithmetic lives in @nexus/finance.
  */
 export const CurrencyCode = z.string().regex(/^[A-Z0-9]{2,10}$/);
 export const Money = z.object({

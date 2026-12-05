@@ -1,7 +1,7 @@
 /**
  * The department packs, installed into the company the CLI builds.
  *
- * A pack is data from outside the core, so everything goes through `@hades/packs`: `loadAllPacks`
+ * A pack is data from outside the core, so everything goes through `@nexus/packs`: `loadAllPacks`
  * validates every file (ceilings, scanner, licences, evidence a department can produce) and
  * `installPacks` registers roles with org's `RoleRegistry`, SOPs with its `SopRegistry` and skills
  * with the skills registry in the home, in quarantine (no tools, no network until a person signs
@@ -13,7 +13,7 @@
  * registry always has.
  */
 import { statSync } from "node:fs";
-import { RoleRegistry, SopRegistry } from "@hades/org";
+import { RoleRegistry, SopRegistry } from "@nexus/org";
 import {
   PACKS_ROOT,
   PackError,
@@ -21,8 +21,8 @@ import {
   loadAllPacks,
   type InstallReport,
   type LoadedPack,
-} from "@hades/packs";
-import { Keyring, SkillRegistry } from "@hades/skills";
+} from "@nexus/packs";
+import { Keyring, SkillRegistry } from "@nexus/skills";
 import type { Paths } from "./config";
 import type { CliContext } from "./context";
 import { CliError, ExitCode } from "./exit";
@@ -56,7 +56,7 @@ export interface PackSet {
 /** Every pack under `ctx.packsRoot` (default: the ones that ship here), checked by the loader. */
 export async function loadPackSet(ctx: Pick<CliContext, "packsRoot">): Promise<PackSet> {
   const root = ctx.packsRoot ?? PACKS_ROOT;
-  // A bundled hades.mjs has no packs directory beside it: that is "no packs", not a bad pack.
+  // A bundled nexus.mjs has no packs directory beside it: that is "no packs", not a bad pack.
   if (!isDir(root)) {
     return {
       packs: [],

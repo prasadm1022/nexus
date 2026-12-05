@@ -5,7 +5,7 @@
  * Nothing here touches the network.
  */
 import { appendFileSync } from "node:fs";
-import type { Charter, Goal } from "@hades/schemas";
+import type { Charter, Goal } from "@nexus/schemas";
 import { serveIntakeOverStdio, type IntakeApi } from "../../src/index";
 
 const log = process.env.INTAKE_LOG;

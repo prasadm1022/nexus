@@ -1,7 +1,7 @@
-# Compliance controls (`@hades/packs`, `src/compliance`)
+# Compliance controls (`@nexus/packs`, `src/compliance`)
 
 Code that sits in front of marketing's reserved actions: the consent and send gate, the Legal
-approval check and the site-terms register for scraping. Exported from `@hades/packs`.
+approval check and the site-terms register for scraping. Exported from `@nexus/packs`.
 
 Status: first public release (v3.0.0), no external security review. Do not describe it as production-ready.
 
@@ -52,7 +52,7 @@ and unsubscribe paths and the console. An agent's tools get `SendGate` only. `re
 
 ## Legal approval
 
-`Evidence.kind` in `@hades/schemas` has no `legal-approval`, so the marketing SOPs ask for a
+`Evidence.kind` in `@nexus/schemas` has no `legal-approval`, so the marketing SOPs ask for a
 `citation` whose ref is `legal-approval:<record id>` (`legalApprovalIdFromRef` reads it). The SOP
 engine can only check that a citation exists. This module is where the ref means something: the
 gate reads the record through `LegalApprovalPort` (the Legal pack's store implements it; the

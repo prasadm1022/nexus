@@ -1,4 +1,4 @@
-import type { DepartmentId, ModelPort } from "@hades/schemas";
+import type { DepartmentId, ModelPort } from "@nexus/schemas";
 import { z } from "zod";
 import { DEPARTMENT_IDS } from "./departments";
 import { modelText, parseJsonObject } from "./modeljson";

@@ -1,6 +1,6 @@
 # Writing a connector
 
-A connector is how hades talks to an outside service, such as an HTTP API, mail or a calendar. A connector never holds a credential and never opens its own connection. This guide covers the SDK in `@hades/connectors`. Read the package [README](../packages/connectors/README.md) and the [add-a-connector runbook](../knowledge/runbooks/add-a-connector.md) beside it.
+A connector is how nexus talks to an outside service, such as an HTTP API, mail or a calendar. A connector never holds a credential and never opens its own connection. This guide covers the SDK in `@nexus/connectors`. Read the package [README](../packages/connectors/README.md) and the [add-a-connector runbook](../knowledge/runbooks/add-a-connector.md) beside it.
 
 **Status.** No connector has talked to a real service. Nothing yet registers a connector's tools or runs its code behind the gateway. A connector you write today passes its tests against a mock. It cannot yet be used by a running company. The last section lists what a real one still needs.
 
@@ -21,7 +21,7 @@ Auth is by handle only. A handle is `hv-secret://<path>`. It names a stored secr
 
 `EgressHttp` rejects `Authorization`, `Cookie`, `X-Api-Key` and similar headers set by a connector. Never put a credential in a query, a config file, a manifest or a test. Errors name fields, never values.
 
-Storing the secret is not a `hades` command yet. Today it is a library call from `@hades/vault`, and you must restart vaultd afterwards so its scrubber learns the new value.
+Storing the secret is not a `nexus` command yet. Today it is a library call from `@nexus/vault`, and you must restart vaultd afterwards so its scrubber learns the new value.
 
 The network is the egress port and nothing else. Do not call `fetch`, import `node:http` or use a vendor SDK that opens its own sockets. A test scans the source for that, and the conformance kit trips on global `fetch` and sockets at run time.
 
@@ -52,7 +52,7 @@ This is the shape of the reference connector, cut down to two operations.
 
 ```ts
 import { z } from "zod";
-import type { EgressPort, Taint } from "@hades/schemas";
+import type { EgressPort, Taint } from "@nexus/schemas";
 import {
   BaseConnector,
   ConnectorError,
@@ -61,7 +61,7 @@ import {
   type CallContext,
   type ConnectorDeps,
   type ConnectorManifest,
-} from "@hades/connectors";
+} from "@nexus/connectors";
 
 const Note = z.object({ id: z.string().max(128), text: z.string().max(2000) });
 const NoteId = z.object({ id: z.string().regex(/^[A-Za-z0-9._-]{1,128}$/) });

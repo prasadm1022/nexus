@@ -1,4 +1,4 @@
-import type { DepartmentId } from "@hades/schemas";
+import type { DepartmentId } from "@nexus/schemas";
 import { BudgetManager } from "./budget";
 import { OrgCards } from "./cards";
 import { ConflictResolver } from "./conflicts";

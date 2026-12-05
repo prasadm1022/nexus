@@ -1,4 +1,4 @@
-import type { DepartmentId, RunInput, SopStage, Charter, Goal } from "@hades/schemas";
+import type { DepartmentId, RunInput, SopStage, Charter, Goal } from "@nexus/schemas";
 import type { LessonCandidate, OrgDeps } from "../src/context";
 import { decomposeCharter } from "../src/decompose";
 import { defaultNeeds } from "../src/hr";

@@ -25,7 +25,7 @@ scanner, ed25519 signatures, org's level record. The security lead's key is made
 passed in: nothing in `packages/evals/src` generates a key, and the ladder holds only its public half.
 Synthetic: the models, prices, tasks and cases, the tools (they return canned text), and the fact
 that every executor is an open-weight model the company hosts (the terms gate allows learning from
-its traces; a closed teacher's would be withheld without counsel's approval, which `@hades/learning`
+its traces; a closed teacher's would be withheld without counsel's approval, which `@nexus/learning`
 tests and this gate does not).
 
 | Step                                                                                                  | Result                                                                                                                                                                                                                               |

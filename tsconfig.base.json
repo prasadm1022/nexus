@@ -16,7 +16,7 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "@hades/*": ["./packages/*/src/index.ts"]
+      "@nexus/*": ["./packages/*/src/index.ts"]
     }
   }
 }

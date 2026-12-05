@@ -3,7 +3,7 @@
  * balances, a clean audit after a simulated fortnight, and a paper desk that only reports.
  *
  * Two worlds are built, each with a temp vault, a real vaultd on Unix sockets, the real org and
- * the Software Development, Security and Finance packs from `@hades/packs`:
+ * the Software Development, Security and Finance packs from `@nexus/packs`:
  *
  *   override  the person overrides the veto with a card; the goal is signed off; the CEO closes the
  *             books for October; fourteen simulated days follow; the audit runs and is attacked
@@ -19,16 +19,16 @@ import {
   LedgerError,
   type ClosePack,
   type Ledger,
-} from "@hades/finance";
-import { isReserved } from "@hades/schemas";
-import * as trading from "@hades/trading";
+} from "@nexus/finance";
+import { isReserved } from "@nexus/schemas";
+import * as trading from "@nexus/trading";
 import {
   PaperClock,
   evaluateLiveGates,
   renderLiveGateMarkdown,
   type LiveGateReport,
   type PaperClockSummary,
-} from "@hades/trading";
+} from "@nexus/trading";
 import { CompanyRig, HUMAN } from "./company";
 import { FakeClock } from "./fakes";
 import { verifyWorld } from "./gate-p2";
@@ -111,7 +111,7 @@ export interface DeskOutcome {
   rendered: string;
   /** The report is a frozen value with no function in it. */
   reportOnly: boolean;
-  /** Names `@hades/trading` exports that mention "live": all of them read or report. */
+  /** Names `@nexus/trading` exports that mention "live": all of them read or report. */
   liveExports: string[];
   /** Orders the world's tools placed through the whole fortnight: none. */
   ordersPlaced: number;
@@ -156,7 +156,7 @@ async function verdictOf(w: CompanyRig): Promise<WorldVerdict> {
 const world = async (clock: FakeClock, books: Books): Promise<CompanyRig> =>
   CompanyRig.create({ clock, packs: PACKS, tools: books.tools });
 
-/** The CEO reads the pack, then closes the month. Nothing in hades does this for them. */
+/** The CEO reads the pack, then closes the month. Nothing in nexus does this for them. */
 function closeBooks(ledger: Ledger): Omit<CloseOutcome, "identicalAfterFortnight"> {
   const problems: string[] = [];
   const before = buildClosePack(ledger, PERIOD);

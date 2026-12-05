@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CLEAN_TAINT, type Taint } from "@hades/schemas";
+import { CLEAN_TAINT, type Taint } from "@nexus/schemas";
 import { jsonSchema, parseArgs, type InternalTool, type ToolExecResult } from "./registry";
 
 const Args = z.object({

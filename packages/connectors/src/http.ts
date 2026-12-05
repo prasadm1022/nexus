@@ -11,7 +11,7 @@ import {
   SecretHandle,
   type EgressPort,
   type Taint,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { isValidIdempotencyKey } from "./connector";
 import { realDeps, throwIfAborted, type ConnectorDeps } from "./deps";
 import { ConnectorError, isConnectorError, type ConnectorErrorCode } from "./errors";

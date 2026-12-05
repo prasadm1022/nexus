@@ -86,7 +86,7 @@ Status meanings: `done` = every acceptance criterion is met and tested; `partial
 | [HV-058](HV-058-sign-off-flow.md) | Sign-off flow | `packages/org` | p0 | done | HV-053, HV-020 |
 | [HV-059](HV-059-coding-agent-teacher-adapters.md) | Coding-agent teacher adapters | `packages/adapters` | p1 | done | HV-031, HV-005 |
 | [HV-060](HV-060-goal-intake-mcp-server.md) | Goal-intake MCP server | `packages/adapters` | p1 | done | HV-049 |
-| [HV-061](HV-061-hades-cli.md) | hades CLI | `packages/cli` | p0 | done | HV-026, HV-053, HV-049 |
+| [HV-061](HV-061-nexus-cli.md) | nexus CLI | `packages/cli` | p0 | done | HV-026, HV-053, HV-049 |
 | [HV-062](HV-062-approval-console.md) | Approval console | `packages/console` | p0 | done | HV-020, HV-021 |
 | [HV-063](HV-063-first-run-experience-and-demo.md) | First-run experience and demo | `packages/cli` | p1 | done | HV-061 |
 | [HV-064](HV-064-software-development-pack.md) | Software Development pack | `packages/packs` | p0 | done | HV-048, HV-040 |
@@ -179,7 +179,7 @@ Status meanings: `done` = every acceptance criterion is met and tested; `partial
 | --- | --- | --- | --- | --- | --- |
 | [HV-116](HV-116-live-trading-under-signed-limits.md) | Live trading under signed limits | `packages/trading` | p2 | blocked-external | HV-105, HV-108 |
 | [HV-117](HV-117-auto-send-rules.md) | Auto-send rules | `packages/packs` | p2 | blocked-external | HV-103, HV-108 |
-| [HV-125](HV-125-link-a-coding-agent-and-route-prompts-through-hades.md) | Link a coding agent and route its prompts through Hades | `packages/adapters` | p1 | done | HV-060 |
+| [HV-125](HV-125-link-a-coding-agent-and-route-prompts-through-nexus.md) | Link a coding agent and route its prompts through Nexus | `packages/adapters` | p1 | done | HV-060 |
 | [HV-126](HV-126-openai-compatible-model-link.md) | OpenAI-compatible model link for a self-hosted model | `packages/cli` | p1 | todo | HV-023, HV-029 |
 | [HV-127](HV-127-continuous-company-worker.md) | Continuous company worker | `packages/cli` | p1 | todo | HV-031, HV-038, HV-070 |
 

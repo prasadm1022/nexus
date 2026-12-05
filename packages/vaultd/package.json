@@ -1,5 +1,5 @@
 {
-  "name": "@hades/vaultd",
+  "name": "@nexus/vaultd",
   "version": "3.0.0",
   "private": true,
   "type": "module",
@@ -8,8 +8,8 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@hades/schemas": "*",
-    "@hades/vault": "*",
+    "@nexus/schemas": "*",
+    "@nexus/vault": "*",
     "zod": "^4.6.7"
   }
 }

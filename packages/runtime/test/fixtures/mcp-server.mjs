@@ -8,7 +8,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
-const server = new McpServer({ name: "hades-test-fixture", version: "1.0.0" });
+const server = new McpServer({ name: "nexus-test-fixture", version: "1.0.0" });
 const text = (t, isError) => ({
   content: [{ type: "text", text: t }],
   ...(isError ? { isError } : {}),

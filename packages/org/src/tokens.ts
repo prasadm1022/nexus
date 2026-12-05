@@ -9,7 +9,7 @@ import {
   type Taint,
   type Team,
   type TokenRequest,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { DEPARTMENTS } from "./departments";
 import { fail } from "./errors";
 import { intersectGrants } from "./grants";

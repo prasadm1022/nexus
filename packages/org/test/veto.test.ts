@@ -2,7 +2,7 @@
  * HV-057: vetoes and overrides. Security, Legal & Compliance and QA & Audit can stop a ticket; only
  * the user, through a card that says who vetoed and why, can lift it against the department's will.
  */
-import type { DepartmentId, Employee } from "@hades/schemas";
+import type { DepartmentId, Employee } from "@nexus/schemas";
 import { describe, expect, it } from "vitest";
 import { DEPARTMENT_IDS, VETO_HOLDERS } from "../src/departments";
 import { VETO_OVERRIDE_TOOL } from "../src/veto";

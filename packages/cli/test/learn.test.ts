@@ -1,6 +1,6 @@
 /**
  * The learning plane in the CLI: runs recorded into a store in the home, sealed with a cipher over
- * the vault's field key, behind the provider-terms gate, and `hades learn status` over what they
+ * the vault's field key, behind the provider-terms gate, and `nexus learn status` over what they
  * left. Offline: vaultd runs in this process, the stage model is a script and the coding-agent CLIs
  * are the adapters' fake fixtures. This shows the wiring and the gate; it says nothing about what a
  * real model would learn.
@@ -14,25 +14,25 @@ import {
   TermsTable,
   TraceArchive,
   openSqliteStore,
-} from "@hades/learning";
-import { SqliteOrgStore } from "@hades/org";
+} from "@nexus/learning";
+import { SqliteOrgStore } from "@nexus/org";
 import {
   FieldCipher,
   KeyRing,
   PassphraseWrapper,
   readKeystore,
   unsafeTestKdfParams,
-} from "@hades/vault";
+} from "@nexus/vault";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { installFakeClis } from "../../adapters/test/teacher-helpers";
-import { ExitCode, HadesConfig, type CliContext } from "../src";
+import { ExitCode, NexusConfig, type CliContext } from "../src";
 import type { LearnStatus } from "../src/cmd/learn";
 import { unlockTraceKey } from "../src/learning";
 import { marketingPacksRoot, marketingProvider, openMarketingTicket } from "./pack-helpers";
 import {
   FIXED_NOW,
   PASS,
-  hades,
+  nexus,
   initHome,
   makeHome,
   startInProcessDaemon,
@@ -46,7 +46,7 @@ let scratch: string;
 let base: Partial<CliContext>;
 beforeEach(async () => {
   h = makeHome();
-  scratch = mkdtempSync(join(tmpdir(), "hades-learn-"));
+  scratch = mkdtempSync(join(tmpdir(), "nexus-learn-"));
   base = { packsRoot: marketingPacksRoot(scratch) };
   await initHome(h);
   d = await startInProcessDaemon(h, config().vaultDir);
@@ -57,12 +57,12 @@ afterEach(async () => {
   rmSync(scratch, { recursive: true, force: true });
 });
 
-const config = (): HadesConfig =>
-  HadesConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8")));
+const config = (): NexusConfig =>
+  NexusConfig.parse(JSON.parse(readFileSync(h.paths.config, "utf8")));
 const person = (...secrets: string[]) => ({ interactive: true, secrets });
-const learnOn = () => hades(h.home, ["learn", "on", "--json"], { io: person(PASS) });
+const learnOn = () => nexus(h.home, ["learn", "on", "--json"], { io: person(PASS) });
 const status = async () => {
-  const r = await hades(h.home, ["learn", "status", "--json"]);
+  const r = await nexus(h.home, ["learn", "status", "--json"]);
   expect(r.code, r.out + r.err).toBe(0);
   return r.json().result as unknown as LearnStatus;
 };
@@ -123,15 +123,15 @@ function orgStore<T>(fn: (s: SqliteOrgStore) => T): T {
   }
 }
 
-describe("hades learn on and off", () => {
+describe("nexus learn on and off", () => {
   it("is off until a person turns it on, and a run then keeps nothing", async () => {
     const before = await status();
     expect(before).toMatchObject({ recording: false, store: false });
     expect(before.traces.total).toBe(0);
-    expect((await hades(h.home, ["learn"])).out).toContain("recording: off (hades learn on)");
+    expect((await nexus(h.home, ["learn"])).out).toContain("recording: off (nexus learn on)");
 
     const ticket = await openMarketingTicket(h, base);
-    const r = await hades(h.home, ["run", ticket, "--json"], { ctx: modelCtx() });
+    const r = await nexus(h.home, ["run", ticket, "--json"], { ctx: modelCtx() });
     expect(r.code, r.out + r.err).toBe(0);
     expect(r.json().result?.learning).toMatchObject({ on: false, traces: 0 });
     expect(existsSync(h.paths.learningDb)).toBe(false);
@@ -139,10 +139,10 @@ describe("hades learn on and off", () => {
 
   it("needs the vault passphrase to turn on, and changes only the switch", async () => {
     // no terminal and no stdin: there is no way to ask
-    const none = await hades(h.home, ["learn", "on"]);
+    const none = await nexus(h.home, ["learn", "on"]);
     expect(none.code).toBe(ExitCode.usage);
     // a wrong passphrase opens nothing, changes nothing and is never echoed
-    const wrong = await hades(h.home, ["learn", "on", "--json"], {
+    const wrong = await nexus(h.home, ["learn", "on", "--json"], {
       io: person("not the passphrase"),
     });
     expect(wrong.code).toBe(ExitCode.denied);
@@ -160,7 +160,7 @@ describe("hades learn on and off", () => {
     expect(readFileSync(h.paths.config, "utf8")).not.toContain(PASS);
     expect(
       (
-        await hades(h.home, ["learn", "on", "--passphrase-stdin", "--json"], {
+        await nexus(h.home, ["learn", "on", "--passphrase-stdin", "--json"], {
           io: { stdin: [PASS] },
         })
       ).json().result,
@@ -172,14 +172,14 @@ describe("hades learn on and off", () => {
     ).toBe(true);
 
     // turning it off needs no proof, even with no terminal
-    const off = await hades(h.home, ["learn", "off", "--json"]);
+    const off = await nexus(h.home, ["learn", "off", "--json"]);
     expect(off.json().result).toMatchObject({ recording: false, changed: true });
     expect(config().learning).toEqual({ record: false });
     expect(existsSync(h.paths.learningDb)).toBe(true); // what was recorded is kept, sealed
   });
 
   it("has no way to promote anything, and the CLI holds no signing key", async () => {
-    expect((await hades(h.home, ["learn", "promote"])).code).toBe(ExitCode.usage);
+    expect((await nexus(h.home, ["learn", "promote"])).code).toBe(ExitCode.usage);
     const files = (dir: string): string[] =>
       readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
         e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)],
@@ -244,7 +244,7 @@ describe("a recorded run", () => {
   it("is scrubbed and sealed with the vault's field key, and `learn status` shows it", async () => {
     expect((await learnOn()).code).toBe(0);
     const ticket = await openMarketingTicket(h, base);
-    const r = await hades(h.home, ["run", ticket, "--json"], {
+    const r = await nexus(h.home, ["run", ticket, "--json"], {
       ctx: modelCtx({ terms: approvesTheStandIn }),
       io: person(PASS),
     });
@@ -287,7 +287,7 @@ describe("a recorded run", () => {
     // the retro's lesson went through learning's lesson book: stored, not held (the run was clean)
     expect(s.lessons).toMatchObject({ total: 1, byStatus: { accepted: 1 }, held: [] });
     expect(s.candidates.quarantine).toEqual([]);
-    const human = await hades(h.home, ["learn", "status"]);
+    const human = await nexus(h.home, ["learn", "status"]);
     expect(human.out).toContain("marketing.listening-digest");
     expect(human.out).toContain(`runs recorded: ${result.attempts}`);
 
@@ -330,14 +330,14 @@ describe("a recorded run", () => {
     expect((await learnOn()).code).toBe(0);
     const ticket = await openMarketingTicket(h, base);
     // the default table has no row for the model that served the run, so its content is withheld
-    const r = await hades(h.home, ["run", ticket, "--json"], { ctx: modelCtx(), io: person(PASS) });
+    const r = await nexus(h.home, ["run", ticket, "--json"], { ctx: modelCtx(), io: person(PASS) });
     expect(r.code, r.out + r.err).toBe(0);
     const n = (r.json().result as { attempts: number }).attempts;
     expect(r.json().result?.learning).toMatchObject({ traces: n, kept: 0, withheld: n });
 
     const s = await status();
     expect(s.traces).toMatchObject({ total: n, kept: 0, withheld: n, trainingAllowed: 0 });
-    expect((await hades(h.home, ["learn"])).out).toContain(
+    expect((await nexus(h.home, ["learn"])).out).toContain(
       `${n} withheld by the provider-terms gate`,
     );
     expect(rawStore()).not.toContain("Finished the");
@@ -361,7 +361,7 @@ describe("a recorded run", () => {
     const ticket = await openMarketingTicket(h, base);
     const ctx = modelCtx({ terms: approvesTheStandIn });
 
-    const wrong = await hades(h.home, ["run", ticket, "--json"], {
+    const wrong = await nexus(h.home, ["run", ticket, "--json"], {
       ctx,
       io: person("not the passphrase"),
     });
@@ -370,7 +370,7 @@ describe("a recorded run", () => {
     orgStore((o) => expect(o.sopRuns.list()).toEqual([]));
 
     // no terminal and no --passphrase-stdin: the run goes ahead, unrecorded, and says so
-    const quiet = await hades(h.home, ["run", ticket], { ctx });
+    const quiet = await nexus(h.home, ["run", ticket], { ctx });
     expect(quiet.code, quiet.err).toBe(0);
     expect(quiet.err).toContain("this run is not recorded");
     expect((await status()).traces.total).toBe(0);
@@ -379,7 +379,7 @@ describe("a recorded run", () => {
   it("takes the passphrase from stdin for a script, and records", async () => {
     expect((await learnOn()).code).toBe(0);
     const ticket = await openMarketingTicket(h, base);
-    const r = await hades(h.home, ["run", ticket, "--passphrase-stdin", "--json"], {
+    const r = await nexus(h.home, ["run", ticket, "--passphrase-stdin", "--json"], {
       ctx: modelCtx({ terms: approvesTheStandIn }),
       io: { stdin: [PASS] },
     });
@@ -391,7 +391,7 @@ describe("a recorded run", () => {
 describe("a teacher run", () => {
   // the coding-agent CLIs are the adapters' fakes, on a PATH that holds nothing else
   const teach = (ticket: string, ctx: Partial<CliContext>, io: object) =>
-    hades(
+    nexus(
       h.home,
       [
         "run",
@@ -406,7 +406,7 @@ describe("a teacher run", () => {
       {
         ctx: {
           ...modelCtx(ctx),
-          env: { HADES_HOME: h.home, PATH: installFakeClis(scratch, ["claude"]) },
+          env: { NEXUS_HOME: h.home, PATH: installFakeClis(scratch, ["claude"]) },
         },
         io,
       },
@@ -458,7 +458,7 @@ describe("a teacher run", () => {
   });
 });
 
-describe("hades learn status", () => {
+describe("nexus learn status", () => {
   it("shows levels per task type, candidate skills in quarantine and held lessons", async () => {
     const at = FIXED_NOW.toISOString();
     const task = "marketing.listening-digest";
@@ -561,7 +561,7 @@ describe("hades learn status", () => {
       },
     ]);
     expect(s.spotChecksPending).toBe(1);
-    const human = (await hades(h.home, ["learn", "status"])).out;
+    const human = (await nexus(h.home, ["learn", "status"])).out;
     expect(human).toContain("candidate skills in quarantine: 1");
     expect(human).toContain("held lessons: 1");
     expect(human).toContain("spot checks waiting for a person: 1");
@@ -577,7 +577,7 @@ describe("hades learn status", () => {
       .prepare("INSERT INTO learning_lessons (id, data) VALUES (?, ?)")
       .run("les_bad", '{"nope":true}');
     raw.close();
-    const r = await hades(h.home, ["learn", "status", "--json"]);
+    const r = await nexus(h.home, ["learn", "status", "--json"]);
     expect(r.code).toBe(ExitCode.failure);
     expect(r.json().ok).toBe(false);
   });

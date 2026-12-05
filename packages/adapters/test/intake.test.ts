@@ -11,7 +11,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpError } from "@modelcontextprotocol/sdk/types.js";
-import type { Charter, Goal, Taint } from "@hades/schemas";
+import type { Charter, Goal, Taint } from "@nexus/schemas";
 import { CODING_AGENT_TAINT, INTAKE_TOOLS, createIntakeServer, type IntakeApi } from "../src/index";
 
 const NOW = "2026-11-30T12:00:00.000Z";
@@ -233,7 +233,7 @@ describe("submit_goal", () => {
   it("hides the reason when the intake fails", async () => {
     const api = new FakeIntake();
     api.fail = new Error(
-      "sqlite: disk I/O error at /home/user/.hades/org.db with key PLANTED-SECRET",
+      "sqlite: disk I/O error at /home/user/.nexus/org.db with key PLANTED-SECRET",
     );
     const r = await call(await connect(api), "submit_goal", { text: "do it" });
     expect(r.isError).toBe(true);

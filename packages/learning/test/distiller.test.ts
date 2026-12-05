@@ -1,4 +1,4 @@
-import { computeContentHash, loadSkillFromFiles } from "@hades/skills";
+import { computeContentHash, loadSkillFromFiles } from "@nexus/skills";
 import { describe, expect, it } from "vitest";
 import { AesGcmCipher, TraceArchive } from "../src/archive";
 import { Distiller, candidateFiles } from "../src/distiller";
@@ -203,7 +203,7 @@ describe("Distiller: never uses text that failed the scrubber", () => {
           at: T0,
         },
       ],
-      executor: { kind: "own", provider: "hades-own", plan: "any", model: "own-1" },
+      executor: { kind: "own", provider: "nexus-own", plan: "any", model: "own-1" },
     });
 
   it("leaves a trace out when its stored body still holds a secret, and builds from the rest", () => {

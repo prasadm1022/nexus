@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ApprovalCard } from "@hades/schemas";
+import type { ApprovalCard } from "@nexus/schemas";
 import { TraceBus } from "../src/bus";
 import { CompanyWatcher, consoleApproval } from "../src/watch";
 import type { TraceEvent } from "../src/events";

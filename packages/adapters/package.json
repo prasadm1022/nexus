@@ -1,5 +1,5 @@
 {
-  "name": "@hades/adapters",
+  "name": "@nexus/adapters",
   "version": "3.0.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@hades/schemas": "*",
+    "@nexus/schemas": "*",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
   }

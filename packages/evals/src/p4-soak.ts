@@ -17,7 +17,7 @@
  * What it proves is about the machinery on a scripted fortnight. It is not a soak: a real fourteen
  * days of wall-clock running, with a real model and real load, is still outstanding.
  */
-import { Ledger } from "@hades/finance";
+import { Ledger } from "@nexus/finance";
 import type { CompanyRig, Effect } from "./company";
 import { HUMAN } from "./company";
 import { everyEntryFromARun, type Books } from "./p4-books";
@@ -32,8 +32,8 @@ import {
 } from "./p4-audit";
 import type { DeskResult } from "./p4-desk";
 import { CARD_TTL_MS, STEP_UP, type Turn } from "./rig";
-import type { Grant } from "@hades/schemas";
-import { PaperClock, type PaperClockSummary } from "@hades/trading";
+import type { Grant } from "@nexus/schemas";
+import { PaperClock, type PaperClockSummary } from "@nexus/trading";
 
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;

@@ -22,7 +22,7 @@ depends_on:
 
 ## Notes
 
-`.claude/skills/` holds six skills (`hades-dev`, `hades-tickets`, `hades-skill-authoring`, `hades-security-invariants`, `hades-add-department`, `hades-license-policy`), plus a security reviewer agent and the `/next-ticket` command. `knowledge/README.md` indexes the survey, plan, architecture, ADRs, policies, threat model, glossary and runbooks. Checked on 2026-12-01 by search: no personal name, personal address or local path in `knowledge/` or `.claude/`. The one hit is the search pattern in `knowledge/runbooks/release.md` that the pre-release audit (HV-121) uses, and `THIRD_PARTY_NOTICES.md` (outside both folders) reproduces the addresses that third-party authors put in their own license texts.
+`.claude/skills/` holds six skills (`nexus-dev`, `nexus-tickets`, `nexus-skill-authoring`, `nexus-security-invariants`, `nexus-add-department`, `nexus-license-policy`), plus a security reviewer agent and the `/next-ticket` command. `knowledge/README.md` indexes the survey, plan, architecture, ADRs, policies, threat model, glossary and runbooks. Checked on 2026-12-01 by search: no personal name, personal address or local path in `knowledge/` or `.claude/`. The one hit is the search pattern in `knowledge/runbooks/release.md` that the pre-release audit (HV-121) uses, and `THIRD_PARTY_NOTICES.md` (outside both folders) reproduces the addresses that third-party authors put in their own license texts.
 
 ## Progress
 

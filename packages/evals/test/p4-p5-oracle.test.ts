@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { verifyAuditJsonl } from "@hades/vault";
+import { verifyAuditJsonl } from "@nexus/vault";
 import {
   FakeClock,
   Rig,

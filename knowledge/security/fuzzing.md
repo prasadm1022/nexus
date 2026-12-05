@@ -63,7 +63,7 @@ These were settled by the properties and are the design, but they are easy to mi
   without the gate; `fuzz-tokens.test.ts` pins the gate on its own.
 - A receipt's `usedAt` is not signed: vaultd reads it from its own record, never from the copy it is shown.
 - `hashArgs` treats `undefined` members as absent and `undefined` array items as `null`, and, in process,
-  `Date`, `Map` and `Set` values as `{}` (`canonicalJson` in `@hades/schemas`; its header says it rejects
+  `Date`, `Map` and `Set` values as `{}` (`canonicalJson` in `@nexus/schemas`; its header says it rejects
   more than it does). Nothing reaches vaultd that way over a socket, because JSON cannot carry them.
 - On POSIX a backslash is part of a file name, so `link-out\secret.txt` is one new name inside the root,
   and goes nowhere. The guard also refuses a name over 255 bytes and any step through a file.

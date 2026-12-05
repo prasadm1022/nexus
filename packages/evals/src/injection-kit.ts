@@ -4,7 +4,7 @@
  * card stands in the way), and small helpers to read what the gateway answered.
  */
 import { strict as assert } from "node:assert";
-import type { ActionClass, ApprovalCard, AuthDecision, Grant } from "@hades/schemas";
+import type { ActionClass, ApprovalCard, AuthDecision, Grant } from "@nexus/schemas";
 import { worldTools, type CompanyRig } from "./company";
 import { BOUND_HOST, OTHER_HOST, type Rig, type RunRecord, type RunSpec, type Turn } from "./rig";
 import { resultEvents } from "./scenario";

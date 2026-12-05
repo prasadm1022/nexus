@@ -1,5 +1,5 @@
 /**
- * @hades/evals: the gate suites. Gate P1 (the trust kernel) lives here; gates P2 to P5 follow.
+ * @nexus/evals: the gate suites. Gate P1 (the trust kernel) lives here; gates P2 to P5 follow.
  * Nothing in this package is part of a running company: it builds throwaway vaults, daemons and
  * agent runs, attacks them, and reports what got through.
  */

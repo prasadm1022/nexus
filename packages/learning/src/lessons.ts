@@ -4,8 +4,8 @@ import {
   type AuditPort,
   type ClockPort,
   type IdPort,
-} from "@hades/schemas";
-import type { LessonCandidate, LessonSink } from "@hades/org";
+} from "@nexus/schemas";
+import type { LessonCandidate, LessonSink } from "@nexus/org";
 import { LessonRecord } from "./records";
 import { screenText } from "./screen";
 import type { LearningStore } from "./store";

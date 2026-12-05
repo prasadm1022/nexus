@@ -1,6 +1,6 @@
 ---
-name: hades-security-invariants
-description: The nine hades-vault security invariants as a review checklist, with what to refuse to implement. Use before and after changing vaultd, the gateway, egress, tokens, receipts, approvals, taint, skills, the learning plane, connectors, the console, the CLI, or anything that touches secrets, money, trading or goal intake.
+name: nexus-security-invariants
+description: The nine nexus security invariants as a review checklist, with what to refuse to implement. Use before and after changing vaultd, the gateway, egress, tokens, receipts, approvals, taint, skills, the learning plane, connectors, the console, the CLI, or anything that touches secrets, money, trading or goal intake.
 license: MIT
 version: 0.1.0
 ---

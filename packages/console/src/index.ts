@@ -1,5 +1,5 @@
 /**
- * @hades/console: the local approval console. A request handler (`createConsoleHandler`) that any
+ * @nexus/console: the local approval console. A request handler (`createConsoleHandler`) that any
  * process holding a `ConsoleBackend` can mount, and `listenConsole` to put it on loopback.
  * See README.md for what is real, what is simulated and where it runs today.
  */

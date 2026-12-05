@@ -165,7 +165,7 @@ export function checkLicenses({ root = process.cwd() } = {}) {
       } catch {
         continue;
       }
-      if (meta.name?.startsWith("@hades/")) continue;
+      if (meta.name?.startsWith("@nexus/")) continue;
       let lic =
         meta.license ??
         (Array.isArray(meta.licenses)

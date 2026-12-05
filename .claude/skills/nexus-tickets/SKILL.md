@@ -1,6 +1,6 @@
 ---
-name: hades-tickets
-description: The hades-vault ticket workflow. Use when picking the next ticket, starting, working on or closing a ticket, setting a status, ticking acceptance criteria, or reporting progress. Covers statuses, the definition of done and how to stay honest about partial work.
+name: nexus-tickets
+description: The nexus ticket workflow. Use when picking the next ticket, starting, working on or closing a ticket, setting a status, ticking acceptance criteria, or reporting progress. Covers statuses, the definition of done and how to stay honest about partial work.
 license: MIT
 version: 0.1.0
 ---

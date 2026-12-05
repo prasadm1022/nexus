@@ -10,7 +10,7 @@ import type {
   ProviderResponse,
   StopReason,
   Usage,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { ToolNameCodec } from "./toolnames";
 
 export type AnthropicContentBlock =

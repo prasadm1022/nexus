@@ -16,7 +16,7 @@ npm workspaces, strict TypeScript, vitest, ESLint, Prettier, per-package typeche
 
 - [x] `npm run check` passes from a clean clone
 - [x] Every package typechecks on its own (`npm run typecheck -- <pkg>`)
-- [x] Cross-package imports go through `@hades/<name>` only, enforced by lint
+- [x] Cross-package imports go through `@nexus/<name>` only, enforced by lint
 
 ## Progress
 

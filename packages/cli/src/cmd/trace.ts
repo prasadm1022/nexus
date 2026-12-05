@@ -1,6 +1,6 @@
-/** `hades trace`: serve the company's real timeline to the animated dashboard. */
+/** `nexus trace`: serve the company's real timeline to the animated dashboard. */
 import { resolve } from "node:path";
-import type { ApprovalPort, AuditPort } from "@hades/schemas";
+import type { ApprovalPort, AuditPort } from "@nexus/schemas";
 import {
   Projection,
   TraceRecorder,
@@ -9,7 +9,7 @@ import {
   listenTrace,
   openTraceBus,
   tablesFromStore,
-} from "@hades/trace";
+} from "@nexus/trace";
 import { argc, flag, str, type CommandSpec, type Outcome } from "../command";
 import { openCompany, reconcile } from "../company";
 import { readConfig } from "../config";
@@ -45,7 +45,7 @@ export const traceCommand: CommandSpec = {
     port: { type: "string", description: "loopback port (8787)" },
     record: {
       type: "string",
-      description: "write a replayable recording; the console reads it with VITE_HADES_SOURCE=log",
+      description: "write a replayable recording; the console reads it with VITE_NEXUS_SOURCE=log",
     },
     token: {
       type: "string",
@@ -130,14 +130,14 @@ export const traceCommand: CommandSpec = {
       `  stream   ${listening.origin}/v1/trace/stream   (SSE, Last-Event-ID aware)`,
       `  events   ${listening.origin}/v1/trace/events   (polling fallback)`,
       `  operator POST ${listening.origin}/v1/operator/{halt|nudge|comfort|approval}`,
-      `  vaultd ${vault ? "connected" : "not running: watch-only until `hades vault start`"}`,
+      `  vaultd ${vault ? "connected" : "not running: watch-only until `nexus vault start`"}`,
       token
         ? "  token auth is on: set VITE_VAULT_TOKEN to the same secret"
         : "  token auth is off (loopback only)",
       recorder ? `  recording ${recorder.paths.log}` : "",
       recorder ? `  raw events ${recorder.paths.events}` : "",
       `The company has ${seats} seat(s) on the floor.`,
-      "In the dashboard: VITE_HADES_SOURCE=vault, then open http://localhost:5210",
+      "In the dashboard: VITE_NEXUS_SOURCE=vault, then open http://localhost:5210",
       "Press Ctrl-C to stop the timeline.",
     ].filter(Boolean);
     ctx.io.out(

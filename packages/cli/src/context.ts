@@ -6,14 +6,14 @@
 import { execFileSync } from "node:child_process";
 import { accessSync, constants } from "node:fs";
 import { delimiter, join } from "node:path";
-import type { IntakeApi, IntakeServerOptions, TeacherRunRecord } from "@hades/adapters";
-import type { TermsTable } from "@hades/learning";
-import type { ModelPort } from "@hades/schemas";
-import type { PricingTable, Provider, RegisteredTool } from "@hades/runtime";
-import type { RoleRegistry, SopDefinition } from "@hades/org";
-import type { unsafeTestKdfParams } from "@hades/vault";
-import type { VaultClient } from "@hades/vaultd";
-import type { HadesConfig } from "./config";
+import type { IntakeApi, IntakeServerOptions, TeacherRunRecord } from "@nexus/adapters";
+import type { TermsTable } from "@nexus/learning";
+import type { ModelPort } from "@nexus/schemas";
+import type { PricingTable, Provider, RegisteredTool } from "@nexus/runtime";
+import type { RoleRegistry, SopDefinition } from "@nexus/org";
+import type { unsafeTestKdfParams } from "@nexus/vault";
+import type { VaultClient } from "@nexus/vaultd";
+import type { NexusConfig } from "./config";
 import { realIo, type CliIo } from "./io";
 import type { SkillInUse } from "./scrape";
 
@@ -30,7 +30,7 @@ export interface IntakeHandle {
   close(): Promise<void>;
 }
 
-export type ProviderFactory = (cfg: HadesConfig, runtime: VaultClient) => ProviderChoice;
+export type ProviderFactory = (cfg: NexusConfig, runtime: VaultClient) => ProviderChoice;
 
 export interface CliContext {
   io: CliIo;
@@ -51,7 +51,7 @@ export interface CliContext {
   /** The model for `run`. Default: Anthropic through vaultd's egress, key by handle. */
   makeProvider?: ProviderFactory;
   /** The tools a run is offered. Default: the built-in file, git and fetch tools. */
-  makeTools?: (cfg: HadesConfig) => RegisteredTool[];
+  makeTools?: (cfg: NexusConfig) => RegisteredTool[];
   /**
    * Role templates, replacing the company's default (org's built-ins plus the department packs).
    * A context that supplies its own roles (the demo, tests) has its own company, so no pack is
@@ -60,7 +60,7 @@ export interface CliContext {
   makeRoles?: () => RoleRegistry;
   /**
    * Where the department packs are read from. Default: the packs that ship in this checkout; a
-   * bundled `hades.mjs` has none beside it, so there the company runs on the built-in roles and
+   * bundled `nexus.mjs` has none beside it, so there the company runs on the built-in roles and
    * `packs list` and `schedule` say so. A pack that fails the loader's checks stops the command.
    */
   packsRoot?: string;
@@ -71,7 +71,7 @@ export interface CliContext {
    */
   makeSkills?: () => readonly SkillInUse[] | Promise<readonly SkillInUse[]>;
   /**
-   * SOP definitions, for `hades schedule`. Default: those of every pack in `packsRoot`. Only the
+   * SOP definitions, for `nexus schedule`. Default: those of every pack in `packsRoot`. Only the
    * ones with a `schedule` matter.
    */
   makeSops?: () => readonly SopDefinition[] | Promise<readonly SopDefinition[]>;
@@ -84,7 +84,7 @@ export interface CliContext {
   terms?: TermsTable;
   /**
    * Gets a teacher run, only when the terms table allows recording it. Default: the learning store
-   * (sealed with the vault's field key), when `hades learn on` and the passphrase are there; else
+   * (sealed with the vault's field key), when `nexus learn on` and the passphrase are there; else
    * nothing is kept.
    */
   recordTeacherRun?: (record: TeacherRunRecord) => void | Promise<void>;
@@ -135,7 +135,7 @@ const processStop = (): Promise<void> =>
 
 /** MCP over this process's stdin and stdout; stdout is the protocol, so nothing else may use it. */
 async function serveOverStdio(api: IntakeApi, opts: IntakeServerOptions): Promise<IntakeHandle> {
-  const { serveIntakeOverStdio } = await import("@hades/adapters");
+  const { serveIntakeOverStdio } = await import("@nexus/adapters");
   const server = await serveIntakeOverStdio(api, opts);
   const closed = new Promise<void>((resolve) => {
     server.onclose = resolve;

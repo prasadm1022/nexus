@@ -1,4 +1,4 @@
-import { Id, IsoTimestamp, Sha256Hex, sha256Hex, type AuditPort } from "@hades/schemas";
+import { Id, IsoTimestamp, Sha256Hex, sha256Hex, type AuditPort } from "@nexus/schemas";
 import { z } from "zod";
 import { CLOCK_SKEW_MS, ComplianceError, firstIssue, systemClock, type Clock } from "./common";
 import { verifyLegalApproval, type LegalApprovalPort } from "./legal-approval";

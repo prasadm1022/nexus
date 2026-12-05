@@ -1,10 +1,10 @@
 # Survey overview
 
-hades-vault started as a survey of 94 public repositories and a plan for building an agentic framework from the useful parts. This folder keeps the survey and the plan in a form that is safe to publish. The survey was read on 2026-11-28. Where the project later decided differently (MIT instead of Apache-2.0, a TypeScript-only core on `node:sqlite`), the [ADRs](../adr/README.md) say so.
+nexus started as a survey of 94 public repositories and a plan for building an agentic framework from the useful parts. This folder keeps the survey and the plan in a form that is safe to publish. The survey was read on 2026-11-28. Where the project later decided differently (MIT instead of Apache-2.0, a TypeScript-only core on `node:sqlite`), the [ADRs](../adr/README.md) say so.
 
-## What hades-vault is
+## What nexus is
 
-hades-vault is an AI company that you direct as CEO. You give it a goal. The core turns the goal into a charter that you confirm, splits it into tickets and routes them to a lead department. That department's head reuses a team or asks HR to staff a new one with a project manager and the roles the work needs. The team runs a fixed loop of brief, plan, build, verify, review, deliver and retro until you sign off.
+nexus is an AI company that you direct as CEO. You give it a goal. The core turns the goal into a charter that you confirm, splits it into tickets and routes them to a lead department. That department's head reuses a team or asks HR to staff a new one with a project manager and the roles the work needs. The team runs a fixed loop of brief, plan, build, verify, review, deliver and retro until you sign off.
 
 Under the company sits the trust kernel. A separate vault process (`vaultd`) holds every key. Agents hold handles and expiring tokens, never secrets, and no agent can approve its own money or irreversible actions.
 

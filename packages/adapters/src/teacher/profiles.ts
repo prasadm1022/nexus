@@ -17,7 +17,7 @@
  * that lowers a sandbox or skips a permission check.
  */
 import { z } from "zod";
-import type { Usage } from "@hades/schemas";
+import type { Usage } from "@nexus/schemas";
 
 export type TeacherProvider = "claude-code" | "codex" | "qoder";
 export const TEACHER_PROVIDERS: readonly TeacherProvider[] = ["claude-code", "codex", "qoder"];
@@ -28,7 +28,7 @@ export interface TeacherRequest {
   model?: string | undefined;
   /** Dollar cap as a decimal string, for CLIs that can enforce one. */
   maxBudgetUsd?: string | undefined;
-  /** Tools the CLI may use on its own, outside Hades's gateway. Empty: none. */
+  /** Tools the CLI may use on its own, outside Nexus's gateway. Empty: none. */
   cliTools: readonly string[];
   /** The directory the CLI runs in (for CLIs that need to be told). */
   cwd: string;

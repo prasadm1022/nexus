@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
 import { z } from "zod";
-import type { ClockPort } from "@hades/schemas";
-import { CurrencyCode, Id, canonicalJson, sha256Hex } from "@hades/schemas";
+import type { ClockPort } from "@nexus/schemas";
+import { CurrencyCode, Id, canonicalJson, sha256Hex } from "@nexus/schemas";
 import { absBig, minBig, parseMinorUnits, toUnits } from "./decimal";
 import { feeFor, matchOrder, parseCostModel, CostModelInput, type CostModel } from "./fills";
 import { digest } from "./format";

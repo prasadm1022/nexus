@@ -1,10 +1,10 @@
-import { Id, IsoTimestamp, Sha256Hex } from "@hades/schemas";
+import { Id, IsoTimestamp, Sha256Hex } from "@nexus/schemas";
 import { z } from "zod";
 import { ComplianceError, firstIssue } from "./common";
 
 /**
  * The Legal and Compliance approval a marketing send needs (the department's guardrail: "Every
- * send or publish needs legal sign-off and your approval"). `Evidence.kind` in `@hades/schemas`
+ * send or publish needs legal sign-off and your approval"). `Evidence.kind` in `@nexus/schemas`
  * has no `legal-approval` kind, so the SOPs ask for a `citation` whose ref is
  * `legal-approval:<record id>` and this module is where that ref is made to mean something: the
  * send gate looks the record up and checks it against the exact campaign it is about to send.

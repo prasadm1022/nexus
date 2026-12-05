@@ -1,15 +1,15 @@
 # Trust kernel
 
-The trust kernel is layer L0 of the [architecture](overview.md): `@hades/vault` (storage and crypto) and `@hades/vaultd` (the trusted process). It exists so that no agent can approve its own money or irreversible actions, and so that the language models that read hostile content never hold a key. This page describes how it works. The [security invariants](../policies/security-invariants.md) say what must always hold, and the [threat model](../security/threat-model.md) says how it is attacked and what is not defended.
+The trust kernel is layer L0 of the [architecture](overview.md): `@nexus/vault` (storage and crypto) and `@nexus/vaultd` (the trusted process). It exists so that no agent can approve its own money or irreversible actions, and so that the language models that read hostile content never hold a key. This page describes how it works. The [security invariants](../policies/security-invariants.md) say what must always hold, and the [threat model](../security/threat-model.md) says how it is attacked and what is not defended.
 
 **State of the evidence, as of 2026-12-01.** Every ticket behind the kernel is `done` (HV-011 to HV-026), each with tests. The gate that exercises it end to end, P1 (HV-046), is `done`: 52 scenarios on a scripted model, no secret found on any scanned surface, and 12 of 12 external writes with a consumed receipt. Its first run found two leaks, which were fixed. It does not cover a real model, re-encodings beyond its list, concurrency, the network and TLS, Windows, or a real terminal for the presence check. See the [gate P1 report](../reports/gate-p1.md). The adversarial internal review (HV-110) has not run, and no external review has happened. Treat what follows as a design with tests, not as a verified boundary. Nothing here is production-ready.
 
 ## Two processes
 
 - **`vaultd`** holds every key and secret, the audit log, approval state, the token signing key and the receipt key.
-- **`hades`** holds handles (`hv-secret://...`) and expiring capability tokens. It never holds a secret value, a signing key or a receipt.
+- **`nexus`** holds handles (`hv-secret://...`) and expiring capability tokens. It never holds a secret value, a signing key or a receipt.
 
-They talk by HTTP with JSON bodies over a Unix socket (mode 0600, in a 0700 directory that vaultd checks), or over loopback TCP with a fresh 256-bit bearer secret per listener where sockets are not available ([ADR 0002](../adr/0002-two-processes.md)). In the CLI, `vaultd` is the same bundled file started as `hades vault serve`; the passphrase reaches it on stdin and nowhere else. Tests can run vaultd in process, which gives no isolation.
+They talk by HTTP with JSON bodies over a Unix socket (mode 0600, in a 0700 directory that vaultd checks), or over loopback TCP with a fresh 256-bit bearer secret per listener where sockets are not available ([ADR 0002](../adr/0002-two-processes.md)). In the CLI, `vaultd` is the same bundled file started as `nexus vault serve`; the passphrase reaches it on stdin and nowhere else. Tests can run vaultd in process, which gives no isolation.
 
 There are two listeners with separate sockets (and separate secrets over TCP):
 
@@ -18,11 +18,11 @@ There are two listeners with separate sockets (and separate secrets over TCP):
 
 ```mermaid
 flowchart LR
-  subgraph hades["hades process: handles and tokens only"]
+  subgraph nexus["nexus process: handles and tokens only"]
     rt["Agent runtime"]
   end
   human(("You"))
-  console["Approval console and hades command"]
+  console["Approval console and nexus command"]
   subgraph vaultd["vaultd process: holds every key"]
     rl["Runtime listener"]
     cl["Console listener"]
@@ -122,7 +122,7 @@ Known gaps, from the package READMEs:
 - There is no rate limit on runtime calls beyond connection, header and body limits, and nothing runs `receiptCoverage` on a schedule.
 - No OS keychain backend (HV-113, blocked) and no SQLCipher (HV-112, deferred). A `KeyWrapper` interface leaves room for the first.
 - The vault does not rate limit failed unlock attempts: the log is encrypted, so a failed unlock cannot be recorded.
-- **Fragment redaction has limits.** The egress broker removes any run of eight or more consecutive characters of an injected credential from a response, so a credential reflected in two halves does not survive. Secrets shorter than 16 characters are matched whole only, and re-encodings of fragments are not covered. The agent loop scrubs the model's own message before it joins the history, and the scrubber's other limits (double encodings, ciphers, homoglyphs) are in the `@hades/vault` README. See the [gate P1 report](../reports/gate-p1.md).
+- **Fragment redaction has limits.** The egress broker removes any run of eight or more consecutive characters of an injected credential from a response, so a credential reflected in two halves does not survive. Secrets shorter than 16 characters are matched whole only, and re-encodings of fragments are not covered. The agent loop scrubs the model's own message before it joins the history, and the scrubber's other limits (double encodings, ciphers, homoglyphs) are in the `@nexus/vault` README. See the [gate P1 report](../reports/gate-p1.md).
 - Property tests and fuzzing of the vault interface are planned (HV-109), as is the internal adversarial review (HV-110).
 
 ## Reading the code

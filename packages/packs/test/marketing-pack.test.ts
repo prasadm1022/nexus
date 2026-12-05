@@ -1,6 +1,6 @@
 import { join } from "node:path";
-import { DEPARTMENTS } from "@hades/org";
-import { isReserved } from "@hades/schemas";
+import { DEPARTMENTS } from "@nexus/org";
+import { isReserved } from "@nexus/schemas";
 import { beforeAll, describe, expect, it } from "vitest";
 import {
   PACKS_ROOT,

@@ -7,7 +7,7 @@ All 94 repositories covered by the survey, read through the GitHub API on 2026-1
 - **Domain** is a grouping taken from each repository's description.
 - **What it is** is the upstream description, shortened.
 - **License** is what the repository declares at its root. `custom` means a license text that is not a standard one. `none found` means no license was detected, and without a license there is no right to copy or redistribute the code.
-- **Fit** is the survey's score for how useful the repository is to hades-vault. `4` and `3` feed the plan (40 repositories, described in [useful repos](useful-repos.md)). `<3` means ideas at most. `off-scope` means the repository scored 0 to 2, is unrelated to the project and is not used.
+- **Fit** is the survey's score for how useful the repository is to nexus. `4` and `3` feed the plan (40 repositories, described in [useful repos](useful-repos.md)). `<3` means ideas at most. `off-scope` means the repository scored 0 to 2, is unrelated to the project and is not used.
 
 The root license can differ from the license of an individual file. Before copying anything, read the license that applies to the path you copy and record it in `ORIGIN.json` (see [license and reuse](../policies/license-and-reuse.md)).
 

@@ -32,7 +32,7 @@ const dep = (over = {}) => ({
   version: "4.6.7",
   license: "MIT",
   url: "https://github.com/colinhacks/zod",
-  usedBy: ["@hades/schemas", "root"],
+  usedBy: ["@nexus/schemas", "root"],
   licenseFiles: [{ file: "LICENSE", text: "MIT License\n\nCopyright (c) Example" }],
   ...over,
 });
@@ -46,7 +46,7 @@ describe("formatNotices", () => {
 
   it("states the project license, the policy and an empty vendored section", () => {
     expect(text.startsWith("# Third-party notices\n")).toBe(true);
-    expect(text).toContain("hades-vault is MIT licensed");
+    expect(text).toContain("nexus is MIT licensed");
     expect(text).toContain("## Policy");
     expect(text).toMatch(/## Vendored and adapted code\n\nNone\. No code from another project/);
   });
@@ -55,7 +55,7 @@ describe("formatNotices", () => {
     expect(text).toContain("### zod 4.6.7");
     expect(text).toContain("- License: MIT");
     expect(text).toContain("- Project: <https://github.com/colinhacks/zod>");
-    expect(text).toContain("- Declared by: `@hades/schemas`, `root`");
+    expect(text).toContain("- Declared by: `@nexus/schemas`, `root`");
     expect(text).toContain("```text\nMIT License\n\nCopyright (c) Example\n```");
   });
 
@@ -149,10 +149,10 @@ describe("collectDependencies", () => {
       devDependencies: { vitest: "^5", yaml: "^2" },
     },
     "packages/a/package.json": {
-      name: "@hades/a",
-      dependencies: { yaml: "^2", "@hades/b": "*", missing: "^1" },
+      name: "@nexus/a",
+      dependencies: { yaml: "^2", "@nexus/b": "*", missing: "^1" },
     },
-    "packages/b/package.json": { name: "@hades/b" },
+    "packages/b/package.json": { name: "@nexus/b" },
     "node_modules/zod/package.json": { name: "zod", version: "4.6.7", license: "MIT" },
     "node_modules/zod/LICENSE": "MIT License\r\n\r\nCopyright (c) Example   \r\n",
     "node_modules/vitest/package.json": { name: "vitest", version: "5.1.2", license: "MIT" },
@@ -172,11 +172,11 @@ describe("collectDependencies", () => {
 
   it("a package that is a production dependency anywhere is not listed as development", () => {
     expect(development.some((d) => d.name === "yaml")).toBe(false);
-    expect(production.find((d) => d.name === "yaml")?.usedBy).toEqual(["@hades/a", "root"]);
+    expect(production.find((d) => d.name === "yaml")?.usedBy).toEqual(["@nexus/a", "root"]);
   });
 
-  it("skips the project's own @hades packages", () => {
-    expect([...production, ...development].some((d) => d.name.startsWith("@hades/"))).toBe(false);
+  it("skips the project's own @nexus packages", () => {
+    expect([...production, ...development].some((d) => d.name.startsWith("@nexus/"))).toBe(false);
   });
 
   it("reads version, license and normalised license text from node_modules", () => {
@@ -224,7 +224,7 @@ describe("collectVendored", () => {
   it("reads ORIGIN.json at the root and inside a package, with the upstream license", () => {
     const root = tree({
       "package.json": { name: "root", workspaces: ["packages/*"] },
-      "packages/a/package.json": { name: "@hades/a" },
+      "packages/a/package.json": { name: "@nexus/a" },
       "third_party/slug/ORIGIN.json": {
         name: "slug",
         url: "https://example.org/slug",

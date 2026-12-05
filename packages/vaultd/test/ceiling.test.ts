@@ -7,7 +7,7 @@ import {
   isReserved,
   type Grant,
   type TokenRequest,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   ApiError,

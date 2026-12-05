@@ -11,7 +11,7 @@
  * opt-in, never removes a tool the skill requires or one already used in the conversation, and can
  * be wrong (a tool needed late in a run is gone), so it is off by default.
  */
-import { hashArgs, type ToolSpec } from "@hades/schemas";
+import { hashArgs, type ToolSpec } from "@nexus/schemas";
 
 export interface GuardOptions {
   /** Identical failures (same tool, same arguments, same kind) before the guard trips. Default 3. */

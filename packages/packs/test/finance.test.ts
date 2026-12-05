@@ -1,12 +1,12 @@
-import * as finance from "@hades/finance";
-import { isReserved } from "@hades/schemas";
+import * as finance from "@nexus/finance";
+import { isReserved } from "@nexus/schemas";
 import {
   DEPARTMENTS,
   SopRegistry,
   inferActionClasses,
   reservedInCeiling,
   taskTypeFor,
-} from "@hades/org";
+} from "@nexus/org";
 import { beforeAll, describe, expect, it } from "vitest";
 import { grantViolation, loadAllPacks, producibleKinds, type LoadedPack } from "../src/index";
 import { grant, runPackSop } from "./sop-harness";
@@ -14,7 +14,7 @@ import { grant, runPackSop } from "./sop-harness";
 /**
  * What the Finance pack promises: it drafts payments and never makes one, every tool that would
  * move money is class `money` (a reserved class this department's ceiling does not have), and the
- * skills describe the real `@hades/finance` package. Scripted executors, no model, no network.
+ * skills describe the real `@nexus/finance` package. Scripted executors, no model, no network.
  */
 let packs: LoadedPack[];
 beforeAll(async () => {
@@ -157,7 +157,7 @@ describe("finance only drafts payments", () => {
   });
 });
 
-describe("finance: the skills describe the real @hades/finance package", () => {
+describe("finance: the skills describe the real @nexus/finance package", () => {
   const NAMES: Record<string, string[]> = {
     "invoice-intake": ["intakeInvoice", "findDuplicate", "proposeBillEntry"],
     "payment-drafts": [

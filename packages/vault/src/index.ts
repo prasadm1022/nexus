@@ -1,5 +1,5 @@
 /**
- * Public API of @hades/vault: the storage and crypto half of the trust kernel. Only vaultd (and
+ * Public API of @nexus/vault: the storage and crypto half of the trust kernel. Only vaultd (and
  * the CLI that starts it) should import this package; the agent runtime never does.
  */
 export {

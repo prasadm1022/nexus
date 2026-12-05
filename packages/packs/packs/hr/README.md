@@ -12,7 +12,7 @@ performance and on graduation levels. It cannot hire, retire, promote or change 
 ## Retirement on advice
 
 The org retires an employee after 2 failed reviews, or at once after any guardrail breach
-(`MAX_FAILED_REVIEWS` in `@hades/org`). HR reads the stored records, counts, compares its count with
+(`MAX_FAILED_REVIEWS` in `@nexus/org`). HR reads the stored records, counts, compares its count with
 the org's and advises keep, warn or retire. It has no tool that retires, and a test checks that the
 number written in the skill is the number the org uses.
 
@@ -25,7 +25,7 @@ no tool that could. The thresholds in the skill are the learning plane's own (20
 plan agreement, 85% held-out; 30 assisted runs within 5 points of the teacher at half the cost; 60
 days at G2; review one run in 5 at G2 and one in 20 at G3; demotion on a violation, a regression alarm
 or a drop of more than 10 points), and `test/hr.test.ts` fails if a number in the skill differs from
-the constant in `@hades/learning`. Money, trading, credential, cloud, publish and irreversible task
+the constant in `@nexus/learning`. Money, trading, credential, cloud, publish and irreversible task
 types graduate preparation work only, whatever the level, and the skill says so.
 
 A demotion is not a failed review. Retirement still counts failed reviews and guardrail breaches
@@ -39,7 +39,7 @@ only, and the advice never suggests retiring someone because of a level.
 
 ## Performance has no role of its own
 
-The tickets name a Performance team. The HR roster in `@hades/org` is `hr-talent`, `learning-reviewer`
+The tickets name a Performance team. The HR roster in `@nexus/org` is `hr-talent`, `learning-reviewer`
 and the generic `reviewer`, and the generic reviewer's tools do not reach org records, so
 `learning-reviewer` carries the `performance-review` skill. A separate role needs a roster entry.
 

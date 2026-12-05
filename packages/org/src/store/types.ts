@@ -1,4 +1,4 @@
-import { BudgetEnvelope, Charter, Employee, Goal, Team } from "@hades/schemas";
+import { BudgetEnvelope, Charter, Employee, Goal, Team } from "@nexus/schemas";
 import type { z } from "zod";
 import { CardLink, Decision, LevelRecord, OrgTicket, SopRunState, Veto } from "../model";
 

@@ -21,7 +21,7 @@
  */
 import { resolve } from "node:path";
 import { createInterface } from "node:readline";
-import type { Grant } from "@hades/schemas";
+import type { Grant } from "@nexus/schemas";
 import { workspaceCeiling } from "./ceiling";
 import { runVaultd, VaultdStartError } from "./run";
 

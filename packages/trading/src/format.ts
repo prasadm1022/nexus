@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) hades-vault contributors. Written from scratch for this repository.
+// Copyright (c) nexus contributors. Written from scratch for this repository.
 
-import { canonicalJson, sha256Hex } from "@hades/schemas";
+import { canonicalJson, sha256Hex } from "@nexus/schemas";
 
 /** bigint becomes a decimal string; everything else must already be JSON. Maps and Sets are refused. */
 export function jsonSafe(value: unknown): unknown {

@@ -1,4 +1,4 @@
-import type { CompleteFn } from "@hades/skills";
+import type { CompleteFn } from "@nexus/skills";
 import { describe, expect, it } from "vitest";
 import { EvalBoard, MIN_LABELLED_CASES, candidateSubject, employeeSubject } from "../src/evalboard";
 import { LearningError } from "../src/errors";

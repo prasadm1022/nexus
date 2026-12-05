@@ -5,7 +5,7 @@ import {
   hashArgs,
   type Grant,
   type Receipt,
-} from "@hades/schemas";
+} from "@nexus/schemas";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { narrow, resolveGrant, TokenError, VaultdError, type GrantTarget } from "../src/index";

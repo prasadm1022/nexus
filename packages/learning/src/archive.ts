@@ -1,5 +1,5 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
-import { Trace, type ClockPort } from "@hades/schemas";
+import { Trace, type ClockPort } from "@nexus/schemas";
 import { z } from "zod";
 import { LearningError, fail } from "./errors";
 import { TraceRecord } from "./records";

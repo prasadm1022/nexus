@@ -1,9 +1,9 @@
 /**
- * @hades/org: the company. Departments, employees and teams, goal intake and charters, the router,
+ * @nexus/org: the company. Departments, employees and teams, goal intake and charters, the router,
  * HR, the SOP engine, budgets, vetoes and sign-off.
  *
  * Start with `createOrg(deps, opts)`, which wires every part over one store and one set of ports.
- * Everything that touches the outside world is a port from @hades/schemas (approvals, tokens, the
+ * Everything that touches the outside world is a port from @nexus/schemas (approvals, tokens, the
  * agent runner, audit, clock); this package imports no other implementation.
  */
 

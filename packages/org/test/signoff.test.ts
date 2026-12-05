@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
-import { sha256Hex, canonicalJson } from "@hades/schemas";
+import { sha256Hex, canonicalJson } from "@nexus/schemas";
 import { SIGNOFF_TOOL, signoffBundle, signoffProblems } from "../src/signoff";
 import {
   activeCharter,

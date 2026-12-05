@@ -811,7 +811,7 @@ const sh = (args: string[], cwd: string): string =>
 
 describe.skipIf(!hasGit)("git tool against real git", () => {
   const real = (root: string) => {
-    const t = createGitTool({ identity: { name: "Hades Test", email: "test@hades.invalid" } });
+    const t = createGitTool({ identity: { name: "Nexus Test", email: "test@nexus.invalid" } });
     const ctx = toolCtx([root]);
     return (args: Record<string, unknown>, c = ctx): Promise<ToolExecResult> => t.execute(args, c);
   };
@@ -829,7 +829,7 @@ describe.skipIf(!hasGit)("git tool against real git", () => {
     expect(ok(await git({ subcommand: "status" }))).toContain("A  a.txt");
     ok(await git({ subcommand: "commit", message: "first commit" }));
     expect(ok(await git({ subcommand: "log" }))).toMatch(
-      /^[0-9a-f]+ \d{4}-\d{2}-\d{2} Hades Test first commit\n?$/,
+      /^[0-9a-f]+ \d{4}-\d{2}-\d{2} Nexus Test first commit\n?$/,
     );
     expect(ok(await git({ subcommand: "ls-files" })).trim()).toBe("a.txt");
     writeFileSync(join(root, "a.txt"), "two\n");
@@ -888,7 +888,7 @@ describe.skipIf(!hasGit)("git tool against real git", () => {
     const { root } = tree();
     // Local-path targets are off by default (F16); this test is the operator who turned them on.
     const t = createGitTool({
-      identity: { name: "Hades Test", email: "test@hades.invalid" },
+      identity: { name: "Nexus Test", email: "test@nexus.invalid" },
       allowLocalPush: true,
     });
     const git = (args: Record<string, unknown>, c = toolCtx([root])): Promise<ToolExecResult> =>

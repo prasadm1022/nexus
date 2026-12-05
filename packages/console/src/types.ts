@@ -3,7 +3,7 @@
  * imports no other implementation: vaultd's `ConsoleApi` and `ConsoleClient` satisfy
  * `ConsoleBackend` as they are (a test pins that), and the CLI supplies the org-backed parts.
  */
-import type { ApprovalCard } from "@hades/schemas";
+import type { ApprovalCard } from "@nexus/schemas";
 
 export type { ApprovalCard };
 

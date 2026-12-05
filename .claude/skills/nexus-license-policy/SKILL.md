@@ -1,13 +1,13 @@
 ---
-name: hades-license-policy
-description: What outside code, skills and content hades-vault may copy, adapt, integrate, reimplement or only reference, and how to record provenance. Use before copying or porting anything from another repository, adding a dependency, importing a skill, adding third_party/ files, or when the license check fails.
+name: nexus-license-policy
+description: What outside code, skills and content nexus may copy, adapt, integrate, reimplement or only reference, and how to record provenance. Use before copying or porting anything from another repository, adding a dependency, importing a skill, adding third_party/ files, or when the license check fails.
 license: MIT
 version: 0.1.0
 ---
 
 # License policy
 
-hades-vault is MIT. The full policy is `knowledge/policies/license-and-reuse.md`; this is the short form. It is engineering practice, not legal advice.
+nexus is MIT. The full policy is `knowledge/policies/license-and-reuse.md`; this is the short form. It is engineering practice, not legal advice.
 
 ## Decide the mode from the source's license
 
