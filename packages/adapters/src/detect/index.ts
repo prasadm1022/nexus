@@ -7,7 +7,7 @@
  */
 import { existsSync, statSync } from "node:fs";
 import { homedir } from "node:os";
-import { delimiter, isAbsolute, join } from "node:path";
+import { join, posix, win32 } from "node:path";
 
 export type DetectedKind = "agent" | "local-llm" | "cloud-key";
 
@@ -182,13 +182,17 @@ export function findOnPath(
   platform: NodeJS.Platform,
   exists: (p: string) => boolean,
 ): string | undefined {
-  const dirs = (env.PATH ?? env.Path ?? "").split(delimiter).filter((d) => d && isAbsolute(d));
+  // Use the path rules of the platform asked about, not the host's, so a win32 PATH splits on ";".
+  const path = platform === "win32" ? win32 : posix;
+  const dirs = (env.PATH ?? env.Path ?? "")
+    .split(path.delimiter)
+    .filter((d) => d && path.isAbsolute(d));
   const exts = platform === "win32" ? [".exe", ".cmd", ".bat", ".ps1"] : [""];
   for (const name of names) {
     if (!/^[A-Za-z0-9._-]{1,64}$/.test(name)) continue;
     for (const dir of dirs) {
       for (const ext of exts) {
-        const p = join(dir, name + ext);
+        const p = path.join(dir, name + ext);
         if (exists(p)) return p;
       }
     }

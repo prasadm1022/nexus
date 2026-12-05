@@ -2,7 +2,7 @@
  * Detection reads only, and never reports a key's value. The user-level writer touches only the
  * `nexus` entry, refuses what is not plain JSON or not ours, and removing gives back the file.
  */
-import { join } from "node:path";
+import { join, posix, win32 } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   LinkError,
@@ -18,11 +18,15 @@ import {
 } from "../src/index";
 
 const HOME = join("/", "home", "a");
-const BIN = join("/", "usr", "bin");
+const BIN = "/usr/bin"; // PATH lookups follow the platform passed in ("linux"), not the host
 const entry = nexusMcpEntry({ command: "node", args: ["/opt/nexus/nexus.mjs"] });
 
 describe("detectAll", () => {
-  const there = new Set([join(BIN, "claude"), join(HOME, ".codex"), join(BIN, "ollama")]);
+  const there = new Set([
+    posix.join(BIN, "claude"),
+    join(HOME, ".codex"),
+    posix.join(BIN, "ollama"),
+  ]);
   const run = (env: Record<string, string>, probe = async (_: string) => undefined as unknown) =>
     detectAll({
       env: { PATH: BIN, ...env },
@@ -37,7 +41,7 @@ describe("detectAll", () => {
     const by = (id: string) => found.find((d) => d.id === id);
     expect(by("claude-code")).toMatchObject({
       found: true,
-      evidence: [join(BIN, "claude")],
+      evidence: [posix.join(BIN, "claude")],
       connectable: true,
     });
     expect(by("codex")).toMatchObject({ found: true, evidence: [join(HOME, ".codex")] });
@@ -86,13 +90,21 @@ describe("detectAll", () => {
 
 describe("findOnPath", () => {
   it("counts a Windows .cmd shim for detection, and ignores relative PATH entries", () => {
-    const dir = join("C:", "npm");
+    // Windows path rules on any host, so this passes in Linux CI too.
+    const dir = "C:\\npm";
     const env = { PATH: [dir, "relative", ""].join(";") };
     const exists = (p: string) =>
-      p === join(dir, "claude.cmd") || p === join("relative", "codex.exe");
-    expect(findOnPath(["claude"], env, "win32", exists)).toBe(join(dir, "claude.cmd"));
+      p === win32.join(dir, "claude.cmd") || p === win32.join("relative", "codex.exe");
+    expect(findOnPath(["claude"], env, "win32", exists)).toBe(win32.join(dir, "claude.cmd"));
     expect(findOnPath(["codex"], env, "win32", exists)).toBeUndefined();
     expect(findOnPath(["../x"], env, "win32", () => true)).toBeUndefined();
+  });
+
+  it("uses Unix path rules for a Unix platform on any host", () => {
+    const env = { PATH: "/usr/local/bin:relative:" };
+    const exists = (p: string) => p === "/usr/local/bin/claude" || p === "relative/codex";
+    expect(findOnPath(["claude"], env, "linux", exists)).toBe("/usr/local/bin/claude");
+    expect(findOnPath(["codex"], env, "linux", exists)).toBeUndefined();
   });
 });
 
