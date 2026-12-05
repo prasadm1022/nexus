@@ -372,7 +372,9 @@ describe("what the CLI is given", () => {
     expect(raw).not.toContain(TOKEN);
     expect(raw).not.toContain(PARENT_SECRET);
     const env = readJson<Dump>(dump).env;
-    expect(Object.keys(env).sort()).toEqual(
+    // macOS adds __CF_USER_TEXT_ENCODING to every process itself; the runner did not pass it.
+    const passed = Object.keys(env).filter((k) => !k.startsWith("__CF_"));
+    expect(passed.sort()).toEqual(
       [
         "CI",
         "FAKE_DUMP",

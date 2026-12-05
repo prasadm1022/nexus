@@ -222,6 +222,8 @@ export async function openChecked(
   flags: number,
   mode = 0o644,
 ): Promise<FileHandle> {
+  // Callers pass a resolved path, but never trust that: refuse one outside the roots before opening.
+  if (!guard.contains(real)) throw new PathDeniedError("path is outside the allowed roots");
   // O_NONBLOCK so opening a FIFO cannot hang; O_NOFOLLOW so a swapped-in final symlink is refused.
   const fh = await open(real, flags | C.O_NOFOLLOW | C.O_NONBLOCK, mode);
   try {
@@ -232,11 +234,25 @@ export async function openChecked(
       try {
         actual = await realpath(`/proc/self/fd/${fh.fd}`);
       } catch {
-        actual = undefined; // /proc unavailable: best effort only
+        actual = undefined; // /proc unavailable: fall through to the check below
       }
-      if (actual !== undefined && !guard.contains(actual))
-        throw new PathDeniedError("path is outside the allowed roots");
+      if (actual !== undefined) {
+        if (!guard.contains(actual)) throw new PathDeniedError("path is outside the allowed roots");
+        return fh;
+      }
     }
+    // No /proc (macOS, BSD): the opened file must be the very file the path resolves to now,
+    // inside the roots. A directory swapped for a symlink after the check changes one or the other.
+    const now = await realpath(real).catch(() => undefined);
+    const there = now === undefined ? undefined : await stat(now).catch(() => undefined);
+    if (
+      now === undefined ||
+      there === undefined ||
+      !guard.contains(now) ||
+      there.dev !== st.dev ||
+      there.ino !== st.ino
+    )
+      throw new PathDeniedError("path is outside the allowed roots");
     return fh;
   } catch (e) {
     await fh.close().catch(() => {});
