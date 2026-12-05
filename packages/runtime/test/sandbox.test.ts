@@ -3,6 +3,7 @@
  * with one, the network is either off or only the egress proxy.
  */
 import { describe, expect, it } from "vitest";
+import { join } from "node:path";
 import {
   DockerSandbox,
   EXEC_SANDBOXED,
@@ -352,7 +353,7 @@ describe("exec.run is never silent", () => {
       expect(fa.runs).toHaveLength(1);
       expect(fa.runs[0]).toMatchObject({
         argv: ["ls", "-l"],
-        cwd: `${root}/sub`,
+        cwd: join(root, "sub"),
         roots: [root],
         timeoutMs: 500,
       });

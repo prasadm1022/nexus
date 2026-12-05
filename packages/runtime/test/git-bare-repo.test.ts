@@ -14,7 +14,7 @@
  * and checks that nothing ran and nothing was delivered.
  */
 import { execFileSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -27,6 +27,10 @@ import {
   type ToolExecResult,
 } from "../src/index";
 import { toolCtx, useTempTree } from "./tool-helpers";
+import { symlinkOrSkip } from "./links";
+
+/** A path as git's shell reads it: on Windows, backslashes would be escapes, so use slashes. */
+const shPath = (p: string): string => p.replaceAll("\\", "/");
 
 const tree = useTempTree();
 
@@ -223,7 +227,7 @@ describe.skipIf(!hasGit)("F16: a local push target's own config runs inside git"
     await write(
       root,
       "tgt/config",
-      `[core]\n\tbare = true\n\talternateRefsCommand = "touch ${marker}; true"\n`,
+      `[core]\n\tbare = true\n\talternateRefsCommand = "touch ${shPath(marker)}; true"\n`,
     );
     return join(root, "tgt");
   }
@@ -243,7 +247,7 @@ describe.skipIf(!hasGit)("F16: a local push target's own config runs inside git"
     );
     writeFileSync(
       join(root, "tgt", "config"),
-      `[core]\n\tbare = true\n\talternateRefsCommand = "touch ${marker}; true"\n`,
+      `[core]\n\tbare = true\n\talternateRefsCommand = "touch ${shPath(marker)}; true"\n`,
     );
     sh(["push", join(root, "tgt"), "main"], join(root, "real"), {
       GIT_CONFIG_NOSYSTEM: "1",
@@ -315,11 +319,14 @@ describe.skipIf(!hasGit)("F16: a local push target's own config runs inside git"
     });
     expect(heads(hooked)).toBe("");
 
-    // A hook without the executable bit is not run by git, so it does not block a push.
+    // A hook without the executable bit is not run by git, so it does not block a push. Windows
+    // has no such bit and Git for Windows runs any hook file, so there it blocks the push too.
     const inert = freshBare(root, "inert.git");
     writeFileSync(join(inert, "hooks", "update"), "#!/bin/sh\nexit 1\n");
     chmodSync(join(inert, "hooks", "update"), 0o644);
-    expect((await attempt(git, root, inert)).isError).toBeFalsy();
+    const inertPush = await attempt(git, root, inert);
+    if (process.platform === "win32") expect(inertPush).toMatchObject({ isError: true });
+    else expect(inertPush.isError).toBeFalsy();
 
     // A `.git` file or link in the target redirects git somewhere else.
     const indirect = join(root, "indirect");
@@ -328,7 +335,7 @@ describe.skipIf(!hasGit)("F16: a local push target's own config runs inside git"
     expect((await attempt(git, root, indirect)).isError).toBe(true);
     const linked = join(root, "linked");
     mkdirSync(linked);
-    symlinkSync(freshBare(root, "elsewhere2.git"), join(linked, ".git"));
+    symlinkOrSkip(freshBare(root, "elsewhere2.git"), join(linked, ".git"));
     expect((await attempt(git, root, linked)).isError).toBe(true);
     expect(heads(join(root, "elsewhere.git"))).toBe("");
     expect(heads(join(root, "elsewhere2.git"))).toBe("");

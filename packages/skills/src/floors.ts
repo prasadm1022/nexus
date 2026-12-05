@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { SemVer, SkillName } from "@nexus/schemas";
 import semver from "semver";
@@ -81,8 +81,15 @@ export class VersionFloors {
     try {
       text = await readFile(file, "utf8");
     } catch (e) {
-      if ((e as NodeJS.ErrnoException).code === "ENOENT") return undefined;
-      throw refused(name, "cannot be read");
+      if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw refused(name, "cannot be read");
+      // No record yet, but only if the floors folder is a folder (or not made yet). Windows says
+      // ENOENT, not ENOTDIR, when a file stands where the folder should be: that is tampering.
+      const dir = await stat(dirname(file)).catch((d: NodeJS.ErrnoException) =>
+        d.code === "ENOENT" ? undefined : null,
+      );
+      if (dir === null || (dir !== undefined && !dir.isDirectory()))
+        throw refused(name, "cannot be read");
+      return undefined;
     }
     let record: z.infer<typeof FloorRecord> | undefined;
     try {

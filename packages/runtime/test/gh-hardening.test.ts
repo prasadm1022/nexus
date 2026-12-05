@@ -26,6 +26,9 @@ import {
 } from "../src/index";
 import { toolCtx, useTempTree } from "./tool-helpers";
 
+/** A path as git's shell reads it: on Windows, backslashes would be escapes, so use slashes. */
+const shPath = (p: string): string => p.replaceAll("\\", "/");
+
 const tree = useTempTree();
 
 let hasGit = true;
@@ -231,7 +234,7 @@ describe.skipIf(!hasGit)("F21: against real git", () => {
     writeFileSync(join(repo, "a.txt"), "x\n");
     sh(["add", "a.txt"], repo);
     sh(["-c", "user.name=t", "-c", "user.email=t@t.invalid", "commit", "-q", "-m", "m"], repo);
-    sh(["config", "core.fsmonitor", `touch ${marker}`], repo);
+    sh(["config", "core.fsmonitor", `touch ${shPath(marker)}`], repo);
     return repo;
   }
   const noUserConfig = { GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null" };

@@ -1,9 +1,10 @@
 /** Helpers for the tool tests: a temp workspace on the real filesystem and a tool context. */
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach } from "vitest";
 import type { ToolContext } from "../src/index";
+import { symlinkOrSkip } from "./links";
 
 export function toolCtx(roots: string[] | undefined, over: Partial<ToolContext> = {}): ToolContext {
   return {
@@ -44,7 +45,7 @@ export function useTempTree() {
     for (const [rel, target] of Object.entries(links)) {
       const p = join(root, rel);
       mkdirSync(dirname(p), { recursive: true });
-      symlinkSync(target.replaceAll("$OUTSIDE", outside), p);
+      symlinkOrSkip(target.replaceAll("$OUTSIDE", outside), p);
     }
     return { base, root, outside };
   };

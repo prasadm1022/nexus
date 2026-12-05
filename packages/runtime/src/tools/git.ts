@@ -180,7 +180,11 @@ const NETWORK_SCHEMES = new Set(["https", "http", "ssh", "git", "git+ssh", "ssh+
 export type PushTarget =
   { kind: "network"; host: string; ssh: boolean } | { kind: "local"; path: string };
 
-export function parsePushUrl(url: string): PushTarget | undefined {
+export function parsePushUrl(
+  url: string,
+  platform: NodeJS.Platform = process.platform,
+): PushTarget | undefined {
+  const win = platform === "win32";
   if (url.length === 0 || url.length > 2048 || CONTROL.test(url)) return undefined;
   const m = /^([A-Za-z][A-Za-z0-9+.-]*):\/\//.exec(url);
   if (m) {
@@ -196,7 +200,9 @@ export function parsePushUrl(url: string): PushTarget | undefined {
     if (scheme === "file") {
       if (u.hostname !== "") return undefined;
       try {
-        return { kind: "local", path: decodeURIComponent(u.pathname) };
+        const path = decodeURIComponent(u.pathname);
+        // file:///C:/repo has the pathname /C:/repo; on Windows the path is C:/repo.
+        return { kind: "local", path: win && /^\/[A-Za-z]:\//.test(path) ? path.slice(1) : path };
       } catch {
         return undefined;
       }
@@ -206,6 +212,11 @@ export function parsePushUrl(url: string): PushTarget | undefined {
     return { kind: "network", host: u.hostname.toLowerCase(), ssh: scheme.includes("ssh") };
   }
   if (url.startsWith("/")) return { kind: "local", path: url };
+  // Git for Windows reads `C:\repo` and `C:/repo` as local paths, not as the ssh host `c`, and
+  // a `\\server\share` path as a local path too. Elsewhere `c:repo` is ssh, as below.
+  if (win && (/^[A-Za-z]:[\\/]/.test(url) || url.startsWith("\\\\"))) {
+    return { kind: "local", path: url };
+  }
   // `host:path` and `user@host:path`, which git reads as ssh. `ext::` is a transport helper, not a host.
   const scp = /^(?:[A-Za-z0-9._-]+@)?([A-Za-z0-9][A-Za-z0-9.-]*):(?![:/]\/|:)(.+)$/.exec(url);
   const host = scp?.[1];
@@ -673,7 +684,8 @@ async function localTargetProblem(
   for (const h of hooks) {
     if (h.name.endsWith(".sample")) continue;
     const st = await lstat(join(gitDir, "hooks", h.name)).catch(() => undefined);
-    if (st && (st.mode & 0o111) !== 0)
+    // Windows has no execute bit: Git for Windows runs any hook file it finds, so every one counts.
+    if (st && (process.platform === "win32" || (st.mode & 0o111) !== 0))
       return `the local push target has an executable hook (${h.name})`;
   }
   return undefined;

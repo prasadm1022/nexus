@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { mkdir, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -24,6 +24,7 @@ import {
   skillMd,
   type MakeSkillOptions,
 } from "./helpers";
+import { symlinkOrSkipAsync } from "../../runtime/test/links";
 
 const NOW = new Date("2026-02-01T00:00:00.000Z");
 const NAME = "demo-skill";
@@ -368,7 +369,7 @@ describe("install is atomic", () => {
   it("does not follow a symlink planted in the source into the registry", async () => {
     const { reg } = await newRegistry();
     const dir = await makeSkill();
-    await symlink("/etc/passwd", join(dir, "passwd"));
+    await symlinkOrSkipAsync("/etc/passwd", join(dir, "passwd"));
     expect(await codeOf(reg.install(dir, "personal"))).toBe("symlink-refused");
     expect(await reg.list()).toEqual([]);
   });

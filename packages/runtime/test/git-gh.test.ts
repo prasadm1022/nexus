@@ -29,6 +29,9 @@ import {
 import { rig, runInput, USAGE_3500 } from "./helpers";
 import { toolCtx, useTempTree } from "./tool-helpers";
 
+/** A path as git's shell reads it: on Windows, backslashes would be escapes, so use slashes. */
+const shPath = (p: string): string => p.replaceAll("\\", "/");
+
 const tree = useTempTree();
 
 interface Call {
@@ -847,7 +850,7 @@ describe.skipIf(!hasGit)("git tool against real git", () => {
     ok(await git({ subcommand: "init" }));
     const marker = join(root, "hook-ran");
     const hook = join(root, ".git", "hooks", "pre-commit");
-    writeFileSync(hook, `#!/bin/sh\ntouch '${marker}'\n`, { mode: 0o755 });
+    writeFileSync(hook, `#!/bin/sh\ntouch '${shPath(marker)}'\n`, { mode: 0o755 });
     writeFileSync(join(root, "a.txt"), "x\n");
     ok(await git({ subcommand: "add", paths: ["a.txt"] }));
     ok(await git({ subcommand: "commit", message: "m" }));
@@ -859,14 +862,14 @@ describe.skipIf(!hasGit)("git tool against real git", () => {
     const git = real(root);
     ok(await git({ subcommand: "init" }));
     const marker = join(root, "fsmonitor-ran");
-    sh(["config", "--local", "core.fsmonitor", `touch '${marker}'`], root);
+    sh(["config", "--local", "core.fsmonitor", `touch '${shPath(marker)}'`], root);
     const r = await git({ subcommand: "status" });
     expect(r.isError).toBe(true);
     expect(r.content).toMatch(/core\.fsmonitor/);
     expect(existsSync(marker)).toBe(false);
     // A clean filter configured the same way is refused too.
     sh(["config", "--local", "--unset", "core.fsmonitor"], root);
-    sh(["config", "--local", "filter.evil.clean", `touch '${marker}'`], root);
+    sh(["config", "--local", "filter.evil.clean", `touch '${shPath(marker)}'`], root);
     writeFileSync(join(root, ".gitattributes"), "* filter=evil\n");
     writeFileSync(join(root, "a.txt"), "x\n");
     const r2 = await git({ subcommand: "add", paths: ["a.txt"] });

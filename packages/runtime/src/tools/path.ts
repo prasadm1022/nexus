@@ -31,6 +31,8 @@ interface StatLike {
   dev: number | bigint;
   ino: number | bigint;
   isSymbolicLink(): boolean;
+  /** Present on real stats; a fake filesystem may leave it out. */
+  isDirectory?(): boolean;
 }
 
 /** The filesystem surface the guard needs; tests substitute a fake to simulate other filesystems. */
@@ -138,7 +140,14 @@ export class PathGuard {
   /** Containment test on canonical paths. Returns the relative path, or undefined if outside. */
   private within(root: string, real: string): string | undefined {
     const fold = this.insensitive.get(root) === true;
-    const f = (s: string) => (fold ? s.normalize("NFC").toLowerCase() : s);
+    if (!fold) {
+      // Exact-case prefix test. Not path.relative: on Windows it ignores case, which would put
+      // `proj\x` inside the root `Proj` on a case-sensitive folder (NTFS can be one, per folder).
+      if (real === root) return "";
+      const prefix = root.endsWith(sep) ? root : `${root}${sep}`;
+      return real.startsWith(prefix) ? real.slice(prefix.length).split(sep).join("/") : undefined;
+    }
+    const f = (s: string) => s.normalize("NFC").toLowerCase();
     const rel = relative(f(root), f(real));
     if (rel === "") return "";
     if (rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel)) return undefined;
@@ -146,11 +155,8 @@ export class PathGuard {
     // `rel` is lower case, so take the segments from `real` itself: a rule such as "Downloads/"
     // must still match the way the path is really spelled. Folding never adds or removes a
     // separator, so the root's segment count says where the tail starts.
-    if (fold) {
-      const skip = root.split(sep).filter(Boolean).length;
-      return real.split(sep).filter(Boolean).slice(skip).join("/");
-    }
-    return rel.split(sep).join("/");
+    const skip = root.split(sep).filter(Boolean).length;
+    return real.split(sep).filter(Boolean).slice(skip).join("/");
   }
 
   /** realpath of the deepest existing ancestor plus the not-yet-existing tail. */
@@ -160,11 +166,19 @@ export class PathGuard {
     for (;;) {
       try {
         const real = await this.fs.realpath(cur);
+        // Something below `real` is missing, so `real` must be a directory. Unix says ENOTDIR for
+        // `file.txt/inner`; Windows says ENOENT, which would otherwise read as "not made yet".
+        if (tail.length > 0) {
+          const st = await this.fs.stat(real).catch(() => undefined);
+          if (st?.isDirectory && !st.isDirectory())
+            throw new PathDeniedError("a path component is not a directory");
+        }
         return {
           real: tail.length ? join(real, ...tail.reverse()) : real,
           exists: tail.length === 0,
         };
       } catch (e) {
+        if (e instanceof PathDeniedError) throw e;
         const c = code(e);
         if (c === "ELOOP") throw new PathDeniedError("symbolic link loop");
         if (c === "ENOTDIR") throw new PathDeniedError("a path component is not a directory");

@@ -1,4 +1,4 @@
-import { mkdir, symlink, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
@@ -13,6 +13,7 @@ import {
   SkillError,
 } from "../src";
 import { fileSet, skillMd, tmpDir, writeSkillDir } from "./helpers";
+import { symlinkOrSkipAsync } from "../../runtime/test/links";
 
 async function codeOf(p: Promise<unknown>): Promise<string> {
   try {
@@ -148,23 +149,23 @@ describe("reading a skill directory", () => {
       const dir = await writeSkillDir(BASE);
       const outside = join(await tmpDir(), "secret.txt");
       await writeFile(outside, "TOP SECRET");
-      await symlink(outside, join(dir, "references/link.md"));
+      await symlinkOrSkipAsync(outside, join(dir, "references/link.md"));
       expect(await codeOf(readSkillFiles(dir))).toBe("symlink-refused");
     });
 
     it("refuses a symlinked directory and a dangling symlink", async () => {
       const dir = await writeSkillDir(BASE);
-      await symlink(await tmpDir(), join(dir, "linked-dir"));
+      await symlinkOrSkipAsync(await tmpDir(), join(dir, "linked-dir"));
       expect(await codeOf(readSkillFiles(dir))).toBe("symlink-refused");
       const dir2 = await writeSkillDir(BASE);
-      await symlink("/nonexistent/target", join(dir2, "dangling"));
+      await symlinkOrSkipAsync("/nonexistent/target", join(dir2, "dangling"));
       expect(await codeOf(readSkillFiles(dir2))).toBe("symlink-refused");
     });
 
     it("refuses a skill directory that is itself a symlink", async () => {
       const real = await writeSkillDir(BASE);
       const root = await tmpDir();
-      await symlink(real, join(root, "alias"));
+      await symlinkOrSkipAsync(real, join(root, "alias"));
       expect(await codeOf(readSkillFiles(join(root, "alias")))).toBe("symlink-refused");
     });
   });
@@ -195,11 +196,15 @@ describe("reading a skill directory", () => {
       );
     });
 
-    it("refuses file names that mean different things on different systems", async () => {
-      const dir = await writeSkillDir(BASE);
-      await writeFile(join(dir, "back\\slash"), "x");
-      expect(await codeOf(readSkillFiles(dir))).toBe("bad-path");
-    });
+    // Windows cannot create such a name (a backslash is its separator), so this is a Unix case.
+    it.skipIf(process.platform === "win32")(
+      "refuses file names that mean different things on different systems",
+      async () => {
+        const dir = await writeSkillDir(BASE);
+        await writeFile(join(dir, "back\\slash"), "x");
+        expect(await codeOf(readSkillFiles(dir))).toBe("bad-path");
+      },
+    );
 
     it("includes hidden files and empty directories do not matter", async () => {
       const dir = await writeSkillDir({ ...BASE, ".hidden": "x" });

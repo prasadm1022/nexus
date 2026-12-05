@@ -68,6 +68,8 @@ describe("scanTree", () => {
         "c.ts:1:sandbox-path",
         "d.md:1:email",
         "e.ts:1:checkout-path",
+        // On Windows the temp checkout itself sits under the Users folder, which is flagged too.
+        ...(/^[A-Za-z]:[\\/]Users[\\/]/i.test(root) ? ["e.ts:1:windows-user-path"] : []),
       ].sort(),
     );
   });

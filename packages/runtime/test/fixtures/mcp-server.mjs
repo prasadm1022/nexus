@@ -93,7 +93,11 @@ server.registerTool("whoami", { description: "Report this process." }, async () 
       pid: process.pid,
       flag: process.env.FIXTURE_FLAG ?? null,
       parentSecret: process.env.HV_TEST_PARENT_SECRET ?? null,
-      envNames: Object.keys(process.env).sort(),
+      // Only the names the test asks about: Windows adds a dozen of its own to every process,
+      // which would push this reply past the pool's 200-character cap.
+      envNames: Object.keys(process.env)
+        .filter((k) => /^(HV_|FIXTURE_)/.test(k))
+        .sort(),
     }),
   ),
 );
