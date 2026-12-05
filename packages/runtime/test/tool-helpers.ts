@@ -29,8 +29,9 @@ export function useTempTree() {
     for (const d of made.splice(0)) rmSync(d, { recursive: true, force: true });
   });
   return (files: Record<string, string> = {}, links: Record<string, string> = {}) => {
-    // realpath: on some systems the temp directory is itself a symlink.
-    const base = realpathSync(mkdtempSync(join(tmpdir(), "hv-rt-")));
+    // realpath: on some systems the temp directory is itself a symlink. The native one, as the
+    // guard uses: on Windows it also expands a short 8.3 name such as RUNNER~1.
+    const base = realpathSync.native(mkdtempSync(join(tmpdir(), "hv-rt-")));
     made.push(base);
     const root = join(base, "root");
     mkdirSync(root);

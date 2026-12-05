@@ -37,7 +37,7 @@ const linux = process.platform === "linux";
 
 beforeAll(async () => {
   if (!CAN_SYMLINK) return; // the workspace below is full of links; the suite is skipped
-  base = realpathSync(mkdtempSync(join(tmpdir(), "hv-fuzz-path-")));
+  base = realpathSync.native(mkdtempSync(join(tmpdir(), "hv-fuzz-path-")));
   root = join(base, "root");
   const out = join(base, "outside");
   const evil = join(base, "root-evil"); // shares the root's name as a prefix
@@ -64,7 +64,7 @@ beforeAll(async () => {
   ln("link-in", "link-to-link");
   ln(".", "self");
   ln("file.txt", "alias.txt");
-  realRoot = realpathSync(root);
+  realRoot = realpathSync.native(root);
   guard = await PathGuard.create([root]);
 });
 afterAll(() => {
@@ -175,7 +175,7 @@ const arbWalk = (): fc.Arbitrary<string> =>
         const pick = odd || entries.length === 0 ? name : (entries[i % entries.length] as string);
         out.push(pick);
         try {
-          cur = realpathSync(join(cur, pick));
+          cur = realpathSync.native(join(cur, pick));
         } catch {
           cur = root;
         }
@@ -189,7 +189,7 @@ function whereItReallyIs(p: string): string | undefined {
   const tail: string[] = [];
   for (let i = 0; i < 64; i++) {
     try {
-      return join(realpathSync(cur), ...tail.reverse());
+      return join(realpathSync.native(cur), ...tail.reverse());
     } catch {
       tail.push(cur.slice(dirname(cur).length + 1));
       if (dirname(cur) === cur) return undefined;
@@ -232,7 +232,7 @@ describe.skipIf(!CAN_SYMLINK)(
             inside(real as string),
             `${JSON.stringify(p.slice(0, 60))} really is ${real}`,
           ).toBe(true);
-          if (res.exists) expect(realpathSync(res.real)).toBe(res.real);
+          if (res.exists) expect(realpathSync.native(res.real)).toBe(res.real);
           expect(res.rel.split("/").includes(".."), res.rel).toBe(false);
         }),
         params("path/resolve", 600, 5),
