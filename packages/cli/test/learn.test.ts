@@ -38,6 +38,7 @@ import {
   startInProcessDaemon,
   type Daemon,
   type Home,
+  UNIX,
 } from "./helpers";
 
 let h: Home;
@@ -155,8 +156,11 @@ describe("nexus learn on and off", () => {
     expect(on.json().result).toMatchObject({ recording: true, changed: true, audited: true });
     expect(config().learning).toEqual({ record: true });
     // the config holds the switch and nothing else; both files are private
-    expect(statSync(h.paths.config).mode & 0o777).toBe(0o600);
-    expect(statSync(h.paths.learningDb).mode & 0o777).toBe(0o600);
+    // Windows has no Unix permission bits; there the files are private through the user profile.
+    if (UNIX) {
+      expect(statSync(h.paths.config).mode & 0o777).toBe(0o600);
+      expect(statSync(h.paths.learningDb).mode & 0o777).toBe(0o600);
+    }
     expect(readFileSync(h.paths.config, "utf8")).not.toContain(PASS);
     expect(
       (

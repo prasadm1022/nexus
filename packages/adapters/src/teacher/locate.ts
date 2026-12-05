@@ -1,6 +1,6 @@
 import { constants } from "node:fs";
 import { access, stat } from "node:fs/promises";
-import { delimiter, isAbsolute, join } from "node:path";
+import { join, posix, win32 } from "node:path";
 
 export interface LocateOptions {
   /** Where PATH comes from. Default: this process's environment. */
@@ -32,14 +32,17 @@ export async function locateCli(
 ): Promise<string | undefined> {
   const env = o.env ?? process.env;
   const platform = o.platform ?? process.platform;
+  // The path rules of the platform asked about, not the host's: a win32 PATH splits on ";".
+  const path = platform === "win32" ? win32 : posix;
   const dirs = (env.PATH ?? env.Path ?? "")
-    .split(delimiter)
-    .filter((d) => d !== "" && isAbsolute(d));
+    .split(path.delimiter)
+    .filter((d) => d !== "" && path.isAbsolute(d));
   const exts = platform === "win32" ? [".exe", ".com"] : [""];
   for (const name of names) {
     if (!NAME_RE.test(name)) continue;
     for (const dir of dirs)
       for (const ext of exts) {
+        // Joined by the host's rules: the candidate is checked on this machine's disk.
         const candidate = join(dir, `${name}${ext}`);
         if (await executableFile(candidate, platform)) return candidate;
       }

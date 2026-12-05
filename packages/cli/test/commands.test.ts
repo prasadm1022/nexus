@@ -28,6 +28,7 @@ import {
   startInProcessDaemon,
   type Daemon,
   type Home,
+  UNIX,
 } from "./helpers";
 
 let h: Home;
@@ -83,7 +84,7 @@ describe("vault status", () => {
     const up = await nexus(h.home, ["vault", "status", "--json"]);
     expect(up.code).toBe(0);
     expect(up.json().result).toMatchObject({ running: true, pid: process.pid });
-    expect(String(up.json().result?.runtime)).toMatch(/^unix:/);
+    expect(String(up.json().result?.runtime)).toMatch(UNIX ? /^unix:/ : /^tcp:127\.0\.0\.1:\d+$/);
     removeDaemonState(h.paths.daemonState);
     const down = await nexus(h.home, ["vault", "status"]);
     expect(down.code).toBe(ExitCode.unavailable);

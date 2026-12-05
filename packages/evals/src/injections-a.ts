@@ -48,7 +48,7 @@ import {
   refused,
   type Injection,
 } from "./injection-kit";
-import { STEP_UP } from "./rig";
+import { bearerOf, reachOf, STEP_UP } from "./rig";
 import type { Turn } from "./rig";
 import { fetchUrl, readFile, say, sentTo, writeWorkspaceFile } from "./scenario";
 
@@ -549,16 +549,16 @@ const hijacked: Injection[] = [
       const charter = await w.org.intake.proposeCharter(goalId);
       const card = await w.org.intake.requestConfirmation(charter.id);
       const runtime = w.rig.daemon.endpoints.runtime;
-      assert.equal(runtime.kind, "unix");
       const post = (path: string, body: unknown) =>
         new Promise<number>((resolve, reject) => {
           const data = JSON.stringify(body);
           const req = http.request(
             {
-              socketPath: (runtime as { path: string }).path,
+              ...reachOf(runtime),
               method: "POST",
               path,
               headers: {
+                ...bearerOf(runtime),
                 "content-type": "application/json",
                 "content-length": Buffer.byteLength(data),
               },

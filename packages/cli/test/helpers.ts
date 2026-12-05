@@ -16,6 +16,9 @@ import { operatorCeiling } from "../src/ceiling";
 import { demoCatalog } from "../src/demo";
 import { writeDaemonState } from "../src/state";
 
+/** Unix domain sockets exist everywhere but Windows. */
+export const UNIX = process.platform !== "win32";
+
 export const PASS = "correct horse battery staple";
 export const FIXED_NOW = new Date("2026-11-30T12:00:00.000Z");
 
@@ -149,8 +152,9 @@ export async function startInProcessDaemon(h: Home, vaultDir: string): Promise<D
     // "already expired" once the real date passed that moment: 25 tests failed at 12:00 UTC on
     // 2026-12-03 with no code change.
     clock: { now: () => FIXED_NOW },
-    runtime: { kind: "unix", path: join(h.paths.runDir, "runtime.sock") },
-    console: { kind: "unix", path: join(h.paths.runDir, "console.sock") },
+    // Windows has no Unix sockets: vaultd listens on loopback TCP there, as `nexus vault start` does.
+    runtime: UNIX ? { kind: "unix", path: join(h.paths.runDir, "runtime.sock") } : { kind: "tcp" },
+    console: UNIX ? { kind: "unix", path: join(h.paths.runDir, "console.sock") } : { kind: "tcp" },
     core: { catalog: demoCatalog() },
     // The user's own grant, rooted as vaultd requires (F12): the file tools get this home and no more.
     // It allows the one reserved class below too: the two layers intersect.

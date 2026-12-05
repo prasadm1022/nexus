@@ -3,10 +3,13 @@
  * scripts). Process cleanup is checked by looking at the pids afterwards, not by trusting flags.
  */
 import { chmodSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { locateCli, runProcess, type ProcessOptions } from "../src/index";
 import { fileAppears, readJson, useTempDirs, waitDead } from "./teacher-helpers";
+
+/** Windows has no signals and no execute bit; programs there are .exe files on a ";" PATH. */
+const WIN = process.platform === "win32";
 
 const tmp = useTempDirs();
 const NODE = process.execPath;
@@ -54,7 +57,8 @@ describe("runProcess basics", () => {
 
   it("reports a signal death", async () => {
     const r = await runProcess(opts({ script: "process.kill(process.pid, 'SIGKILL')" }));
-    expect(r).toMatchObject({ code: null, signal: "SIGKILL" });
+    // Windows has no signals: the process is terminated and reports exit code 1.
+    expect(r).toMatchObject(WIN ? { code: 1, signal: null } : { code: null, signal: "SIGKILL" });
   });
 
   it("writes stdin and closes it", async () => {
@@ -118,9 +122,12 @@ describe("runProcess failures to start", () => {
     expect((await runProcess(opts({ file: join(dir, "nope"), args: [] }))).spawnError).toBe(
       "ENOENT",
     );
-    const plain = join(dir, "plain");
-    writeFileSync(plain, "#!/bin/sh\n", { mode: 0o644 });
-    expect((await runProcess(opts({ file: plain, args: [] }))).spawnError).toBe("EACCES");
+    // A file without the execute bit is a Unix case: Windows has no such bit.
+    if (!WIN) {
+      const plain = join(dir, "plain");
+      writeFileSync(plain, "#!/bin/sh\n", { mode: 0o644 });
+      expect((await runProcess(opts({ file: plain, args: [] }))).spawnError).toBe("EACCES");
+    }
     expect((await runProcess(opts({ script: "1", cwd: join(dir, "missing") }))).spawnError).toBe(
       "ENOENT",
     );
@@ -210,7 +217,8 @@ describe("process cleanup", () => {
     ac.abort();
     const r = await running;
     expect(r.aborted).toBe(true);
-    expect(r.signal).toBe("SIGKILL");
+    // On Windows nothing can ignore SIGTERM: it ends the process at once.
+    expect(r.signal).toBe(WIN ? "SIGTERM" : "SIGKILL");
     const { pid, helper } = pidsOf(pids);
     expect(await waitDead(pid)).toBe(true);
     expect(await waitDead(helper)).toBe(true);
@@ -239,10 +247,12 @@ process.exit(0);
 });
 
 describe("locateCli", () => {
+  // A program is a .exe on Windows and any file with +x on Unix.
+  const X = WIN ? ".exe" : "";
   const exe = (path: string, mode = 0o755) => {
     mkdirSync(join(path, ".."), { recursive: true });
-    writeFileSync(path, "#!/bin/sh\n", { mode });
-    chmodSync(path, mode);
+    writeFileSync(path + X, "#!/bin/sh\n", { mode });
+    chmodSync(path + X, mode);
   };
 
   it("returns the first executable on PATH, in PATH order and name order", async () => {
@@ -251,17 +261,17 @@ describe("locateCli", () => {
     exe(join(a, "codex"));
     exe(join(b, "claude"));
     exe(join(b, "codex"));
-    const env = { PATH: `${a}:${b}` };
-    expect(await locateCli(["claude"], { env })).toBe(join(b, "claude"));
-    expect(await locateCli(["codex"], { env })).toBe(join(a, "codex"));
-    expect(await locateCli(["qodercli", "codex"], { env })).toBe(join(a, "codex"));
+    const env = { PATH: [a, b].join(delimiter) };
+    expect(await locateCli(["claude"], { env })).toBe(join(b, "claude") + X);
+    expect(await locateCli(["codex"], { env })).toBe(join(a, "codex") + X);
+    expect(await locateCli(["qodercli", "codex"], { env })).toBe(join(a, "codex") + X);
     expect(await locateCli(["nope"], { env })).toBeUndefined();
   });
 
   it("skips files that are not executable, directories, and missing PATH entries", async () => {
     const dir = tmp();
-    exe(join(dir, "first", "claude"), 0o644);
-    mkdirSync(join(dir, "second", "claude"), { recursive: true });
+    if (!WIN) exe(join(dir, "first", "claude"), 0o644); // no execute bit on Windows
+    mkdirSync(join(dir, "second", "claude" + X), { recursive: true });
     exe(join(dir, "third", "claude"));
     const env = {
       PATH: [
@@ -269,9 +279,9 @@ describe("locateCli", () => {
         join(dir, "second"),
         join(dir, "missing"),
         join(dir, "third"),
-      ].join(":"),
+      ].join(delimiter),
     };
-    expect(await locateCli(["claude"], { env })).toBe(join(dir, "third", "claude"));
+    expect(await locateCli(["claude"], { env })).toBe(join(dir, "third", "claude") + X);
   });
 
   it("ignores relative and empty PATH entries, so a planted file in the working directory is never used", async () => {
@@ -281,13 +291,14 @@ describe("locateCli", () => {
     const before = process.cwd();
     process.chdir(dir);
     try {
-      for (const PATH of [".", "", ":", "bin", `.:bin:${dir}x`, "./bin"])
+      const d = delimiter;
+      for (const PATH of [".", "", d, "bin", `.${d}bin${d}${dir}x`, "./bin"])
         expect(
           await locateCli(["claude"], { env: { PATH } }),
           JSON.stringify(PATH),
         ).toBeUndefined();
-      expect(await locateCli(["claude"], { env: { PATH: `.:${join(dir, "bin")}` } })).toBe(
-        join(dir, "bin", "claude"),
+      expect(await locateCli(["claude"], { env: { PATH: `.${d}${join(dir, "bin")}` } })).toBe(
+        join(dir, "bin", "claude") + X,
       );
     } finally {
       process.chdir(before);
@@ -304,9 +315,7 @@ describe("locateCli", () => {
 
   it("on Windows accepts .exe and .com but not .cmd or .bat shims, which need a shell", async () => {
     const dir = tmp();
-    exe(join(dir, "claude.cmd"), 0o644);
-    exe(join(dir, "claude.bat"), 0o644);
-    exe(join(dir, "codex.exe"), 0o644);
+    for (const f of ["claude.cmd", "claude.bat", "codex.exe"]) writeFileSync(join(dir, f), "x");
     const env = { PATH: dir };
     expect(await locateCli(["claude"], { env, platform: "win32" })).toBeUndefined();
     expect(await locateCli(["codex"], { env, platform: "win32" })).toBe(join(dir, "codex.exe"));

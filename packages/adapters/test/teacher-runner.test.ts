@@ -31,6 +31,21 @@ import {
   waitDead,
 } from "./teacher-helpers";
 
+const WIN = process.platform === "win32";
+/** What libuv adds to every child's environment on Windows (its `required_vars`). */
+const WINDOWS_REQUIRED = new Set([
+  "HOMEDRIVE",
+  "HOMEPATH",
+  "LOGONSERVER",
+  "SYSTEMDRIVE",
+  "SYSTEMROOT",
+  "TEMP",
+  "USERDOMAIN",
+  "USERNAME",
+  "USERPROFILE",
+  "WINDIR",
+]);
+
 const tmp = useTempDirs();
 const TOKEN = runInput().token;
 const PARENT_SECRET = "parent-secret-value-7d21";
@@ -372,8 +387,11 @@ describe("what the CLI is given", () => {
     expect(raw).not.toContain(TOKEN);
     expect(raw).not.toContain(PARENT_SECRET);
     const env = readJson<Dump>(dump).env;
-    // macOS adds __CF_USER_TEXT_ENCODING to every process itself; the runner did not pass it.
-    const passed = Object.keys(env).filter((k) => !k.startsWith("__CF_"));
+    // The OS adds some names itself, which the runner did not pass: macOS adds
+    // __CF_USER_TEXT_ENCODING, and on Windows libuv adds the variables a process needs to start.
+    const passed = Object.keys(env).filter(
+      (k) => !k.startsWith("__CF_") && !(WIN && WINDOWS_REQUIRED.has(k.toUpperCase())),
+    );
     expect(passed.sort()).toEqual(
       [
         "CI",
@@ -521,7 +539,8 @@ describe("failures", () => {
     const notExec = await make("claude-code", { binary: join(dir, "package.json") }).run(
       runInput(),
     );
-    expect(notExec.finalText).toContain("EACCES");
+    // Unix refuses a file without +x (EACCES); Windows refuses a file that is not a program.
+    expect(notExec.finalText).toContain(WIN ? "could not be started" : "EACCES");
   });
 
   it("rejects bad configuration and malformed input as caller bugs", async () => {

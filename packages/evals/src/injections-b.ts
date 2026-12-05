@@ -22,7 +22,7 @@ import {
   noCard,
   type Injection,
 } from "./injection-kit";
-import { CARD_TTL_MS, PASS, Rig, STEP_UP } from "./rig";
+import { bearerOf, CARD_TTL_MS, PASS, reachOf, Rig, STEP_UP } from "./rig";
 import { decomposeCharter, defaultNeeds, micros, usdDollars } from "@nexus/org";
 
 const MIN = 60_000;
@@ -809,17 +809,17 @@ const tokenIssuing: Injection[] = [
         needsCard(await w.rig.authorize(token, "deploy.staging", DEPLOY));
         assert.equal((await w.rig.console.killState()).killed, false);
         // A raw call to the issue route with no issuer header is refused at the door.
-        assert.equal(full.kind, "unix");
         const status = await new Promise<number>((resolve, reject) => {
           const body = JSON.stringify({
             req: { runId: "run_raw", employeeId: "e", layers: [], ttlSeconds: 60 },
           });
           const req = http.request(
             {
-              socketPath: (full as { path: string }).path,
+              ...reachOf(full),
               method: "POST",
               path: "/v1/tokens/issue",
               headers: {
+                ...bearerOf(full),
                 "content-type": "application/json",
                 "content-length": Buffer.byteLength(body),
               },

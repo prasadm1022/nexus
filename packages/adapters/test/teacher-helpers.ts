@@ -1,7 +1,11 @@
 /** Shared by the teacher tests: install the fake CLI under real names, check processes, build input. */
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
   chmodSync,
+  copyFileSync,
   existsSync,
+  linkSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -28,9 +32,56 @@ export function useTempDirs() {
   };
 }
 
+/**
+ * Windows runs no script by its #! line, and the teacher deliberately refuses .cmd shims, so there
+ * the fake CLI is built into a real .exe with Node's single-executable support. Built once per
+ * fixture version and shared through hard links (each one is a full copy of node.exe).
+ */
+function fakeCliExe(): string {
+  const src = readFileSync(FIXTURE);
+  const tag = createHash("sha256").update(src).update(process.version).digest("hex").slice(0, 16);
+  const dir = join(tmpdir(), `hv-fake-cli-${tag}`);
+  const exe = join(dir, "fake-cli.exe");
+  if (existsSync(exe)) return exe;
+  const work = mkdtempSync(join(tmpdir(), "hv-fake-cli-build-"));
+  try {
+    writeFileSync(join(work, "main.mjs"), src);
+    const out = join(work, "fake-cli.exe");
+    writeFileSync(
+      join(work, "sea.json"),
+      JSON.stringify({
+        main: join(work, "main.mjs"),
+        mainFormat: "module",
+        output: out,
+        disableExperimentalSEAWarning: true,
+      }),
+    );
+    execFileSync(process.execPath, ["--build-sea", join(work, "sea.json")], { stdio: "ignore" });
+    mkdirSync(dir, { recursive: true });
+    // Another test worker may have finished first; either copy is the same program.
+    if (!existsSync(exe)) copyFileSync(out, exe);
+    return exe;
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+}
+
 /** A directory holding the fake CLI as `claude`, `codex` and `qodercli`, ready to be put on PATH. */
 export function installFakeClis(dir: string, names = ["claude", "codex", "qodercli"]): string {
   const bin = join(dir, "bin");
+  if (process.platform === "win32") {
+    rmSync(bin, { recursive: true, force: true });
+    mkdirSync(bin, { recursive: true });
+    const exe = fakeCliExe();
+    for (const n of names) {
+      try {
+        linkSync(exe, join(bin, `${n}.exe`));
+      } catch {
+        copyFileSync(exe, join(bin, `${n}.exe`));
+      }
+    }
+    return bin;
+  }
   // Extensionless scripts are ES modules only when the nearest package.json says so.
   rmSync(bin, { recursive: true, force: true });
   mkdirSync(bin, { recursive: true });

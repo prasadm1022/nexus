@@ -114,13 +114,18 @@ export function realGitVersion(): string | undefined {
 
 /** Is `name` an executable file on PATH? No process is started. */
 export function commandOnPath(name: string, env: Record<string, string | undefined>): boolean {
-  for (const dir of (env.PATH ?? "").split(delimiter)) {
+  // Windows spells it Path, has no execute bit, and finds git as git.exe (or a .cmd shim).
+  const win = process.platform === "win32";
+  const exts = win ? [".exe", ".cmd", ".bat", ".com"] : [""];
+  for (const dir of (env.PATH ?? env.Path ?? "").split(delimiter)) {
     if (!dir) continue;
-    try {
-      accessSync(join(dir, name), constants.X_OK);
-      return true;
-    } catch {
-      // keep looking
+    for (const ext of exts) {
+      try {
+        accessSync(join(dir, name + ext), win ? constants.F_OK : constants.X_OK);
+        return true;
+      } catch {
+        // keep looking
+      }
     }
   }
   return false;
