@@ -63,7 +63,7 @@ hades doctor
 Example: `hades doctor`. Prints one line per check, then a summary:
 
 ```
-[ok  ] node            Node 22.23.5
+[ok  ] node            Node 26.13.1
 [warn] vaultd          not running; `hades vault start`
 10 ok, 1 warning(s), 0 failure(s)
 ```

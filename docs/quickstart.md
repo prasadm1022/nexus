@@ -6,7 +6,7 @@ hades-vault has had no external security review. Do not use it to protect anythi
 
 ## What you need
 
-- Node 22 and npm.
+- Node 26 LTS (24.11 or newer) and npm.
 - git 2.38 or newer. The git tool refuses to run on older versions, and `hades doctor` warns about it.
 - Linux is the primary target. On Windows the sidecar needs `hades vault start --tcp`, because the Unix-socket privacy check refuses there; macOS has not been run.
 - Docker is optional. Without it, commands run with no sandbox, so each one needs your approval.

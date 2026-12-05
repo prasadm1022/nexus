@@ -6,7 +6,7 @@ hades-vault has had no external security review. Do not point a development chec
 
 ## What you need
 
-- **Node 22.** `.nvmrc` says `22` and `package.json` requires `>=22`. Storage uses `node:sqlite`, which Node 22 provides and marks experimental, so every process prints an `ExperimentalWarning` on stderr. It does not touch stdout. Set `NODE_NO_WARNINGS=1` to hide it.
+- **Node 26 LTS.** `.nvmrc` says `26` and `package.json` requires `>=24.11`, so Node 24 LTS also works. Storage uses `node:sqlite`, which is built in, so nothing native is compiled on install. If your Node build still marks it experimental, every process prints an `ExperimentalWarning` on stderr. It does not touch stdout. Set `NODE_NO_WARNINGS=1` to hide it.
 - **npm** (it comes with Node) and **git**.
 - **A POSIX shell and `flock`** if you will use `scripts/agent-commit.sh` (Linux).
 - **Docker** is optional. `hades doctor` reports whether it is there. The development pack's command sandbox builds `docker run` commands, which has been tested only against a fake runner, not a Docker daemon.
@@ -18,7 +18,7 @@ Linux is the platform that has been run. macOS and Windows have not (HV-069 is b
 ```
 git clone <repository url>
 cd hades-vault
-node --version          # v22.x
+node --version          # v26.x (v24.11 or newer works)
 npm ci
 npm run check
 ```

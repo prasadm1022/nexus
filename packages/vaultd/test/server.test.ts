@@ -324,7 +324,8 @@ describe.each<HarnessKind>(["unix", "tcp"])("server over %s", (kind) => {
       new Promise((resolve) => {
         const s = connect(rt);
         const got: Buffer[] = [];
-        s.on("data", (c) => got.push(c));
+        // Node 26 types a chunk as string | Buffer; with no encoding set it is always a Buffer.
+        s.on("data", (c) => got.push(typeof c === "string" ? Buffer.from(c, "latin1") : c));
         s.on("close", () => resolve(Buffer.concat(got).toString("latin1")));
         s.on("error", () => resolve("error"));
         s.write(bytes, () => {

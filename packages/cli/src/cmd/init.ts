@@ -143,12 +143,13 @@ export const doctorCommand: CommandSpec = {
       checks.push({ id, status, detail });
     };
     const node = ctx.nodeVersion ?? process.versions.node;
+    // Matches `engines` in package.json: Node 24.11 (the first 24 LTS) or newer.
+    const [major = 0, minor = 0] = node.split(".").map(Number);
+    const nodeOk = major > 24 || (major === 24 && minor >= 11);
     add(
       "node",
-      Number(node.split(".")[0]) >= 22 ? "ok" : "fail",
-      Number(node.split(".")[0]) >= 22
-        ? `Node ${node}`
-        : `Node ${node}; version 22 or newer is needed`,
+      nodeOk ? "ok" : "fail",
+      nodeOk ? `Node ${node}` : `Node ${node}; version 24.11 or newer is needed`,
     );
     try {
       new SqliteOrgStore(":memory:").close();

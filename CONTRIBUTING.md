@@ -14,7 +14,7 @@ By taking part you agree to follow the [code of conduct](CODE_OF_CONDUCT.md). Re
 
 ## Set up
 
-Node 22 and npm. See the [dev setup runbook](knowledge/runbooks/dev-setup.md).
+Node 26 LTS (24.11 or newer) and npm. See the [dev setup runbook](knowledge/runbooks/dev-setup.md).
 
 ```
 npm ci
@@ -41,7 +41,7 @@ npm run tickets -- status HV-012 in-progress
 
 The short version; `CLAUDE.md` has the full list.
 
-- TypeScript strict, ESM only, Node 22. Import other packages only as `@hades/<name>`. Depend on the port interfaces in `@hades/schemas`, not on another package's implementation.
+- TypeScript strict, ESM only, Node 26 LTS. Import other packages only as `@hades/<name>`. Depend on the port interfaces in `@hades/schemas`, not on another package's implementation.
 - Validate every external input with zod: files, sockets, model output, tool output, CLI flags. Fail closed.
 - Money is a decimal string of integer minor units, never a float. Hash structured data with `canonicalJson` and bind receipts with `hashArgs`.
 - Tests live in `packages/<name>/test/*.test.ts`. They are deterministic, use no network and no real sleeps, and cover failure and abuse cases as well as the happy path.

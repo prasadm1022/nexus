@@ -36,7 +36,7 @@ npx eslint packages/vault && npx prettier --check packages/vault
 npm run tickets -- next --area packages/vault
 ```
 
-Node 22, ESM only, TypeScript strict. `node:sqlite` for storage.
+Node 26 LTS (24.11 or newer works), ESM only, TypeScript strict. `node:sqlite` for storage.
 
 ## Conventions
 

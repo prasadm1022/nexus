@@ -1,6 +1,7 @@
 // Bundle the hades CLI into one file: dist/hades.mjs (Node 22, ESM, no install step needed).
 // Usage: npm run build
 import { build } from "esbuild";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -21,7 +22,7 @@ await build({
   outfile,
   bundle: true,
   platform: "node",
-  target: "node22",
+  target: "node24",
   format: "esm",
   tsconfig: resolve(root, "tsconfig.json"),
   banner: {
@@ -40,3 +41,15 @@ cpSync(resolve(root, "packages/packs/packs"), packsOut, { recursive: true });
 const sum = createHash("sha256").update(readFileSync(outfile)).digest("hex");
 writeFileSync(`${outfile}.sha256`, `${sum}  hades.mjs\n`);
 console.log(`built ${outfile}\nsha256 ${sum}`);
+
+// The dashboard: static files in dist/dashboard, served by the CLI on loopback.
+const vite = resolve(root, "node_modules/vite/bin/vite.js");
+const dash = spawnSync(process.execPath, [vite, "build"], {
+  cwd: resolve(root, "packages/dashboard"),
+  stdio: "inherit",
+});
+if (dash.status !== 0) {
+  console.error("dashboard build failed");
+  process.exit(dash.status ?? 1);
+}
+console.log(`built ${resolve(root, "dist/dashboard")}`);

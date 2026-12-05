@@ -123,6 +123,38 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
+### solid-js 1.9.20
+
+- License: MIT
+- Project: <https://solidjs.com>
+- Declared by: `@nexus/dashboard`
+
+`LICENSE`:
+
+```text
+MIT License
+
+Copyright (c) 2016-2025 Ryan Carniato
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ### yaml 2.9.1
 
 - License: ISC
@@ -184,16 +216,18 @@ SOFTWARE.
 Declared under `devDependencies`. They build, lint and test the project and are not part of the bundle or of a release.
 
 - `@eslint/js` 10.0.1: MIT, <https://eslint.org>
-- `@types/node` 22.20.7: MIT, <https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node>
+- `@types/node` 26.6.6: MIT, <https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node>
 - `@types/semver` 7.8.0: MIT, <https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/semver>
 - `esbuild` 0.28.2: MIT, <https://github.com/evanw/esbuild>
-- `eslint` 10.16.0: MIT, <https://eslint.org>
-- `fast-check` 4.11.0: MIT, <https://fast-check.dev/>
+- `eslint` 10.15.0: MIT, <https://eslint.org>
+- `fast-check` 4.10.3: MIT, <https://fast-check.dev/>
 - `prettier` 3.10.1: MIT, <https://prettier.io>
 - `tsx` 4.23.15: MIT, <https://tsx.hirok.io>
 - `typescript` 6.0.3: Apache-2.0, <https://www.typescriptlang.org/>
-- `typescript-eslint` 8.74.0: MIT, <https://typescript-eslint.io/packages/typescript-eslint>
-- `vitest` 5.1.2: MIT, <https://vitest.dev>
+- `typescript-eslint` 8.73.0: MIT, <https://typescript-eslint.io/packages/typescript-eslint>
+- `vite` 8.3.8: MIT, <https://vite.dev>
+- `vite-plugin-solid` 2.11.17: MIT, <https://github.com/solidjs/solid-vite-plugin#readme>
+- `vitest` 5.1.1: MIT, <https://vitest.dev>
 
 ## Transitive dependencies
 

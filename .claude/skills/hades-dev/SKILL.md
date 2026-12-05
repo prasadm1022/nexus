@@ -37,7 +37,7 @@ npm run tickets -- next --area packages/vault
 
 ## Conventions
 
-- Node 22, ESM only, TypeScript strict (including `noUncheckedIndexedAccess`).
+- Node 26 LTS (24.11 or newer works), ESM only, TypeScript strict (including `noUncheckedIndexedAccess`).
 - Import other packages only as `@hades/<name>`. Lint rejects `@hades/*/*` and paths into another package's `src`.
 - Depend on port interfaces from `@hades/schemas`, not on another package's implementation. The CLI wires real ones; tests use fakes.
 - Validate every external input with zod: files, sockets, model output, tool output, CLI flags. Fail closed.
