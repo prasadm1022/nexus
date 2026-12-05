@@ -76,6 +76,24 @@ both (see [docs/linking-an-agent.md](../../docs/linking-an-agent.md)); this pack
 
 Both merges are idempotent: a second run returns `changed: false` and the caller can skip the write.
 
+## Detecting agents and models, and user-level config (v3.1)
+
+`detectAll({ env, platform, home, exists, probe })` reports, without writing anything:
+
+- **Coding agents** found on PATH or by their config folder. Claude Code, Codex, Gemini CLI, Cursor,
+  VS Code and Windsurf can be connected; Qoder, OpenCode and Continue are reported only.
+- **Local models:** Ollama (`127.0.0.1:11434/api/tags`) and LM Studio (`127.0.0.1:1234/v1/models`),
+  loopback only, 800 ms timeout.
+- **Cloud keys:** which well-known variables are set (`CLOUD_KEYS`), by name. Values are never read
+  into the result.
+
+`userConfigTarget(agent, …)` names the user-level file each connectable agent reads (for example
+`~/.claude.json`, `$CODEX_HOME/config.toml`, VS Code's `User/mcp.json` with `servers` and
+`type: "stdio"`). `entryState`, `addUserEntry` and `removeUserEntry` edit only the `nexus` entry:
+indentation and line endings are kept, Codex gets a `# nexus:begin` / `# nexus:end` block, and a
+file with comments, or a `nexus` server that is not ours, is refused. `lineDiff` gives the diff the
+CLI shows before it writes. Writing, backups and logging are the CLI's job (`nexus agents`).
+
 ## Teachers
 
 `new TeacherRunner({ provider: "claude-code", plan: "api" })` then `run(runInput)`:
@@ -153,6 +171,11 @@ relying on them. Model quality is not tested anywhere: tests show the machinery,
   `.mcp.json` shape and the Codex TOML table follow those clients' documentation. The instruction
   block is a rule the agent is asked to follow; Nexus cannot intercept a prompt the agent never
   sends, only refuse what does reach the tool.
+
+- Detection is a best guess: an agent installed somewhere unusual is missed, and a leftover config
+  folder counts as installed. The user-config paths for Gemini, Cursor, VS Code and Windsurf follow
+  their documentation and were checked against a fake home, not a real client of each. Cursor and
+  Codex entries were written on Windows and read back; no client was restarted against them.
 
 ## Decisions
 

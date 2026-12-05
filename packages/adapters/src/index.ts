@@ -62,3 +62,24 @@ export {
   type TeacherRunRecord,
   type TeacherRunnerOptions,
 } from "./teacher/runner";
+
+export {
+  CLOUD_KEYS,
+  detectAll,
+  findOnPath,
+  type DetectOptions,
+  type Detected,
+  type DetectedKind,
+} from "./detect";
+
+export {
+  addUserEntry,
+  entryState,
+  lineDiff,
+  removeUserEntry,
+  userConfigTarget,
+  type EntryState,
+  type UserConfigFormat,
+  type UserConfigPaths,
+  type UserConfigTarget,
+} from "./link/user-config";

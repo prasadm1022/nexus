@@ -30,7 +30,11 @@ export function createSource(world: World): ControllableSource {
 
   if (kind === "vault") {
     const config: VaultConfig = {
-      baseUrl: import.meta.env.VITE_VAULT_URL ?? "http://127.0.0.1:8787",
+      // "same-origin": served by `nexus dashboard`, which also holds the session cookie.
+      baseUrl:
+        import.meta.env.VITE_VAULT_URL === "same-origin"
+          ? ""
+          : (import.meta.env.VITE_VAULT_URL ?? "http://127.0.0.1:8787"),
       token: import.meta.env.VITE_VAULT_TOKEN,
       streamPath: import.meta.env.VITE_VAULT_STREAM_PATH,
       snapshotPath: import.meta.env.VITE_VAULT_SNAPSHOT_PATH,

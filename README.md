@@ -46,7 +46,7 @@ It is **not** a chatbot, a hosted SaaS, a broker, or a way to let an agent spend
 
 ## Prerequisites
 
-- **Node.js 22 LTS or newer** (npm 10 ships with it). Enforced in `package.json`; provides `node:sqlite` and modern crypto.
+- **Node.js 24.11 or newer** (Node 26 LTS recommended; npm ships with it). Enforced in `package.json`; provides `node:sqlite` and modern crypto.
 - **git 2.38+**. The git tool refuses older versions and `nexus doctor` warns.
 - **A real terminal**. Approvals need a person; scripts cannot approve, by design.
 - **Linux, macOS or Windows**. Linux is the primary target and the end-to-end suite also ran on Windows 11. **On Windows the sidecar needs `nexus vault start --tcp`**, because the Unix-socket privacy check refuses there; macOS is unverified.
@@ -56,6 +56,20 @@ It is **not** a chatbot, a hosted SaaS, a broker, or a way to let an agent spend
 No GPU, database server, container orchestrator or cloud account is required.
 
 ## Quick start
+
+### 0. One step: `begin-setup`
+
+From a clone, run the setup script for your system. It checks Node and git (and offers to install them, after a yes), installs dependencies with no install scripts, builds, puts a `nexus` command on your PATH, makes your vault, starts `vaultd` and opens the dashboard. Run it again any time: finished steps are skipped.
+
+```powershell
+.\begin-setup.cmd              # Windows (or double-click it); -Uninstall removes the command
+```
+
+```bash
+./begin-setup.sh               # Linux, macOS; --uninstall removes the command
+```
+
+The dashboard opens at `http://127.0.0.1:8787` through a link that works once. Its **Setup** tab finds your coding agents and local models, connects an agent with one click (after showing the exact change), and moves your data to another folder. Your data is never removed by `--uninstall`.
 
 ### 1. Try it from a release
 
@@ -110,11 +124,13 @@ nexus vault stop
 - **`nexus doctor`** checks Node, SQLite, the config, permissions, the vault, `vaultd`, git and Docker.
 - **`nexus run <ticket-id>`** walks a ticket through all seven stages, stopping on every card.
 
-Every command takes `--home <dir>`, else `$NEXUS_HOME`, else `~/.nexus`. Coming from v3.0 (named Hades)? `~/.hades`, `$HADES_HOME` and `node hades.mjs` keep working until v4; see the [changelog](CHANGELOG.md). [Quickstart](docs/quickstart.md) walks through every step; the [CLI reference](docs/cli.md) documents every command, option and exit code.
+Every command takes `--home <dir>`, else `$NEXUS_HOME`, else the folder you moved it to (`nexus home move`, or the dashboard), else `~/.nexus`. Coming from v3.0 (named Hades)? `~/.hades`, `$HADES_HOME` and `node hades.mjs` keep working until v4; see the [changelog](CHANGELOG.md). [Quickstart](docs/quickstart.md) walks through every step; the [CLI reference](docs/cli.md) documents every command, option and exit code.
 
 ## Set it up with your coding agent
 
 Claude Code, Codex and Qoder can hand work to Nexus instead of doing it themselves. That needs two pieces: the **intake MCP server** and a **managed rule** in the file the agent reads at session start.
+
+**The quick way: no command.** Open the dashboard's Setup tab: it lists the agents installed here (Claude Code, Codex, Gemini CLI, Cursor, VS Code, Windsurf, plus Qoder, OpenCode and Continue as found-only) and connects one with a click, adding the intake server to that agent's user config after showing the diff, with a backup. From a terminal the same is `./connect-agent.sh [agent]` or `.\connect-agent.ps1 [agent]`, or `nexus agents list` and `nexus agents connect <agent>`. That registers the server for every project; to also write the routing rule into a project, use `nexus connect`:
 
 ```bash
 # one-time, after `nexus init` and `nexus vault start`

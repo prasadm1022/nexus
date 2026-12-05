@@ -20,17 +20,22 @@ describe("chooseHome", () => {
     expect(chooseHome({ HOME, HADES_HOME: "/h" })).toEqual({
       home: resolve("/h"),
       legacy: "HADES_HOME",
+      source: "env",
     });
   });
 
   it("uses ~/.nexus for a new user", () => {
-    expect(chooseHome(env, undefined, has())).toEqual({ home: resolve(join(HOME, ".nexus")) });
+    expect(chooseHome(env, undefined, has())).toEqual({
+      home: resolve(join(HOME, ".nexus")),
+      source: "default",
+    });
   });
 
   it("keeps a v3.0 user on ~/.hades until they move it", () => {
     expect(chooseHome(env, undefined, has(".hades"))).toEqual({
       home: resolve(join(HOME, ".hades")),
       legacy: "~/.hades",
+      source: "default",
     });
   });
 

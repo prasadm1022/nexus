@@ -195,7 +195,16 @@ export async function runCli(argv: string[], ctx: CliContext): Promise<number> {
     const notice = legacyHomeNotice(choice);
     if (notice) ctx.io.err(notice);
     const home = choice.home;
-    const inv: Invocation = { ctx, json, home, paths: pathsFor(home), sub, positionals, values };
+    const inv: Invocation = {
+      ctx,
+      json,
+      home,
+      homeFixed: choice.source === "flag" || choice.source === "env",
+      paths: pathsFor(home),
+      sub,
+      positionals,
+      values,
+    };
     const outcome: Outcome = await spec.run(inv);
     const code = outcome.exit ?? ExitCode.ok;
     ctx.io.out(

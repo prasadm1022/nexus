@@ -10,7 +10,7 @@ describe it as production-ready.
 
 ```
 npm run build
-node dist/nexus.mjs --help            # no install step; Node 22
+node dist/nexus.mjs --help            # no install step; Node 24.11 or newer
 node dist/nexus.mjs demo              # a scripted company, offline
 node --import tsx packages/cli/src/main.ts demo     # the same, from source
 ```
@@ -21,7 +21,7 @@ Node prints an `ExperimentalWarning` for `node:sqlite` on stderr; it does not to
 ## Commands
 
 Every command takes `--json` (one JSON document on stdout, success or failure; `intake serve` is the one exception, because its stdout is the MCP protocol), `--home <dir>` and
-`--help`. The home is `--home`, else `$NEXUS_HOME`, else `~/.nexus`.
+`--help`. The home is `--home`, else `$NEXUS_HOME`, else the folder named in `~/.nexus-location` (written by `home move`), else `~/.nexus`. `$HADES_HOME` and `~/.hades` from v3.0 still work, with a notice.
 
 | Command                                                                                             | What it does                                                                                                       |
 | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -49,6 +49,9 @@ Every command takes `--json` (one JSON document on stdout, success or failure; `
 | `intake serve [--max-drafts <n>]`                                                                   | The goal-intake MCP server over stdio for a coding agent: tainted drafts only                                      |
 | `connect claude-code\|codex\|qoder [--project <dir>] [--print]`, `connect json`                     | Registers the intake server in the client's config and writes the rule that sends work through Nexus               |
 | `demo`                                                                                              | A scripted company end to end, offline, in a throwaway vault                                                       |
+| `dashboard [--port <n>] [--no-open]`                                                                | The dashboard on loopback (default 8787): live company, Setup (storage, agents), host metrics; one-time link       |
+| `home show`, `home move <folder> [--passphrase-stdin]`                                              | Where your data lives; move it (stop, copy, verify, repoint, restart, keep the old folder as `.moved-*`)           |
+| `agents list`, `agents connect                                                                      | disconnect <agent> [--yes]`                                                                                        | Agents and local models found here; show, then write, the user-level MCP entry for one agent |
 
 `vault serve` is the daemon itself, started by `vault start`; it reads the passphrase from a pipe and
 refuses a terminal. Coding-agent goals arrive only through `intake serve`; `goal` is always the
@@ -199,6 +202,32 @@ nexus (this program)                        vaultd = `nexus vault serve`, detach
   run says so. An allowed run goes to `CliContext.recordTeacherRun` if the context has one, else to
   the learning store when `learn on` and the passphrase are there (see above), else it is dropped
   with a line that says so. `CliContext.terms` is where counsel's approvals plug in.
+
+## The dashboard, the data folder and agents (v3.1)
+
+`nexus dashboard` serves the built dashboard (`dist/dashboard`) and its API from one loopback port
+(`src/dashboard/app.ts`, `gate.ts`). It prints a launch link that works once, within 10 minutes;
+opening it sets an HttpOnly, SameSite=Strict cookie. Every request must name the bound host (DNS
+rebinding), and every change must also come from the exact origin, with `Sec-Fetch-Site:
+same-origin`, a JSON body and the `x-nexus-csrf` header from `/v1/session`. Pages get a strict CSP.
+Behind it: the live timeline (`/v1/trace/*`, `/v1/operator/*`), host metrics, the storage routes and
+the agent routes. Approvals are not here: the Setup tab opens the approval console, which keeps its
+own launch link and presence check.
+
+`home move` (and Setup → Storage) moves the whole data folder (`src/home-move.ts`): check the target,
+stop vaultd, check the passphrase, copy everything but `run/`, verify every file by SHA-256 and every
+SQLite file with `PRAGMA integrity_check`, rebase `vaultDir` and `workspace` when they were inside the
+old folder, write `~/.nexus-location`, start vaultd at the new place, then rename the old folder to
+`<name>.moved-<stamp>`. A failure at any step removes the partial copy, restores the pointer and
+restarts the old vaultd. The move is refused when the home is fixed by `--home` or `$NEXUS_HOME`,
+because the next run would not find it. It is recorded in the audit chain as `home.move`.
+
+`agents` (and Setup → Agents) finds coding agents and local models (`detectAll` in
+`@nexus/adapters`) and writes the user-level MCP entry for `nexus intake serve`. Nothing is written
+without a shown diff and a second step: the write is refused if the file changed since the diff, a
+backup `<file>.nexus-backup-<stamp>` is kept, the mode is kept, and each write is logged to
+`<home>/logs/agents.log` and, best effort, the audit chain. The entry carries no `--home` unless the
+home is fixed, so it follows a moved data folder.
 
 ## Security properties, and where they are tested
 
@@ -370,7 +399,20 @@ deploy); a token cannot even ask for money, publishing or the rest.
   agent is asked to follow, not something this program can enforce on a prompt it never sees.
 - Two processes on the org SQLite file can collide for a moment; `approve` and `status` retry a
   locked file a few times, `run` does not.
-- Windows (loopback TCP, `vault start --tcp`) has not been run.
+- Windows (loopback TCP, `vault start --tcp`) has been run by hand for the dashboard, the data-folder
+  move and agent connect (v3.1); much of the test suite still needs unix sockets, `sh` and git and
+  does not pass on Windows.
+- **The dashboard cannot create a vault.** First run still needs `nexus init` at a terminal
+  (`begin-setup` does it). `dashboard` runs in the foreground; there is no `--background`.
+- **The dashboard does not pick the company's model.** It shows local models (Ollama, LM Studio) and
+  which cloud-key variables are set, by name only, but the company still uses the provider in
+  `config.json`; using a local model needs a provider and an egress rule that do not exist yet.
+- **Agent config writes are not locked against the agent.** A client that rewrites its own file
+  (Claude Code writes `~/.claude.json` often) between the diff and the write makes the write fail on
+  the hash check; a write in the few milliseconds after the check would be lost. Re-saving a JSON
+  file can reflow compact arrays (formatting only). Files with comments are refused, not edited.
+- `home move` copies, so it needs room for a second copy; it does not resume a move that was killed
+  (the old folder and pointer are left as they were, and the partial copy must be deleted by hand).
 
 ## Tests
 

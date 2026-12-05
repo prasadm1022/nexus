@@ -13,7 +13,7 @@ import {
   nexusMcpEntry,
 } from "../src/index";
 
-const entry = nexusMcpEntry({ command: "node", args: ["/opt/nexus/nexus.mjs"] }, "/home/a/.nexus");
+const entry = nexusMcpEntry({ command: "node", args: ["/opt/nexus/nexus.mjs"] }, "/srv/a/.nexus");
 const V3_BEGIN =
   "<!-- hades-vault:begin (managed by `hades connect`; edits between the markers are replaced) -->";
 

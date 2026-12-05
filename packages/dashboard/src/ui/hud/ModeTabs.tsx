@@ -11,6 +11,7 @@ const TABS: Array<{ id: Mode; label: string }> = [
   { id: "people", label: "People" },
   { id: "host", label: "Host" },
   { id: "learn", label: "Learn" },
+  { id: "setup", label: "Setup" },
 ];
 
 export function ModeTabs() {

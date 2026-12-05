@@ -5,6 +5,7 @@
  */
 export { createConsoleHandler, CONSOLE_CSP, type ConsoleHandle } from "./handler";
 export { listenConsole, type ListeningConsole } from "./serve";
+export { Sessions, type Session, type SessionOptions } from "./session";
 export type {
   BudgetView,
   ConsoleBackend,

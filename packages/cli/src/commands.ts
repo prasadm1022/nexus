@@ -7,6 +7,9 @@ import { intakeCommand } from "./cmd/intake";
 import { learnCommand } from "./cmd/learn";
 import { packsCommand } from "./cmd/packs";
 import { scheduleCommand } from "./cmd/schedule";
+import { dashboardCommand } from "./cmd/dashboard";
+import { homeCommand } from "./cmd/home";
+import { agentsCommand } from "./cmd/agents";
 import { traceCommand } from "./cmd/trace";
 import { consoleCommand, vaultCommand } from "./cmd/vault";
 import {
@@ -45,4 +48,7 @@ export const COMMANDS: CommandSpec[] = [
   connectCommand,
   demoCommand,
   traceCommand,
+  dashboardCommand,
+  homeCommand,
+  agentsCommand,
 ];

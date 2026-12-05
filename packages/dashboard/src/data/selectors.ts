@@ -24,7 +24,7 @@ import type {
 import { distress, moodWord, welfare, type Welfare } from "./affect";
 import { isCritical } from "./approvals";
 
-export type Mode = "floor" | "work" | "money" | "govern" | "people" | "host" | "learn";
+export type Mode = "floor" | "work" | "money" | "govern" | "people" | "host" | "learn" | "setup";
 
 export type Tone = "neutral" | "good" | "warn" | "bad" | "accent";
 

@@ -6,11 +6,18 @@ The first release of this project, v3.0.0, follows the earlier project's 2.0.0: 
 
 ## [Unreleased] - planned as 3.1.0 "Nexus"
 
+### Added
+
+- `begin-setup` (`.cmd`/`.ps1` on Windows, `.sh` elsewhere): checks Node and git and offers to install them, installs and builds, puts `nexus` on your PATH, makes the vault, starts vaultd and opens the dashboard. Finished steps are skipped on a second run; `--uninstall` removes the command and keeps your data.
+- `nexus dashboard`: the dashboard and its API on one loopback port, with a single-use launch link, a session cookie, Host and Origin checks, a CSRF header and a strict CSP. A Setup tab for storage, agents and the approval console.
+- `nexus home show` and `nexus home move <folder>` (also in Setup): move the whole data folder with copy, checksum and SQLite integrity checks, a `~/.nexus-location` pointer, a vaultd restart and a full rollback on failure.
+- `nexus agents list|connect|disconnect` (also in Setup, and `connect-agent.ps1`/`.sh`): finds Claude Code, Codex, Gemini CLI, Cursor, VS Code, Windsurf, Qoder, OpenCode and Continue, plus Ollama and LM Studio on loopback and set cloud-key variables (names only), and adds the `nexus` MCP server to an agent's user config after showing the diff, with a backup and a log line.
+
 ### Changed
 
 - **Hades is now Nexus.** The command is `nexus` (`dist/nexus.mjs`), the packages are `@nexus/*`, the data folder is `~/.nexus` and the variables are `NEXUS_HOME`, `NEXUS_DEBUG` and `NEXUS_AUDIT_PRIVATE`. The MCP server a coding agent sees is `nexus`, and the managed block in `CLAUDE.md` or `AGENTS.md` uses `nexus:begin`/`nexus:end` markers. The trust kernel is still called the vault, and `vaultd` keeps its name.
 - Node 26 LTS is the target; Node 24.11 or newer works (`engines`, `.nvmrc`, CI and `nexus doctor`).
-- The dashboard is part of this repository (`packages/dashboard`), ported from React to SolidJS: about 201 KB of JavaScript against 394 KB.
+- The dashboard is part of this repository (`packages/dashboard`), ported from React to SolidJS: about 177 KB of JavaScript against 394 KB.
 
 ### Kept working from 3.0 (removed in 4.0)
 

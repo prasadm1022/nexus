@@ -45,7 +45,12 @@ export interface McpServerEntry {
  * directory the client starts it in. `NEXUS_HOME` repeats it for a client that filters environment
  * blocks, and is the only thing in the entry that is machine-specific.
  */
-export function nexusMcpEntry(self: SelfCommand, home: string): McpServerEntry {
+export function nexusMcpEntry(self: SelfCommand, home?: string): McpServerEntry {
+  // No home: the server looks it up as the CLI does (pointer, then ~/.nexus), so a data move does
+  // not break the link.
+  if (home === undefined) {
+    return { command: self.command, args: [...self.args, "intake", "serve"], env: {} };
+  }
   return {
     command: self.command,
     args: [...self.args, "--home", home, "intake", "serve"],

@@ -86,6 +86,7 @@ describe("arguments and exit codes", () => {
   it("answers --json with one document, for every command, success or failure", async () => {
     for (const c of COMMANDS) {
       if (c.name === "demo") continue; // runs the whole company: tested in demo.test.ts
+      if (c.name === "dashboard") continue; // serves until stopped: dashboard-server.test.ts
       const r = await nexus(h.home, [c.name, "--json"]);
       const doc = r.json();
       expect(typeof doc.ok, c.name).toBe("boolean");

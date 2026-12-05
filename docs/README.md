@@ -6,6 +6,8 @@ nexus has had no external security review. Do not use it to protect anything you
 
 - [Quickstart](quickstart.md): build the command, run the offline demo, make a vault, give a goal and approve it.
 - [Concepts](concepts.md): goals, charters, departments, teams, employees, vaultd, cards, taint, skills, budgets, learning and the kill switch.
+- [The dashboard](dashboard.md): run it, sign in, what each tab shows, the Setup tab, and how the local server is protected.
+- [Agents and LLMs](agents-and-llms.md): what is detected, connecting an agent with no command, local models and cloud keys, and what is not wired yet.
 - [CLI reference](cli.md): every `nexus` command with its options and exit codes.
 - [Linking a coding agent](linking-an-agent.md): put the goal-intake MCP server in front of Claude
   Code, Codex or Qoder, and the rule that sends work through Nexus instead of around it.

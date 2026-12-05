@@ -13,10 +13,11 @@ import { HostPanel } from "../ui/host/HostPanel";
 import { LearnPanel } from "../ui/learn/LearnPanel";
 import { MoneyPanel } from "../ui/money/MoneyPanel";
 import { PeoplePanel } from "../ui/people/PeoplePanel";
+import { SetupPanel } from "../ui/setup/SetupPanel";
 import { WorkPanel } from "../ui/work/WorkPanel";
 import { sx } from "../ui/sx";
 
-const MODE_ORDER: Mode[] = ["floor", "work", "money", "govern", "people", "host", "learn"];
+const MODE_ORDER: Mode[] = ["floor", "work", "money", "govern", "people", "host", "learn", "setup"];
 
 export function App() {
   onMount(() => {
@@ -89,6 +90,9 @@ export function App() {
           </Match>
           <Match when={con.mode === "learn"}>
             <LearnPanel />
+          </Match>
+          <Match when={con.mode === "setup"}>
+            <SetupPanel />
           </Match>
         </Switch>
       </Show>

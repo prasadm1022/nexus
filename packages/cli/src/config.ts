@@ -4,7 +4,7 @@
  */
 import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { join, resolve } from "node:path";
+import { isAbsolute, join, resolve } from "node:path";
 import { SecretHandle } from "@nexus/schemas";
 import { z } from "zod";
 import { CliError, ExitCode } from "./exit";
@@ -71,26 +71,59 @@ export interface HomeChoice {
   home: string;
   /** Set when the home was found through a name from before the rename to Nexus (v3.0). */
   legacy?: "HADES_HOME" | "~/.hades";
+  /**
+   * How it was found. `flag` and `env` are fixed by the person; `pointer` and `default` follow a
+   * data move, so a linked agent need not carry a path that a move would break.
+   */
+  source?: "flag" | "env" | "pointer" | "default";
+}
+
+/** The file that says where the data went after a move: `~/.nexus-location`, one absolute path. */
+export const pointerFile = (env: Record<string, string | undefined>): string =>
+  join(env.HOME ?? homedir(), ".nexus-location");
+
+/** The pointer's target, or undefined when there is none or it is not an absolute path. */
+export function readPointer(
+  file: string,
+  read: (p: string) => string | undefined = (p) =>
+    existsSync(p) ? readFileSync(p, "utf8") : undefined,
+): string | undefined {
+  const text = read(file)?.trim();
+  if (!text || text.includes("\n") || !isAbsolute(text)) return undefined;
+  return resolve(text);
+}
+
+/** Atomic: a temp file beside it, then a rename. */
+export function writePointer(file: string, target: string): void {
+  const tmp = `${file}.${process.pid}.tmp`;
+  writeFileSync(tmp, `${resolve(target)}\n`, { mode: 0o600 });
+  renameSync(tmp, file);
 }
 
 /**
  * Where the data lives: `--home`, then `$NEXUS_HOME`, then `$HADES_HOME` (v3.0, deprecated), then
- * `~/.nexus`. A v3.0 user whose data is still in `~/.hades` keeps using it until they move it:
- * `~/.hades` is chosen only when it exists and `~/.nexus` does not. The v3.0 names go in v4.
+ * the pointer a data move wrote (`~/.nexus-location`), then `~/.nexus`. A v3.0 user whose data is
+ * still in `~/.hades` keeps using it until they move it: `~/.hades` is chosen only when it exists
+ * and `~/.nexus` does not. The v3.0 names go in v4.
  */
 export function chooseHome(
   env: Record<string, string | undefined>,
   flag?: string,
   exists: (p: string) => boolean = existsSync,
+  read?: (p: string) => string | undefined,
 ): HomeChoice {
-  if (flag !== undefined) return { home: resolve(flag) };
-  if (env.NEXUS_HOME) return { home: resolve(env.NEXUS_HOME) };
-  if (env.HADES_HOME) return { home: resolve(env.HADES_HOME), legacy: "HADES_HOME" };
+  if (flag !== undefined) return { home: resolve(flag), source: "flag" };
+  if (env.NEXUS_HOME) return { home: resolve(env.NEXUS_HOME), source: "env" };
+  if (env.HADES_HOME) {
+    return { home: resolve(env.HADES_HOME), legacy: "HADES_HOME", source: "env" };
+  }
+  const pointed = readPointer(pointerFile(env), read);
+  if (pointed && exists(pointed)) return { home: pointed, source: "pointer" };
   const base = env.HOME ?? homedir();
   const current = resolve(join(base, ".nexus"));
   const old = resolve(join(base, ".hades"));
-  if (!exists(current) && exists(old)) return { home: old, legacy: "~/.hades" };
-  return { home: current };
+  if (!exists(current) && exists(old)) return { home: old, legacy: "~/.hades", source: "default" };
+  return { home: current, source: "default" };
 }
 
 export function resolveHome(env: Record<string, string | undefined>, flag?: string): string {

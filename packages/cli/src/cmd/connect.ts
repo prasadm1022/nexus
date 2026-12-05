@@ -55,7 +55,7 @@ interface Planned {
 }
 
 /** This program again, as the client should launch it. */
-function selfCommand(ctx: CliContext): { command: string; args: string[] } {
+export function selfCommand(ctx: CliContext): { command: string; args: string[] } {
   if (ctx.self) return ctx.self;
   const script = process.argv[1];
   if (!script) throw new CliError(ExitCode.failure, "cannot tell which program to register");
@@ -149,7 +149,9 @@ export const connectCommand: CommandSpec = {
     const project = resolve(ctx.cwd, str(inv, "project") ?? ".");
     if (!existsSync(project) || !statSync(project).isDirectory())
       throw new CliError(ExitCode.usage, `no folder at ${project}`);
-    const entry = nexusMcpEntry(selfCommand(ctx), paths.home);
+    // Pin the home only when the person pinned it; otherwise the server finds it the same way this
+    // command did, which keeps a linked agent working after the data is moved.
+    const entry = nexusMcpEntry(selfCommand(ctx), inv.homeFixed === false ? undefined : paths.home);
     const st = await daemonStatus(paths);
 
     if (target === "json" || flag(inv, "print")) {

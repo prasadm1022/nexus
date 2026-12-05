@@ -1,12 +1,12 @@
 # CLI reference
 
-Every `nexus` command, its options and its exit codes. The text matches `nexus <command> --help` on 2026-12-03. If they disagree, the program is right. The package [README](../packages/cli/README.md) has the design notes and the known gaps.
+Every `nexus` command, its options and its exit codes. The text matches `nexus <command> --help` on 2026-12-05. If they disagree, the program is right. The package [README](../packages/cli/README.md) has the design notes and the known gaps.
 
 nexus has had no external security review. A command that prints a success line has not been run against a real model.
 
 ## Common to every command
 
-- `--home <dir>` uses this directory instead of `~/.nexus`. Without it, `$NEXUS_HOME` comes first. Keep the path under about 80 characters, because vaultd's sockets live under `<home>/run`.
+- `--home <dir>` uses this directory instead of `~/.nexus`. Without it, `$NEXUS_HOME` comes first, then the folder named in `~/.nexus-location` (written by `home move`). `$HADES_HOME` and `~/.hades` from v3.0 still work, with a notice on stderr. Keep the path under about 80 characters, because vaultd's sockets live under `<home>/run`.
 - `--json` prints one JSON document on stdout instead of text, on success and on failure.
 - `-h`, `--help` shows help for the command. `-V`, `--version` shows the version.
 - Results go to stdout. Prompts, progress and warnings go to stderr.
@@ -322,6 +322,36 @@ nexus schedule disable <sop-id>
 - `--passphrase-stdin`: (run-due --run) with `nexus learn on`: the vault passphrase, from stdin.
 
 Example: `nexus schedule enable social-listening-digest --charter ch_<id>`. `list` prints a table (sop, department, schedule, charter, last slot, next slot, state). `run-due` opens one ticket per due slot under an enabled charter. Missed slots are reported as gaps and never backfilled. This program starts no daemon: the timer is yours. `enable` needs a terminal. `disable` needs no proof and works with vaultd down. Like `packs list`, these fail from the bundled file for lack of a packs folder. `run-due --run` exits with the worst exit of the runs it started.
+
+## dashboard
+
+```
+nexus dashboard [--port <n>] [--no-open]
+```
+
+Serves the dashboard and its API on 127.0.0.1 (port 8787, or the next free one if it is taken) and opens it in your browser. The printed link works once, within 10 minutes; after that the browser holds an HttpOnly session cookie. Runs in the foreground; Ctrl-C stops it. Without vaultd running the company view is watch-only: no kill switch and no approval console. Before `nexus init` the company tabs stay empty; Setup and Host still work. See [The dashboard](dashboard.md).
+
+- `--port <n>`: the port to try first.
+- `--no-open`: print the link without opening a browser.
+
+## home
+
+```
+nexus home show
+nexus home move <folder> [--passphrase-stdin]
+```
+
+`show` prints where your data lives, where that choice came from (flag, env, pointer or default) and its size. `move` moves all of it to `<folder>`, which must be missing or empty and not inside the current home. It stops vaultd, checks your passphrase, copies, verifies every file and every SQLite database, writes `~/.nexus-location`, restarts vaultd at the new place and renames the old folder to `<name>.moved-<stamp>`, which you delete when you are sure. Any failure puts everything back. Refused with exit 2 when `--home` or `$NEXUS_HOME` fixes the home: change those yourself instead.
+
+## agents
+
+```
+nexus agents list
+nexus agents connect <agent> [--yes]
+nexus agents disconnect <agent> [--yes]
+```
+
+`list` shows the coding agents and local models found on this machine and whether each agent has the `nexus` MCP server in its user config. `connect` and `disconnect` print the change to that file; with `--yes` they write it, keep a backup beside the file and log it to `<home>/logs/agents.log`. Agents: `claude-code`, `codex`, `gemini`, `cursor`, `vscode`, `windsurf`. The write fails (exit 1) if the file changed after the diff was made, and a file with comments is refused. Restart the agent afterwards. To put the routing rule in a project too, use [connect](#connect). See [Agents and LLMs](agents-and-llms.md).
 
 ## connect
 

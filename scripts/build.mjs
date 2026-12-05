@@ -56,9 +56,12 @@ writeFileSync(resolve(dirname(outfile), "hades.mjs"), shim);
 
 // The dashboard: static files in dist/dashboard, served by the CLI on loopback.
 const vite = resolve(root, "node_modules/vite/bin/vite.js");
+// Built for `nexus dashboard`: the live company from the same origin that serves the page. The
+// simulator stays the default of `npm run dashboard:dev`.
 const dash = spawnSync(process.execPath, [vite, "build"], {
   cwd: resolve(root, "packages/dashboard"),
   stdio: "inherit",
+  env: { ...process.env, VITE_NEXUS_SOURCE: "vault", VITE_VAULT_URL: "same-origin" },
 });
 if (dash.status !== 0) {
   console.error("dashboard build failed");

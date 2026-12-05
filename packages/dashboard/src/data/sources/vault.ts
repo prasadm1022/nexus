@@ -4,6 +4,7 @@ import type {
   EventSource as EventSourceKind,
   TraceEvent,
 } from "../contract";
+import { csrfHeader } from "../api";
 
 /**
  * VaultSource — the real Nexus runtime adapter.
@@ -162,7 +163,7 @@ export class VaultSource implements ControllableSource {
       pollMs: config.pollMs ?? 1200,
       retryMs: config.retryMs ?? 4000,
     };
-    this.label = `vault · ${base.replace(/^https?:\/\//, "")}`;
+    this.label = `vault · ${base ? base.replace(/^https?:\/\//, "") : "this machine"}`;
   }
 
   /* ------------------------------------------------------------------ *
@@ -253,7 +254,12 @@ export class VaultSource implements ControllableSource {
     try {
       await fetch(`${this.cfg.baseUrl}${this.cfg.operatorPath}/${action}`, {
         method: "POST",
-        headers: { ...this.headers(), "Content-Type": "application/json" },
+        headers: {
+          ...this.headers(),
+          // Same origin means `nexus dashboard`, which wants its CSRF token on every change.
+          ...(this.cfg.baseUrl === "" ? await csrfHeader() : {}),
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify(body),
       });
     } catch {
