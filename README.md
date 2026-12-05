@@ -10,7 +10,7 @@
 You are the CEO. You give a goal; it becomes a charter you confirm, is routed to a department, and is worked by a team that plans, builds, verifies, reviews and delivers — stopping at an approval card whenever an action leaves the machine or costs money. Everything runs on your machine: MIT licensed, no account, no telemetry, no hosted service.
 
 > [!WARNING]
-> **v3.0.0 is the first public release and it has had no external security review.** Treat every control as a design claim. Do not use it to protect anything you cannot afford to lose. Trading is **paper only**, and no live model call has been made, so model quality is unproven. [`tickets/INDEX.md`](tickets/INDEX.md) is the live record of what is done, partial or planned, and [Simulated vs real](docs/simulated-vs-real.md) lists what is a mock.
+> **v3.1.0 is the current release, and nothing here has had an external security review.** Treat every control as a design claim. Do not use it to protect anything you cannot afford to lose. Trading is **paper only**, and no live model call has been made, so model quality is unproven. [`tickets/INDEX.md`](tickets/INDEX.md) is the live record of what is done, partial or planned, and [Simulated vs real](docs/simulated-vs-real.md) lists what is a mock.
 
 ---
 
