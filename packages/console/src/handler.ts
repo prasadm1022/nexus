@@ -9,7 +9,7 @@
  * a backend that forgot to ask would still not approve from here.
  *
  * Every response carries the same security headers: a CSP with `default-src 'none'` and no inline
- * script or style, no framing, no sniffing, no referrer, no caching.
+ * script or style, no framing, no sniffing, no referrer to other origins, no caching.
  */
 import { createHash, randomBytes } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -28,7 +28,10 @@ const SECURITY_HEADERS: Record<string, string> = {
   "content-security-policy": CONSOLE_CSP,
   "x-content-type-options": "nosniff",
   "x-frame-options": "DENY",
-  "referrer-policy": "no-referrer",
+  // Not "no-referrer": under that policy a browser sends `Origin: null` on a form post (Fetch spec,
+  // "append a request Origin header"), and the Origin check below would refuse every approval.
+  // "same-origin" still sends nothing to another origin.
+  "referrer-policy": "same-origin",
   "cache-control": "no-store",
   "cross-origin-opener-policy": "same-origin",
   "cross-origin-resource-policy": "same-origin",

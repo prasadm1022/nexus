@@ -232,7 +232,8 @@ describe("headers and assets", () => {
       expect(r.headers["content-security-policy"]).toBe(CONSOLE_CSP);
       expect(r.headers["x-content-type-options"]).toBe("nosniff");
       expect(r.headers["x-frame-options"]).toBe("DENY");
-      expect(r.headers["referrer-policy"]).toBe("no-referrer");
+      // "no-referrer" would make browsers send `Origin: null` on our own form posts.
+      expect(r.headers["referrer-policy"]).toBe("same-origin");
       expect(r.headers["cache-control"]).toBe("no-store");
       expect(r.headers["cross-origin-opener-policy"]).toBe("same-origin");
     }
