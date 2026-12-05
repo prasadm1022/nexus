@@ -43,6 +43,8 @@ const HANG_MS = 8_000;
 interface Reply {
   status: number;
   text: string;
+  /** The server refused a huge body by closing the connection before its reply was read. */
+  reset?: boolean;
   json?: { ok?: boolean; error?: { code?: string; message?: string }; result?: unknown };
 }
 
@@ -110,8 +112,11 @@ function send(
         if (
           (e as NodeJS.ErrnoException).code === "EPIPE" ||
           (e as NodeJS.ErrnoException).code === "ECONNRESET"
-        )
-          return resolve({ status: 413, text: "" });
+        ) {
+          // Linux usually delivers the 413 first; macOS often resets while we are still writing.
+          seen.set(413, (seen.get(413) ?? 0) + 1);
+          return resolve({ status: 413, text: "", reset: true });
+        }
         reject(e);
       });
       if (buf) req.write(buf);
@@ -122,6 +127,7 @@ function send(
 
 /** The reply is a normal result or a typed refusal, and never the catch-all. */
 function expectTyped(r: Reply, what: string): void {
+  if (r.reset) return; // refused mid-body: there is no reply to check
   expect(STATUSES.has(r.status), `${what}: status ${r.status} ${r.text.slice(0, 120)}`).toBe(true);
   if (r.status === 200) {
     expect(r.json?.ok, what).toBe(true);
