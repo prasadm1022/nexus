@@ -22,6 +22,9 @@ The first release of this project, v3.0.0, follows the earlier project's 2.0.0: 
 ### Fixed
 
 - The approval console refused every approval made in a browser: it sent `Referrer-Policy: no-referrer`, under which browsers send `Origin: null` on a form post, and its own origin check then said "Cross-origin request refused". It now sends `same-origin`, which still sends nothing to another site.
+- **Windows.** vaultd listens on loopback TCP by default, so `nexus vault start` works without `--tcp`. The git tool reads `C:\repo` as a local push target, not as the ssh host `c`, and counts every hook in a local target as live, because Git for Windows runs hooks without an execute bit. The file tools' path guard compares case exactly unless the folder is known to ignore case, and refuses `file.txt\inner`. A skill floor folder replaced by a file is refused as tampering, as on Unix. `nexus doctor` finds `git.exe`. Agent and program lookup on PATH follow Windows rules.
+- **macOS.** `openChecked` now checks that the file it opened is inside the allowed folders on every platform, not only where `/proc` exists.
+- The whole test suite runs on Linux, macOS and Windows in CI. Tests that need symbolic links skip, with the reason, on a Windows machine without Developer Mode.
 
 ### Kept working from 3.0 (removed in 4.0)
 

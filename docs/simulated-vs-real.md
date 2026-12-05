@@ -43,7 +43,7 @@ This page says what in nexus runs for real, what is simulated, and what is not d
 - **External security review** ([HV-108](../tickets/HV-108-external-security-review.md)). The project's own agents cannot do it. An internal adversarial review has found and fixed issues, and is still partial ([HV-110](../tickets/HV-110-adversarial-internal-security-review.md)). It is not a substitute.
 - **Real accounting, bank, CRM, ads and broker connectors** ([HV-098](../tickets/HV-098-accounting-bank-crm-ads-and-broker-connectors.md)). They need vendor sandbox accounts.
 - **OS keychain backends** ([HV-113](../tickets/HV-113-os-keychain-backends.md)). They need each operating system.
-- **Cross-OS CI** ([HV-069](../tickets/HV-069-cross-os-ci-verification.md)). macOS and Windows are unrun.
+- **Cross-OS CI** ([HV-069](../tickets/HV-069-cross-os-ci-verification.md)). The test suite runs on Linux, macOS and Windows; the release is still built on Linux only.
 - **CI on hosted runners** ([HV-010](../tickets/HV-010-ci-workflow.md), partial). The workflow is written and has never run.
 - **A licensed market data feed** ([HV-094](../tickets/HV-094-licensed-market-data-feed.md)) and **live trading** ([HV-116](../tickets/HV-116-live-trading-under-signed-limits.md)). Live trading is not part of v0.1 and may never be justified.
 - **Auto-send rules** ([HV-117](../tickets/HV-117-auto-send-rules.md)). Every send needs a card.

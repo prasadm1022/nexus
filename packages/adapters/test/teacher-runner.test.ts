@@ -561,7 +561,8 @@ describe("failures", () => {
 describe("timeout and abort", () => {
   it("a timeout fails the run and leaves nothing running", async () => {
     const { make, pids } = rig();
-    const res = await make("claude-code", { timeoutMs: 400 }, "hang").run(runInput());
+    // Long enough for the CLI and its helper to start and record their pids on a busy machine.
+    const res = await make("claude-code", { timeoutMs: 3_000 }, "hang").run(runInput());
     expect(res).toMatchObject({ outcome: "failure" });
     expect(res.finalText).toContain("timed out");
     const p = readJson<{ pid: number; helper: number }>(pids);

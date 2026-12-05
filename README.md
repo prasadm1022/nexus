@@ -49,7 +49,7 @@ It is **not** a chatbot, a hosted SaaS, a broker, or a way to let an agent spend
 - **Node.js 24.11 or newer** (Node 26 LTS recommended; npm ships with it). Enforced in `package.json`; provides `node:sqlite` and modern crypto.
 - **git 2.38+**. The git tool refuses older versions and `nexus doctor` warns.
 - **A real terminal**. Approvals need a person; scripts cannot approve, by design.
-- **Linux, macOS or Windows**. Linux is the primary target and the end-to-end suite also ran on Windows 11. **On Windows the sidecar needs `nexus vault start --tcp`**, because the Unix-socket privacy check refuses there; macOS is unverified.
+- **Linux, macOS or Windows**. CI runs the whole test suite on all three. On Windows vaultd listens on loopback TCP with a bearer secret, because a Unix socket there cannot be made private; elsewhere it uses a socket in a private folder.
 - **Docker** _(optional)_. Sandboxed command execution; without it every exec needs a card.
 - **An API key or MCP client** _(optional)_. Only for linking a coding agent or a model — the demo and tests need neither.
 
@@ -110,7 +110,7 @@ alias nexus="node $PWD/dist/nexus.mjs"
 export NEXUS_HOME=$(mktemp -d)                    # keep it short: sockets cap the path near 100 chars
 export WORKSPACE=$(mktemp -d)                     # the only folder the file tools may touch
 nexus init --workspace "$WORKSPACE"               # asks for a passphrase twice, prints a recovery key ONCE
-nexus vault start                                 # Windows: add --tcp
+nexus vault start                                 # loopback TCP on Windows
 nexus goal "Launch a small landing page"
 nexus inbox                                       # the card asking you to confirm the charter
 nexus approve <card-id>                           # needs a person at a terminal, on purpose

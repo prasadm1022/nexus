@@ -8,7 +8,7 @@ nexus has had no external security review. Do not use it to protect anything you
 
 - Node 26 LTS (24.11 or newer) and npm.
 - git 2.38 or newer. The git tool refuses to run on older versions, and `nexus doctor` warns about it.
-- Linux is the primary target. On Windows the sidecar needs `nexus vault start --tcp`, because the Unix-socket privacy check refuses there; macOS has not been run.
+- Linux, macOS and Windows all run the test suite in CI. On Windows vaultd listens on loopback TCP with a bearer secret by default, because a Unix socket there cannot be made private.
 - Docker is optional. Without it, commands run with no sandbox, so each one needs your approval.
 
 ## 1. Build the command

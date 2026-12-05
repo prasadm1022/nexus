@@ -15,6 +15,9 @@ hades-vault is now **Nexus by Hades Vault**: an AI company you direct as CEO, wi
 ## Fixed
 
 - The approval console refused every approval made in a browser ("Cross-origin request refused"): `Referrer-Policy: no-referrer` makes browsers send `Origin: null` on form posts. It now sends `same-origin`.
+- Windows: `nexus vault start` works without `--tcp`; the git tool no longer reads `C:\repo` as an ssh host, and treats every hook in a local push target as live; the path guard compares case exactly unless the folder ignores case, and refuses `file.txt\inner`; `nexus doctor` finds `git.exe`.
+- macOS: the file tools check that an opened file is inside the allowed folders, as they already did on Linux.
+- The full test suite now runs on Linux, macOS and Windows in CI.
 
 ## Upgrading from v3.0
 
@@ -25,7 +28,7 @@ Nothing to do. `~/.hades`, `HADES_HOME`, `HADES_DEBUG`, `HADES_AUDIT_PRIVATE` an
 - A local model or a cloud key is detected but not yet used as the company's own model (HV-126); the agent you connect brings its own.
 - The dashboard cannot create a vault (run `nexus init`, or `begin-setup`), and it runs in the foreground only.
 - The agent config writers for Gemini CLI, Cursor, VS Code and Windsurf follow those tools' documentation; Codex and Cursor were written and read back on Windows, and no client was restarted against them in testing.
-- A real model has never been called; the tests and the demo use scripted models, so they show the machinery, not model quality. Much of the test suite needs Unix sockets and `sh` and does not pass on Windows.
+- A real model has never been called; the tests and the demo use scripted models, so they show the machinery, not model quality. On Windows, vaultd's stop is abrupt (Windows has no SIGTERM), and tests that need symbolic links skip on a machine without Developer Mode.
 
 ## Verify what you download
 

@@ -82,7 +82,7 @@ nexus vault status
 
 - `--passphrase-stdin`: read the passphrase from stdin.
 - `--workspace <value>`: the folder the file tools may touch (your grant).
-- `--tcp`: loopback TCP with a bearer secret instead of sockets. Not run on Windows.
+- `--tcp`: loopback TCP with a bearer secret instead of sockets. Always on for Windows.
 - `--dir <value>`, `--run-dir <value>`: (serve, internal) the vault directory and where the sockets go.
 
 Example: `nexus vault start`. `start` asks for the passphrase and spawns vaultd detached. It prints the pid, the two endpoints and the workspace, or `vaultd is already running (pid N)`. `stop` prints `vaultd stopped` or `vaultd was not running`. `status` prints `vaultd is running (pid N, since <time>)` and both endpoints.

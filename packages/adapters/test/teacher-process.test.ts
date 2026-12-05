@@ -166,7 +166,8 @@ describe("runProcess output limits", () => {
 describe("process cleanup", () => {
   it("a timeout stops the child and the helper it started", async () => {
     const pids = join(tmp(), "pids.json");
-    const r = await runProcess(opts({ script: WITH_HELPER, argv: [pids], timeoutMs: 400 }));
+    // Long enough for the child and its helper to start and record their pids on a busy machine.
+    const r = await runProcess(opts({ script: WITH_HELPER, argv: [pids], timeoutMs: 3_000 }));
     expect(r.timedOut).toBe(true);
     expect(r.aborted).toBe(false);
     const { pid, helper } = pidsOf(pids);
