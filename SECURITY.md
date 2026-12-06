@@ -54,7 +54,7 @@ If you are not sure, report it. We would rather read a report that turns out to 
 
 ## Supported versions
 
-v3.1.0 is the current release. Only that release and the default branch are supported. Treat every control as a design claim until the external review (HV-108) is done.
+v1.0.0 is the current release. Only that release and the default branch are supported. Treat every control as a design claim until the external review (HV-108) is done.
 
 ## For contributors
 

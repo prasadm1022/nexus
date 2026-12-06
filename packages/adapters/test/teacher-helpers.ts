@@ -19,11 +19,14 @@ import type { RunInput } from "@nexus/schemas";
 
 const FIXTURE = resolve(import.meta.dirname, "fixtures/fake-cli.mjs");
 
+/** Windows keeps a just-stopped .exe locked for a moment, so removing its folder can fail with EPERM; retry. */
+const WIN_RM = { maxRetries: 10, retryDelay: 100 };
+
 /** Temp directories removed after each test. */
 export function useTempDirs() {
   const made: string[] = [];
   afterEach(() => {
-    for (const d of made.splice(0)) rmSync(d, { recursive: true, force: true });
+    for (const d of made.splice(0)) rmSync(d, { recursive: true, force: true, ...WIN_RM });
   });
   return (prefix = "hv-adapters-"): string => {
     const d = mkdtempSync(join(tmpdir(), prefix));
@@ -62,7 +65,7 @@ function fakeCliExe(): string {
     if (!existsSync(exe)) copyFileSync(out, exe);
     return exe;
   } finally {
-    rmSync(work, { recursive: true, force: true });
+    rmSync(work, { recursive: true, force: true, ...WIN_RM });
   }
 }
 

@@ -1,8 +1,8 @@
 # Release
 
-How a release is made. **Status: `main` carries the v3.0.0 content; the release itself is published by a maintainer pushing the tag** (see [Cut it](#cut-it)). The release workflow has never run on a GitHub-hosted runner (HV-010 is partial), and a push from the agent checkout is blocked because it holds no credential. This page describes the process the tooling supports and lists the gaps that are still open.
+How a release is made. **Status: v1.0.0 is the first official release of Nexus; a release is published by a maintainer pushing the tag** (see [Cut it](#cut-it)). The release workflow first ran on a GitHub-hosted runner for the v3.1.0 preview, and a push from the agent checkout is blocked because it holds no credential. This page describes the process the tooling supports and lists the gaps that are still open.
 
-The first release is **v3.0.0** (HV-122). It must say, in its notes, that it has had no external security review.
+The first official release is **v1.0.0**. Before it the project shipped as hades-vault (v2.0.0, v3.0.0) and as a v3.1.0 preview; those tags and releases were withdrawn by the owner on 2026-12-06, so a hades-vault v3.0 or v3.1.0 install reports a higher version number than v1.0.0. It must say, in its notes, that it has had no external security review.
 
 ## What a release contains
 
@@ -38,7 +38,7 @@ It is not published to npm: the root `package.json` is `private`, and the instal
 
    ```
    npm run build
-   pkg=nexus-v3.1.0
+   pkg=nexus-v1.0.0
    mkdir -p dist/pkg/$pkg && cp dist/nexus.mjs dist/nexus.mjs.LEGAL.txt LICENSE THIRD_PARTY_NOTICES.md dist/pkg/$pkg/
    cp -r dist/packs dist/pkg/$pkg/packs
    tar -C dist/pkg -czf dist/$pkg.tar.gz $pkg
@@ -51,23 +51,25 @@ It is not published to npm: the root `package.json` is `private`, and the instal
 ## Cut it
 
 1. **Version.** Set `version` (line 3) to the same value in the root `package.json` and in every `packages/*/package.json`, then run `npm install --package-lock-only` so the lockfile follows. The build injects the root version into the bundle (`nexus --version`).
-2. **Changelog.** In `CHANGELOG.md`, move the contents of `[Unreleased]` under `## [3.0.0] - <date>` and leave an empty `[Unreleased]` above it.
+2. **Changelog.** In `CHANGELOG.md`, move the contents of `[Unreleased]` under `## [<version>] - <date>` and leave an empty `[Unreleased]` above it.
 3. **Release notes.** Write `RELEASE_NOTES.md` at the repository root: what this is, that it has had **no external security review**, what is simulated (scripted models, mock-backed connectors, replayed market data, paper trading only), the known limits from the tickets that are `partial` or blocked, how to verify the download (below), and how to report a vulnerability. The workflow reads this file with `--notes-file`; without it the release job fails.
 4. **Commit and tag.** One short line, no body:
 
    ```
-   git commit -m "chore: release 3.0.0"
-   git tag -a v3.0.0 -m "v3.0.0"
-   git push origin v3.0.0
+   git commit -m "chore: release 1.0.0"
+   git tag -a v1.0.0 -m "v1.0.0"
+   git push origin v1.0.0
    ```
 
    A maintainer pushes. In a shared agent checkout the orchestrator does; agents never push.
 
 5. **Watch the workflow.** It runs `npm ci`, `npm run check`, `npm run build`, the Package step, the SBOM step, the provenance attestation, then `gh release create`. A failure leaves no release; fix forward with a new commit and a new tag (do not move or delete a pushed tag that has carried a download).
 
-## The one tag that was re-pointed
+## Tags that were re-pointed or withdrawn
 
-`v3.0.0` was first pushed on 2026-12-03, pointing at `2e97c10`, and published as a pre-release with **no assets**. Nothing was ever downloadable from it. On 2026-12-04 the release object was deleted and the tag was re-pointed to the release commit, so the first official release ships the code and documentation it describes.
+On 2026-12-06 the owner deleted the hades-vault `v2.0.0` and `v3.0.0` tags, the `v3.1.0` preview tag and their releases, and numbering started again at `v1.0.0` for Nexus. The `v3.1.0` release had carried downloads, so this was an exception to the rule below, made once at the rename. Nexus will reach `v2.0.0` and `v3.x` again; a clone that still holds the old tags gets them replaced with `git fetch --tags --force --prune-tags`.
+
+Earlier, `v3.0.0` was first pushed on 2026-12-03, pointing at `2e97c10`, and published as a pre-release with **no assets**. Nothing was ever downloadable from it. On 2026-12-04 the release object was deleted and the tag was re-pointed to the release commit, so the first official release ships the code and documentation it describes.
 
 The rule is unchanged from here: a tag that has carried an artifact is never moved or deleted, and a bad release is fixed forward with a new version. Move a tag only when it has never carried a download and the replacement is recorded in `CHANGELOG.md`.
 
@@ -76,9 +78,9 @@ The rule is unchanged from here: a tag that has carried an artifact is never mov
 In a fresh directory, with the assets downloaded:
 
 ```
-sha256sum -c nexus-v3.1.0.tar.gz.sha256
-gh attestation verify nexus-v3.1.0.tar.gz --repo <owner>/<repo>
-tar -xzf nexus-v3.1.0.tar.gz && cd nexus-v3.1.0
+sha256sum -c nexus-v1.0.0.tar.gz.sha256
+gh attestation verify nexus-v1.0.0.tar.gz --repo <owner>/<repo>
+tar -xzf nexus-v1.0.0.tar.gz && cd nexus-v1.0.0
 node nexus.mjs --help
 node nexus.mjs demo
 ```
@@ -87,7 +89,7 @@ The checksum proves the file matches what the workflow built. The attestation pr
 
 ## After
 
-- The repository is already public. Turn on, in the repository settings: private vulnerability reporting (`SECURITY.md` depends on it), secret scanning with push protection, and protection for the default branch. Once v3.0.0 publishes it becomes GitHub's Latest release; the earlier project's `v2.0.0` tag and release stay where they are.
+- The repository is already public. Turn on, in the repository settings: private vulnerability reporting (`SECURITY.md` depends on it), secret scanning with push protection, and protection for the default branch. Once v1.0.0 publishes it becomes GitHub's Latest release.
 - Close HV-122 and HV-123 with a note. Do not tick a box you did not check.
 - If a release is bad, publish a fixed version and say in the notes which one to avoid. Do not delete or move a tag.
 

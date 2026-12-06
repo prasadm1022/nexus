@@ -4,7 +4,7 @@ Storage and crypto half of the trust kernel: keystore, encrypted blobs, SQLite w
 encryption, secret store, scrubber and a hash-chained audit log. It runs inside `vaultd`; the
 agent runtime never imports it and never holds its keys.
 
-Status: first public release (v3.0.0), no external security review. Do not describe it as production-ready.
+Status: first official release (v1.0.0), no external security review. Do not describe it as production-ready.
 
 ## Public API
 

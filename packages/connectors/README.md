@@ -3,7 +3,7 @@
 The connector SDK and its conformance kit: how Nexus talks to outside services (an HTTP JSON API,
 mail, a calendar) without a connector ever holding a credential or opening its own connection.
 
-Status: first public release (v3.0.0), no external security review. Do not describe it as production-ready. No
+Status: first official release (v1.0.0), no external security review. Do not describe it as production-ready. No
 connector here has talked to a real service.
 
 ## What a connector is

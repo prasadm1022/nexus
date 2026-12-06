@@ -43,12 +43,12 @@ writeFileSync(`${outfile}.sha256`, `${sum}  nexus.mjs\n`);
 console.log(`built ${outfile}\nsha256 ${sum}`);
 
 // v3.0 was named Hades and shipped dist/hades.mjs. This shim keeps `node hades.mjs ...` working in
-// v3.1 and goes in v4. It points argv[1] at nexus.mjs before loading it, so whatever re-launches
+// Nexus 1.0 and goes in Nexus 2.0. It points argv[1] at nexus.mjs before loading it, so whatever re-launches
 // "this program" (the vault daemon, `connect`) launches nexus.mjs, not the shim.
 const shim = `#!/usr/bin/env node
-// Hades is now Nexus. This file runs nexus.mjs and goes away in v4.
+// Hades is now Nexus. This file runs nexus.mjs and goes away in Nexus 2.0.
 import { fileURLToPath } from "node:url";
-process.stderr.write("hades is now nexus: run \`node nexus.mjs\` instead. This shim goes in v4.\\n");
+process.stderr.write("hades is now nexus: run \`node nexus.mjs\` instead. This shim goes in Nexus 2.0.\\n");
 process.argv[1] = fileURLToPath(new URL("./nexus.mjs", import.meta.url));
 await import("./nexus.mjs");
 `;

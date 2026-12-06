@@ -6,7 +6,7 @@ nexus has had no external security review. A command that prints a success line 
 
 ## Common to every command
 
-- `--home <dir>` uses this directory instead of `~/.nexus`. Without it, `$NEXUS_HOME` comes first, then the folder named in `~/.nexus-location` (written by `home move`). `$HADES_HOME` and `~/.hades` from v3.0 still work, with a notice on stderr. Keep the path under about 80 characters, because vaultd's sockets live under `<home>/run`.
+- `--home <dir>` uses this directory instead of `~/.nexus`. Without it, `$NEXUS_HOME` comes first, then the folder named in `~/.nexus-location` (written by `home move`). `$HADES_HOME` and `~/.hades` from hades-vault v3.0 still work, with a notice on stderr. Keep the path under about 80 characters, because vaultd's sockets live under `<home>/run`.
 - `--json` prints one JSON document on stdout instead of text, on success and on failure.
 - `-h`, `--help` shows help for the command. `-V`, `--version` shows the version.
 - Results go to stdout. Prompts, progress and warnings go to stderr.
