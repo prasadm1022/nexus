@@ -6,7 +6,7 @@ what and under which limits; it never executes a tool, holds a secret, or approv
 user. Everything outside the package is a port from `@nexus/schemas` (approvals, tokens, the agent
 runner, audit, clock, ids, an optional model), so the package imports no other implementation.
 
-Status: first public release (v3.0.0), no external security review. Do not describe it as production-ready.
+Status: first official release (v1.0.0), no external security review. Do not describe it as production-ready.
 
 ## Public API
 

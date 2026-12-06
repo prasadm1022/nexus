@@ -5,7 +5,7 @@ cards, watch the work, pull the kill switch, and run an offline demo. It is also
 real parts are wired together: vaultd's ports go into org and the agent runtime, and the web console
 is mounted. Everything is bundled by `npm run build` into one file, `dist/nexus.mjs`.
 
-Status: first public release (v3.0.0), built in one pass, no external security review. Do not
+Status: first official release (v1.0.0), no external security review. Do not
 describe it as production-ready.
 
 ```
@@ -21,7 +21,7 @@ Node prints an `ExperimentalWarning` for `node:sqlite` on stderr; it does not to
 ## Commands
 
 Every command takes `--json` (one JSON document on stdout, success or failure; `intake serve` is the one exception, because its stdout is the MCP protocol), `--home <dir>` and
-`--help`. The home is `--home`, else `$NEXUS_HOME`, else the folder named in `~/.nexus-location` (written by `home move`), else `~/.nexus`. `$HADES_HOME` and `~/.hades` from v3.0 still work, with a notice.
+`--help`. The home is `--home`, else `$NEXUS_HOME`, else the folder named in `~/.nexus-location` (written by `home move`), else `~/.nexus`. `$HADES_HOME` and `~/.hades` from hades-vault v3.0 still work, with a notice.
 
 | Command                                                                                             | What it does                                                                                                       |
 | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -203,7 +203,7 @@ nexus (this program)                        vaultd = `nexus vault serve`, detach
   the learning store when `learn on` and the passphrase are there (see above), else it is dropped
   with a line that says so. `CliContext.terms` is where counsel's approvals plug in.
 
-## The dashboard, the data folder and agents (v3.1)
+## The dashboard, the data folder and agents (Nexus 1.0)
 
 `nexus dashboard` serves the built dashboard (`dist/dashboard`) and its API from one loopback port
 (`src/dashboard/app.ts`, `gate.ts`). It prints a launch link that works once, within 10 minutes;
@@ -400,7 +400,7 @@ deploy); a token cannot even ask for money, publishing or the rest.
 - Two processes on the org SQLite file can collide for a moment; `approve` and `status` retry a
   locked file a few times, `run` does not.
 - Windows (loopback TCP, `vault start --tcp`) has been run by hand for the dashboard, the data-folder
-  move and agent connect (v3.1); much of the test suite still needs unix sockets, `sh` and git and
+  move and agent connect (Nexus 1.0); much of the test suite still needs unix sockets, `sh` and git and
   does not pass on Windows.
 - **The dashboard cannot create a vault.** First run still needs `nexus init` at a terminal
   (`begin-setup` does it). `dashboard` runs in the foreground; there is no `--background`.

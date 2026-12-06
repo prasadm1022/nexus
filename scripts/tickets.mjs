@@ -30,7 +30,7 @@ export function loadTickets(root = defaultRoot) {
   const dir = join(root, "tickets");
   const tickets = [];
   for (const file of readdirSync(dir).sort()) {
-    // HV- tickets come from v3.0 (named Hades); new ones are NX-. Both stay valid.
+    // HV- tickets come from hades-vault v3.0; new ones are NX-. Both stay valid.
     if (!/^(HV|NX)-\d{3}-.+\.md$/.test(file)) continue;
     const text = readFileSync(join(dir, file), "utf8");
     const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text);

@@ -10,7 +10,7 @@
 You are the CEO. You give a goal; it becomes a charter you confirm, is routed to a department, and is worked by a team that plans, builds, verifies, reviews and delivers — stopping at an approval card whenever an action leaves the machine or costs money. Everything runs on your machine: MIT licensed, no account, no telemetry, no hosted service.
 
 > [!WARNING]
-> **v3.1.0 is the current release, and nothing here has had an external security review.** Treat every control as a design claim. Do not use it to protect anything you cannot afford to lose. Trading is **paper only**, and no live model call has been made, so model quality is unproven. [`tickets/INDEX.md`](tickets/INDEX.md) is the live record of what is done, partial or planned, and [Simulated vs real](docs/simulated-vs-real.md) lists what is a mock.
+> **v1.0.0 is the first official release, and nothing here has had an external security review.** Treat every control as a design claim. Do not use it to protect anything you cannot afford to lose. Trading is **paper only**, and no live model call has been made, so model quality is unproven. [`tickets/INDEX.md`](tickets/INDEX.md) is the live record of what is done, partial or planned, and [Simulated vs real](docs/simulated-vs-real.md) lists what is a mock.
 
 ---
 
@@ -28,13 +28,13 @@ A run is a loop, not a chat: a ticket moves through **brief → plan → build �
 |                      |                                                                                 |
 | -------------------- | ------------------------------------------------------------------------------- |
 | **License**          | MIT — see [LICENSE](LICENSE)                                                    |
-| **Runtime**          | TypeScript (ESM), Node.js ≥ 22, npm workspaces, 17 packages                     |
+| **Runtime**          | TypeScript (ESM), Node.js 26 LTS (24.11 or newer), npm workspaces, 18 packages  |
 | **Interfaces**       | `nexus` CLI · loopback approval console · MCP server (stdio) · trace stream     |
 | **Storage and keys** | Encrypted SQLite + encrypted blobs; Argon2id passphrase + one-time recovery key |
 | **Model providers**  | Anthropic Messages (wired) · OpenAI-compatible (implemented, not selectable)    |
 | **Trading**          | Paper only — no broker, no live order, no withdraw-capable key                  |
 | **Tests**            | vitest + fast-check; `npm run check` is the gate                                |
-| **Version**          | 3.0.0, first public release                                                     |
+| **Version**          | 1.0.0, first official release                                                   |
 
 It is **not** a chatbot, a hosted SaaS, a broker, or a way to let an agent spend your money. It is a governed runtime with a small, auditable kernel, built for three kinds of people: developers who want a coding agent to route real work through a governed company; operators who want a paper company — finance, hiring, support, marketing, research — with a budget and a sign-off trail; and researchers who want to study agent organisation, permission narrowing, taint and distillation with everything inspectable.
 
@@ -73,12 +73,12 @@ The dashboard opens at `http://127.0.0.1:8787` through a link that works once. I
 
 ### 1. Try it from a release
 
-Download `nexus-v3.1.0.tar.gz` from the [releases page](https://github.com/prasadm1022/nexus/releases), verify it (see [Releases](#releases)), then:
+Download `nexus-v1.0.0.tar.gz` from the [releases page](https://github.com/prasadm1022/nexus/releases), verify it (see [Releases](#releases)), then:
 
 ```bash
-sha256sum -c nexus-v3.1.0.tar.gz.sha256
-tar xzf nexus-v3.1.0.tar.gz
-cd nexus-v3.1.0
+sha256sum -c nexus-v1.0.0.tar.gz.sha256
+tar xzf nexus-v1.0.0.tar.gz
+cd nexus-v1.0.0
 node nexus.mjs --help
 node nexus.mjs demo
 ```
@@ -124,7 +124,7 @@ nexus vault stop
 - **`nexus doctor`** checks Node, SQLite, the config, permissions, the vault, `vaultd`, git and Docker.
 - **`nexus run <ticket-id>`** walks a ticket through all seven stages, stopping on every card.
 
-Every command takes `--home <dir>`, else `$NEXUS_HOME`, else the folder you moved it to (`nexus home move`, or the dashboard), else `~/.nexus`. Coming from v3.0 (named Hades)? `~/.hades`, `$HADES_HOME` and `node hades.mjs` keep working until v4; see the [changelog](CHANGELOG.md). [Quickstart](docs/quickstart.md) walks through every step; the [CLI reference](docs/cli.md) documents every command, option and exit code.
+Every command takes `--home <dir>`, else `$NEXUS_HOME`, else the folder you moved it to (`nexus home move`, or the dashboard), else `~/.nexus`. Coming from hades-vault v3.0? `~/.hades`, `$HADES_HOME` and `node hades.mjs` keep working until Nexus 2.0; see the [changelog](CHANGELOG.md). [Quickstart](docs/quickstart.md) walks through every step; the [CLI reference](docs/cli.md) documents every command, option and exit code.
 
 ## Set it up with your coding agent
 
@@ -260,7 +260,7 @@ The controls live in three packages: `@nexus/vault` (key derivation, field encry
 
 ## Project status
 
-Status as of v3.0.0, computed from the ticket files: **127 tickets** — 106 done, 5 partial, 2 todo, 5 deferred, 9 blocked on something outside the repository.
+Status as of hades-vault v3.0.0, computed from the ticket files: **127 tickets** — 106 done, 5 partial, 2 todo, 5 deferred, 9 blocked on something outside the repository.
 
 | Area                                                       | Status                                                                                                                                                        |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -331,11 +331,11 @@ Releases are built by [`.github/workflows/release.yml`](.github/workflows/releas
 Verify a download:
 
 ```bash
-sha256sum -c nexus-v3.1.0.tar.gz.sha256
-gh attestation verify nexus-v3.1.0.tar.gz --repo prasadm1022/nexus
+sha256sum -c nexus-v1.0.0.tar.gz.sha256
+gh attestation verify nexus-v1.0.0.tar.gz --repo prasadm1022/nexus
 ```
 
-The checksum proves the file matches what the workflow built; the attestation proves it was built from that commit. Neither says the code is secure. v3.0.0 is the first public release and has had no external security review: the controls are implemented and tested, but treat each one as a design claim rather than a verified guarantee. A tag that has carried a download is never moved or deleted; a bad release is fixed forward with a new version. The one exception made before anything was downloadable is recorded in [CHANGELOG.md](CHANGELOG.md).
+The checksum proves the file matches what the workflow built; the attestation proves it was built from that commit. Neither says the code is secure. v1.0.0 is the first official release and has had no external security review: the controls are implemented and tested, but treat each one as a design claim rather than a verified guarantee. A tag that has carried a download is never moved or deleted; a bad release is fixed forward with a new version. The one exception made before anything was downloadable is recorded in [CHANGELOG.md](CHANGELOG.md).
 
 The project follows [Semantic Versioning](https://semver.org/) from its first release and [Keep a Changelog](https://keepachangelog.com/); breaking changes will come with a migration note.
 

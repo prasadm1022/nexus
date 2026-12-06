@@ -222,7 +222,7 @@ export async function runCli(argv: string[], ctx: CliContext): Promise<number> {
 
 function report(e: unknown, json: boolean, label: string, ctx: CliContext): number {
   const err = toCliError(e);
-  // HADES_DEBUG is the v3.0 name, kept until v4.
+  // HADES_DEBUG is the v3.0 name, kept until Nexus 2.0.
   const debug = ctx.env.NEXUS_DEBUG ?? ctx.env.HADES_DEBUG;
   if (debug === "1" && e instanceof Error) {
     // Through the scrubber: a stack is still text that could carry something it should not.

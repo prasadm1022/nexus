@@ -62,7 +62,7 @@ const git = (root, args, opts = {}) =>
 
 /** Private terms from the environment: comma separated, trimmed, lower-cased, empties dropped. */
 export function privateTermsFromEnv(env = process.env) {
-  // HADES_AUDIT_PRIVATE is the v3.0 name, kept until v4.
+  // HADES_AUDIT_PRIVATE is the v3.0 name, kept until Nexus 2.0.
   return (env.NEXUS_AUDIT_PRIVATE ?? env.HADES_AUDIT_PRIVATE ?? "")
     .split(",")
     .map((t) => t.trim().toLowerCase())

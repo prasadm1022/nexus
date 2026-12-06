@@ -63,8 +63,8 @@ export const BLOCK_BEGIN =
 export const BLOCK_END = "<!-- nexus:end -->";
 
 /**
- * What v3.0 (named Hades) wrote. `nexus connect` replaces these with the current ones, so a linked
- * project does not end up with two rules or two servers. Removed in v4.
+ * What hades-vault v3.0 wrote. `nexus connect` replaces these with the current ones, so a linked
+ * project does not end up with two rules or two servers. Removed in Nexus 2.0.
  */
 export const LEGACY_SERVER_NAME = "hades";
 export const LEGACY_BLOCK_BEGIN = "<!-- hades-vault:begin";

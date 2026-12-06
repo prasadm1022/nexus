@@ -9,7 +9,7 @@ How coding agents and Nexus reach each other, in both directions:
 - **Link (HV-125):** the MCP registration and the managed instruction block that put the intake
   server in front of a client and tell it when a prompt belongs to the company.
 
-Status: first public release (v3.0.0), no external security review. Do not describe it as production-ready.
+Status: first official release (v1.0.0), no external security review. Do not describe it as production-ready.
 
 ## Public API
 
@@ -76,7 +76,7 @@ both (see [docs/linking-an-agent.md](../../docs/linking-an-agent.md)); this pack
 
 Both merges are idempotent: a second run returns `changed: false` and the caller can skip the write.
 
-## Detecting agents and models, and user-level config (v3.1)
+## Detecting agents and models, and user-level config (Nexus 1.0)
 
 `detectAll({ env, platform, home, exists, probe })` reports, without writing anything:
 

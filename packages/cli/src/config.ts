@@ -104,7 +104,7 @@ export function writePointer(file: string, target: string): void {
  * Where the data lives: `--home`, then `$NEXUS_HOME`, then `$HADES_HOME` (v3.0, deprecated), then
  * the pointer a data move wrote (`~/.nexus-location`), then `~/.nexus`. A v3.0 user whose data is
  * still in `~/.hades` keeps using it until they move it: `~/.hades` is chosen only when it exists
- * and `~/.nexus` does not. The v3.0 names go in v4.
+ * and `~/.nexus` does not. The v3.0 names go in Nexus 2.0.
  */
 export function chooseHome(
   env: Record<string, string | undefined>,
@@ -133,10 +133,10 @@ export function resolveHome(env: Record<string, string | undefined>, flag?: stri
 /** One line on stderr for a home found by a v3.0 name. Never stdout: `--json` output stays clean. */
 export function legacyHomeNotice(choice: HomeChoice): string | undefined {
   if (choice.legacy === "HADES_HOME") {
-    return "nexus: HADES_HOME is deprecated and goes in v4; set NEXUS_HOME instead.\n";
+    return "nexus: HADES_HOME is deprecated and goes in Nexus 2.0; set NEXUS_HOME instead.\n";
   }
   if (choice.legacy === "~/.hades") {
-    return `nexus: using your v3.0 data in ${choice.home}. It keeps working; to use the new place, move it to ~/.nexus.\n`;
+    return `nexus: using your hades-vault v3.0 data in ${choice.home}. It keeps working; to use the new place, move it to ~/.nexus.\n`;
   }
   return undefined;
 }

@@ -4,7 +4,7 @@ The company dashboard: an animated office floor plus panels for work, money, app
 host machine, learning and setup. It is a SolidJS app that reads one thing, an append-only
 `TraceEvent` stream, from one of three sources. `nexus dashboard` serves it on loopback.
 
-Status: merged from the separate dashboard project in v3.1 and ported from React to SolidJS. No
+Status: merged from the separate dashboard project in Nexus 1.0 and ported from React to SolidJS. No
 external security review. Do not describe it as production-ready.
 
 ## Sources

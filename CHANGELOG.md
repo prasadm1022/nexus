@@ -1,10 +1,14 @@
 # Changelog
 
-All notable changes to Nexus (named hades-vault until v3.1) are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project intends to follow [Semantic Versioning](https://semver.org/) from its first release.
+All notable changes to Nexus are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/) from v1.0.0.
 
-The first release of this project, v3.0.0, follows the earlier project's 2.0.0: see [RELEASE_NOTES.md](RELEASE_NOTES.md). [`tickets/INDEX.md`](tickets/INDEX.md) says what is done, partial or planned.
+v1.0.0 is the first official release of Nexus: see [RELEASE_NOTES.md](RELEASE_NOTES.md). The project was named hades-vault before it. The hades-vault 3.0.0 entry below is kept for its history; the hades-vault tags and a v3.1.0 preview were withdrawn when the numbering started again. [`tickets/INDEX.md`](tickets/INDEX.md) says what is done, partial or planned.
 
-## [3.1.0] - 2026-12-05 "Nexus"
+## [Unreleased]
+
+## [1.0.0] - 2026-12-06
+
+The changes since hades-vault 3.0.0. They first appeared in a v3.1.0 preview on 2026-12-05, which was withdrawn.
 
 ### Added
 
@@ -18,6 +22,7 @@ The first release of this project, v3.0.0, follows the earlier project's 2.0.0: 
 - **Hades is now Nexus.** The command is `nexus` (`dist/nexus.mjs`), the packages are `@nexus/*`, the data folder is `~/.nexus` and the variables are `NEXUS_HOME`, `NEXUS_DEBUG` and `NEXUS_AUDIT_PRIVATE`. The MCP server a coding agent sees is `nexus`, and the managed block in `CLAUDE.md` or `AGENTS.md` uses `nexus:begin`/`nexus:end` markers. The trust kernel is still called the vault, and `vaultd` keeps its name.
 - Node 26 LTS is the target; Node 24.11 or newer works (`engines`, `.nvmrc`, CI and `nexus doctor`).
 - The dashboard is part of this repository (`packages/dashboard`), ported from React to SolidJS: about 177 KB of JavaScript against 394 KB.
+- CI and the release workflow use `actions/checkout` 7.0.1, `actions/setup-node` 7.1.0 and `actions/attest-build-provenance` 4.2.2, pinned by commit.
 
 ### Fixed
 
@@ -26,7 +31,7 @@ The first release of this project, v3.0.0, follows the earlier project's 2.0.0: 
 - **macOS.** `openChecked` now checks that the file it opened is inside the allowed folders on every platform, not only where `/proc` exists.
 - The whole test suite runs on Linux, macOS and Windows in CI. Tests that need symbolic links skip, with the reason, on a Windows machine without Developer Mode.
 
-### Kept working from 3.0 (removed in 4.0)
+### Kept working from hades-vault 3.0 (removed in Nexus 2.0)
 
 - `node hades.mjs ...` runs `nexus.mjs` and says so on stderr.
 - `HADES_HOME`, `HADES_DEBUG` and `HADES_AUDIT_PRIVATE` are still read when the `NEXUS_` name is not set; `HADES_HOME` prints a deprecation line.
@@ -38,7 +43,7 @@ The first release of this project, v3.0.0, follows the earlier project's 2.0.0: 
 
 - Stored formats and crypto domain labels (`hades-vault/v1/…`, `hades-skill-signature/1`, `hades.ledger.snapshot`, the keystore service name and others), the `x-hades-issuer` header between the CLI and vaultd, and the `hv-secret://` handle scheme. Changing them would make existing vaults, signed skills and stored handles unreadable.
 
-## [3.0.0] - 2026-12-04
+## hades-vault [3.0.0] - 2026-12-04
 
 First public release, built in one autonomous pass. No external security review.
 
